@@ -23,9 +23,25 @@ html,body{margin:0;width:1080px;height:1920px;overflow:clip;background:#F4F1EA}
 #foot{left:0;right:0;bottom:0;padding:44px 84px 70px;background:var(--ink);color:var(--paper)}
 #foot .he,#foot .mono{color:var(--paper)}
 .pill{display:inline-block;background:var(--orange);color:var(--ink);padding:10px 26px 14px;border-radius:999px;font-weight:700}
+/* story 4: rail + bag */
+#s4{position:absolute;inset:0;display:none;overflow:hidden}
+#bar{position:absolute;left:-20px;right:-20px;height:16px;border-radius:8px;background:linear-gradient(#F6F7F8,#C9CCD1 45%,#8C9097);box-shadow:0 10px 14px rgba(40,30,24,.14)}
+#track{position:absolute;left:0;top:0}
+.rk{position:absolute;width:600px;aspect-ratio:1122/1402;transform-origin:50% 4%;filter:drop-shadow(-14px 24px 20px rgba(60,48,38,.20))}
+.rk img{position:absolute}.rk .t{inset:0;width:100%;height:100%}
+.rk .h{left:40.374%;top:1.355%;width:23.708%;height:29.173%}
+.rk .p{left:67.914%;top:36.876%}
+#tap{position:absolute;z-index:50;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid rgba(20,22,28,.55);background:rgba(255,255,255,.35);opacity:0}
+#addb{position:absolute;z-index:35;left:84px;right:84px;bottom:300px;height:128px;border-radius:999px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;gap:22px;font:500 46px/1 Heebo,sans-serif;opacity:0}
+#addb i{width:26px;height:26px;border-radius:50%;background:var(--orange)}
+#bagv{position:absolute;inset:0;z-index:40;background:#EFE7DE;opacity:0}
+#bagv .b{position:absolute;left:0;top:250px;width:1080px}
+#bagv .c{position:absolute;left:50%;filter:drop-shadow(-5px 12px 12px rgba(40,30,24,.28));transform-origin:50% 0}
+#head,#sub,#brand,#tag,#foot{z-index:60}
 </style>
 <div id=bg></div>
 <div class="ab" id=wrap style="left:0;width:1080px;height:1540px;padding-top:140px;overflow:hidden;transform-origin:50% 0"><div class="t" id=shirt><img class=top id=tp><img class=h id=han><img class=p id=pc></div></div>
+<div id=s4><div id=track><div id=bar></div></div><div id=addb><i></i>להוסיף לסל</div><div id=bagv><img class=b src="../../../one-of-one/assets/bag-empty.webp"><img class=c id=bpc></div><div id=tap></div></div>
 <div class="ab mono" id=brand>ONE OF ONE°</div>
 <div class="ab mono" id=tag></div>
 <div class="ab he" id=head></div>
@@ -35,8 +51,8 @@ html,body{margin:0;width:1080px;height:1920px;overflow:clip;background:#F4F1EA}
 var A='../../../one-of-one/assets/';
 var SIZE={loud:[390,391],soft:[376,323],sharp:[290,389],sweet:[362,367],free:[418,258],still:[353,361],kiss:[418,298],bloom:[389,374],stand:[275,420]};
 var SEQ=[['sweet','tomato','white'],['loud','butter','white'],['sharp','cobalt','ink'],['bloom','pink','white'],['still','silver','ink'],['kiss','tomato','white'],['free','cobalt','white'],['soft','pink','ink'],['loud','silver','white'],['bloom','butter','white'],['sharp','tomato','white'],['kiss','cobalt','ink']];
-var DUR={1:8,2:10,3:10};
-function pre(){var a=[A+'el/stand-orange.webp',A+'hanger-orange.webp',A+'top-white.webp',A+'top-ink.webp'];
+var DUR={1:8,2:10,3:10,4:10};
+function pre(){var a=[A+'el/stand-orange.webp',A+'bag-empty.webp',A+'side-white.webp',A+'side-ink.webp',A+'side-hanger-butter.webp',A+'side-hanger-pink.webp',A+'side-hanger-tomato.webp',A+'side-hanger-cobalt.webp',A+'hanger-orange.webp',A+'top-white.webp',A+'top-ink.webp'];
  SEQ.forEach(function(s){a.push(A+'el/'+s[0]+'-'+s[1]+'.webp');if(s[1]!='silver')a.push(A+'hanger-'+s[1]+'.webp')});
  return Promise.all(a.map(function(u){return new Promise(function(ok){var i=new Image();i.onload=i.onerror=ok;i.src=u})})).then(function(){return document.fonts.ready})}
 function cl(x){return Math.max(0,Math.min(1,x))}
@@ -46,6 +62,7 @@ function put(mood,fin,top){tp.src=A+'top-'+top+'.webp';han.style.display=fin=='s
  pc.src=A+'el/'+mood+'-'+fin+'.webp';var sz=SIZE[mood];pc.style.width=(12.8*sz[0]/Math.max(sz[0],sz[1]))+'%'}
 function shirtAt(top,zoom,lay){wrap.style.top=top+'px';wrap.style.transform='scale('+(lay||1)+')';shirt.style.transform='scale('+(zoom||1)+')'}
 function setup(n){
+ if(n!=4){wrap.style.display='block';s4.style.display='none'}
  if(n==1){
   head.style.fontSize='92px';head.style.top='250px';head.innerHTML='מה מצב הרוח<br><b>שלך היום?</b>';
   sub.style.top='1640px';sub.innerHTML='';tag.textContent='MY MOOD';
@@ -56,6 +73,11 @@ function setup(n){
   sub.innerHTML='<div class="mono" style="font-size:30px;opacity:.7;margin-bottom:14px">25.11 – 10.12</div>16 ימי פעילות<br><b style="font-weight:700">נגד אלימות כלפי נשים</b>';
   foot.style.display='block';
   foot.innerHTML='<div class="he" style="font-size:54px;font-weight:800;margin-bottom:22px">#היום_אני_לא_שותקת</div><div class="he" style="font-size:34px;font-weight:300;line-height:1.35">צריכה עזרה? <b style="font-weight:700">118</b> · מוקד הרווחה · 24/7 · חינם<br>בסכנה מיידית: <b style="font-weight:700">100</b></div>';
+ }else if(n==4){
+  wrap.style.display='none';s4.style.display='block';build4();
+  head.style.fontSize='92px';head.style.top='250px';sub.style.top='1500px';
+  foot.style.display='block';
+  foot.innerHTML='<div class="he" style="font-size:36px;font-weight:300;line-height:1.35">בחרי את שלך באתר:</div><div class="mono" style="font-size:30px;margin-top:10px;letter-spacing:.06em">HAGITANTEBI.CO.IL/ONE-OF-ONE</div><div class="he" style="font-size:44px;font-weight:800;margin-top:22px">#היום_אני_לא_שותקת</div>';
  }else{
   head.style.fontSize='92px';head.style.top='250px';head.innerHTML='רוצה אותה<br><b>עלייך?</b>';
   sub.style.top='1250px';tag.textContent='STAND · 1/1';
@@ -64,7 +86,40 @@ function setup(n){
   foot.innerHTML='<div class="he" style="font-size:36px;font-weight:300;line-height:1.35">או שתעצבי אחת בעצמך ותשתפי:</div><div class="mono" style="font-size:30px;margin-top:10px;letter-spacing:.06em">HAGITANTEBI.CO.IL/ONE-OF-ONE</div><div class="he" style="font-size:44px;font-weight:800;margin-top:22px">#היום_אני_לא_שותקת</div>';
  }
 }
+
+var RAIL=[['loud','butter','white'],['soft','silver','ink'],['sharp','cobalt','white'],['sweet','tomato','white'],['stand','orange','white'],['free','pink','ink'],['still','silver','white'],['kiss','tomato','ink'],['bloom','pink','white']];
+var W4=600,SP=270,TOP4=520,PICK=4,RK=[];
+function build4(){if(RK.length)return;RAIL.forEach(function(r,i){var d=document.createElement('div');d.className='rk';d.style.zIndex=20-i;d.style.top=TOP4+'px';
+ var sz=SIZE[r[0]],k=sz[0]/Math.max(sz[0],sz[1]);
+ var hg=r[1]=='silver'?'':(r[1]=='orange'?'<img class=h src="'+A+'side-hanger-butter.webp" style="filter:hue-rotate(-22deg) saturate(1.6) brightness(.97)">':'<img class=h src="'+A+'side-hanger-'+r[1]+'.webp">');
+ d.innerHTML='<img class=t src="'+A+'side-'+r[2]+'.webp">'+hg+'<img class=p style="width:'+(12*k)+'%;transform:translate(-50%,7%) scaleX(.86)" src="'+A+'el/'+r[0]+'-'+r[1]+'.webp">';
+ track.appendChild(d);RK.push(d)});
+ bar.style.top=(TOP4+W4*.082)+'px';var sz=SIZE.stand;bpc.src=A+'el/stand-orange.webp';bpc.style.width=(19*sz[0]/Math.max(sz[0],sz[1]))+'%'}
+function draw4(t){
+ /* rail drifts until STAND is centred, then it is picked */
+ var c=540+2*SP*(1-eo(t/3));
+ RK.forEach(function(d,i){var x=c+(i-PICK)*SP;d.style.left=(x-W4/2)+'px';
+  var rot=Math.sin(t*1.15+i*.7)*.9,pk=i==PICK?eo((t-3.4)/.55):0;
+  d.style.transform='translateY('+(7*pk)+'%) scale('+(1+.12*pk)+') rotate('+rot*(1-pk)+'deg)';
+  d.style.zIndex=i==PICK&&t>3.4?30:20-i;var dm=i==PICK?0:eo((t-3.6)/.5);d.style.opacity=1;d.style.filter='drop-shadow(-14px 24px 20px rgba(60,48,38,.20)) blur('+(3*dm)+'px) saturate('+(1-.6*dm)+')'});
+ /* taps */
+ function tapAt(x,y,a){var k=(t-a)/.5;if(k<0||k>1)return false;tap.style.left=x+'px';tap.style.top=y+'px';tap.style.opacity=Math.sin(k*Math.PI);tap.style.transform='scale('+(.6+.5*k)+')';return true}
+ tap.style.opacity=0;tapAt(560,1000,3.1)||tapAt(540,1556,5.1);
+ var ab=eo((t-4.3)/.4);addb.style.opacity=t<6.1?ab:0;addb.style.transform='translateY('+(1-ab)*30+'px) scale('+(t>5.15&&t<5.45?.96:1)+')';
+ /* the bag */
+ var bv=eo((t-5.7)/.45);bagv.style.opacity=bv;
+ var hk=cl((t-6.2)/.6),W=1080;bpc.style.top=(250+.4765*W)+'px';
+ var ty=hk<.6?-30+30*(hk/.6):0,rr=hk<.6?5*(hk/.6):5*(1-(hk-.6)/.4);
+ bpc.style.opacity=hk<.6?hk/.6:1;bpc.style.transform='translate(-50%,'+ty+'%) rotate('+rr+'deg) scale('+(hk<.6?1.3-.3*(hk/.6):1)+')';
+ head.style.opacity=1;head.style.transform='none';
+ if(t<5.7)head.innerHTML='בחרי אחת<br><b>מהמוט.</b>';
+ else{head.innerHTML='שלך.<br><b>1 מתוך 1.</b>';head.style.opacity=eo((t-6.6)/.4)}
+ brand.style.opacity=.65;tag.textContent=t<5.7?'PICK ONE':'YOUR BAG';
+ sub.innerHTML='<span class="mono" style="font-size:30px">STAND · ORANGE · OFF-WHITE · Nº 0001</span>';fade(sub,t,7.0);
+ fade(foot,t,7.6,.5);
+}
 function draw(n,t){
+ if(n==4){draw4(t);return}
  if(n==1){
   /* moods swap every .42s, slowing near the end; at 5.2s the line changes */
   var swaps=[0];for(var i=1;i<SEQ.length;i++)swaps.push(swaps[i-1]+.42);
