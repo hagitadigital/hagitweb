@@ -38,9 +38,15 @@ html,body{margin:0;width:1080px;height:1920px;overflow:clip;background:#F4F1EA}
 #bagv .b{position:absolute;left:0;top:250px;width:1080px}
 #bagv .c{position:absolute;left:50%;filter:drop-shadow(-5px 12px 12px rgba(40,30,24,.28));transform-origin:50% 0}
 #head,#sub,#brand,#tag,#foot{z-index:60}
+/* story 3b: Hagit wearing it (photo is passed by ?me=URL and never committed) */
+#s6{position:absolute;inset:0;display:none;overflow:hidden}
+#s6 img{position:absolute;left:50%;top:0;height:2020px;width:auto;transform-origin:62% 55%}
+#s6 .g1{position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(rgba(244,241,234,.92),rgba(244,241,234,.6) 55%,rgba(244,241,234,0))}
+#s6 .card{position:absolute;left:56px;width:560px;bottom:370px;padding:32px 40px 36px;background:rgba(244,241,234,.94);border-radius:28px;z-index:55;box-shadow:0 20px 50px rgba(40,30,24,.18)}
 </style>
 <div id=bg></div>
 <div class="ab" id=wrap style="left:0;width:1080px;height:1540px;padding-top:140px;overflow:hidden;transform-origin:50% 0"><div class="t" id=shirt><img class=top id=tp><img class=h id=han><img class=p id=pc></div></div>
+<div id=s6><img id=meimg><div class=g1></div><div class="card he" id=mecard></div></div>
 <div id=s4><div id=track><div id=bar></div></div><div id=addb><i></i>להוסיף לסל</div><div id=bagv><img class=b src="../../../one-of-one/assets/bag-empty.webp"><img class=c id=bpc></div><div id=tap></div></div>
 <div class="ab mono" id=brand>ONE OF ONE°</div>
 <div class="ab mono" id=tag></div>
@@ -51,7 +57,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:clip;background:#F4F1EA}
 var A='../../../one-of-one/assets/';
 var SIZE={loud:[390,391],soft:[376,323],sharp:[290,389],sweet:[362,367],free:[418,258],still:[353,361],kiss:[418,298],bloom:[389,374],stand:[275,420]};
 var SEQ=[['sweet','tomato','white'],['loud','butter','white'],['sharp','cobalt','ink'],['bloom','pink','white'],['still','silver','ink'],['kiss','tomato','white'],['free','cobalt','white'],['soft','pink','ink'],['loud','silver','white'],['bloom','butter','white'],['sharp','tomato','white'],['kiss','cobalt','ink']];
-var DUR={1:8,2:10,3:10,4:10};
+var DUR={1:8,2:10,3:10,4:10,6:10};var ME=new URLSearchParams(location.search).get('me');
 function pre(){var a=[A+'el/stand-orange.webp',A+'bag-empty.webp',A+'side-white.webp',A+'side-ink.webp',A+'side-hanger-butter.webp',A+'side-hanger-pink.webp',A+'side-hanger-tomato.webp',A+'side-hanger-cobalt.webp',A+'hanger-orange.webp',A+'top-white.webp',A+'top-ink.webp'];
  SEQ.forEach(function(s){a.push(A+'el/'+s[0]+'-'+s[1]+'.webp');if(s[1]!='silver')a.push(A+'hanger-'+s[1]+'.webp')});
  return Promise.all(a.map(function(u){return new Promise(function(ok){var i=new Image();i.onload=i.onerror=ok;i.src=u})})).then(function(){return document.fonts.ready})}
@@ -62,7 +68,7 @@ function put(mood,fin,top){tp.src=A+'top-'+top+'.webp';han.style.display=fin=='s
  pc.src=A+'el/'+mood+'-'+fin+'.webp';var sz=SIZE[mood];pc.style.width=(12.8*sz[0]/Math.max(sz[0],sz[1]))+'%'}
 function shirtAt(top,zoom,lay){wrap.style.top=top+'px';wrap.style.transform='scale('+(lay||1)+')';shirt.style.transform='scale('+(zoom||1)+')'}
 function setup(n){
- if(n!=4){wrap.style.display='block';s4.style.display='none'}
+ wrap.style.display=(n==4||n==6)?'none':'block';s4.style.display=n==4?'block':'none';s6.style.display=n==6?'block':'none';
  if(n==1){
   head.style.fontSize='92px';head.style.top='250px';head.innerHTML='מה מצב הרוח<br><b>שלך היום?</b>';
   sub.style.top='1640px';sub.innerHTML='';tag.textContent='MY MOOD';
@@ -73,6 +79,11 @@ function setup(n){
   sub.innerHTML='<div class="mono" style="font-size:30px;opacity:.7;margin-bottom:14px">25.11 – 10.12</div>16 ימי פעילות<br><b style="font-weight:700">נגד אלימות כלפי נשים</b>';
   foot.style.display='block';
   foot.innerHTML='<div class="he" style="font-size:54px;font-weight:800;margin-bottom:22px">#היום_אני_לא_שותקת</div><div class="he" style="font-size:34px;font-weight:300;line-height:1.35">צריכה עזרה? <b style="font-weight:700">118</b> · מוקד הרווחה · 24/7 · חינם<br>בסכנה מיידית: <b style="font-weight:700">100</b></div>';
+ }else if(n==6){
+  meimg.src=ME;head.innerHTML='';tag.textContent='STAND · 1/1';sub.innerHTML='';
+  mecard.innerHTML='<div style="font-size:78px;font-weight:300;line-height:1.02;margin-bottom:16px">רוצה אותה<br><b style="font-weight:800">עלייך?</b></div><div style="font-size:38px;font-weight:400;line-height:1.3">שלחי לי תמונה שלך ב־DM,<br>ואני אלביש אותך ב־<span class="en" style="font-size:34px">STAND</span>.</div><div style="margin-top:22px"><span class="pill he" style="font-size:31px">20 הראשונות · עד 10.12</span></div>';
+  foot.style.display='block';
+  foot.innerHTML='<div class="he" style="font-size:36px;font-weight:300;line-height:1.35">או שתעצבי אחת בעצמך ותשתפי:</div><div class="mono" style="font-size:30px;margin-top:10px;letter-spacing:.06em">HAGITANTEBI.CO.IL/ONE-OF-ONE</div><div class="he" style="font-size:44px;font-weight:800;margin-top:22px">#היום_אני_לא_שותקת</div>';
  }else if(n==4){
   wrap.style.display='none';s4.style.display='block';build4();
   head.style.fontSize='92px';head.style.top='250px';sub.style.top='1500px';
@@ -81,7 +92,7 @@ function setup(n){
  }else{
   head.style.fontSize='92px';head.style.top='250px';head.innerHTML='רוצה אותה<br><b>עלייך?</b>';
   sub.style.top='1250px';tag.textContent='STAND · 1/1';
-  sub.innerHTML='שלחי לי תמונה שלך ב־DM,<br>ואני אלביש אותך ב־<span class="en" style="font-size:42px">STAND</span>.<div style="margin-top:26px"><span class="pill he" style="font-size:36px">20 הראשונות · עד 10.12</span></div>';
+  sub.innerHTML='שלחי לי תמונה שלך ב־DM,<br>ואני אלביש אותך ב־<span class="en" style="font-size:42px">STAND</span>.<div style="margin-top:26px"><span class="pill he" style="font-size:31px">20 הראשונות · עד 10.12</span></div>';
   foot.style.display='block';
   foot.innerHTML='<div class="he" style="font-size:36px;font-weight:300;line-height:1.35">או שתעצבי אחת בעצמך ותשתפי:</div><div class="mono" style="font-size:30px;margin-top:10px;letter-spacing:.06em">HAGITANTEBI.CO.IL/ONE-OF-ONE</div><div class="he" style="font-size:44px;font-weight:800;margin-top:22px">#היום_אני_לא_שותקת</div>';
  }
@@ -120,6 +131,8 @@ function draw4(t){
 }
 function draw(n,t){
  if(n==4){draw4(t);return}
+ if(n==6){var z=1+.06*eo(t/10);meimg.style.transform='translate(-50%,-100px) scale('+z+')';
+  var c=eo((t-1.6)/.5);[].forEach.call(mecard.children,function(e,i){if(i){e.style.opacity=c;e.style.transform='translateY('+(1-c)*20+'px)'}});fade(foot,t,4.8,.5);return}
  if(n==1){
   /* moods swap every .42s, slowing near the end; at 5.2s the line changes */
   var swaps=[0];for(var i=1;i<SEQ.length;i++)swaps.push(swaps[i-1]+.42);

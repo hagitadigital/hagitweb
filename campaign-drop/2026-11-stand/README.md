@@ -12,3 +12,5 @@ Five 9:16 stories, 1080×1920, 30 fps, no audio. Code-made from the ONE OF ONE°
 Story 3 leaves room over the shirt for an Instagram DM or question sticker, added in the app.
 
 To rebuild: serve the repo root on localhost:8765, then run `node src/render.js <work> [1,2,3,4]` and `bash src/build.sh <work> . ["1 2 3 4"]`.
+
+Story 3 with Hagit (`setup(6)` in `src/stories.html`): her photo is passed as `?me=<url>` (render with `ME=<url> node src/render.js <work> 6`). Neither the photo nor that render is committed here.
