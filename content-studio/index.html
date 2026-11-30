@@ -79,7 +79,7 @@ src="https://www.facebook.com/tr?id=1326960187891724&ev=PageView&noscript=1"
       "mainEntity": [
         { "@type": "Question", "name": "המערכת כותבת ומפיקה את התוכן במקומי?", "acceptedAnswer": { "@type": "Answer", "text": "לא. הסטודיו מנהל את התוכן ועוזר לחשוב אותו: רעיונות, הוקים ותסריטים שנכתבים מתוך ספר המותג שלך. את הצילום, העריכה והפרסום את עושה בעצמך, או מזמינה ממני הפקה כשירות נפרד." } },
         { "@type": "Question", "name": "כמה עולה סטודיו תוכן למותג?", "acceptedAnswer": { "@type": "Answer", "text": "ההקמה עולה ₪2,500. במחיר מייסדות, לחמש הלקוחות הראשונות עד 31.12.2026, ההקמה עולה ₪1,990, ובמתנה 3 פיסות תוכן מוכנות לפרסום שמחכות ביומן. התחזוקה השוטפת עולה ₪390 לחודש, והיא לא כוללת יצירת תוכן. מי שסוגרת איתי גם אתר או עמוד נחיתה מקבלת את חודש התחזוקה הראשון בלי עלות." } },
-        { "@type": "Question", "name": "מה כלול ב-₪390 לחודש?", "acceptedAnswer": { "@type": "Answer", "text": "המערכת עצמה, האחסון של התוכן שלך, עדכונים ותיקונים, ומכסה חודשית של חשיבה עם Claude ושל יצירת תמונות והנפשות. יצירת תוכן והפקת וידאו אינן כלולות." } },
+        { "@type": "Question", "name": "מה כלול ב-₪390 לחודש?", "acceptedAnswer": { "@type": "Answer", "text": "המערכת עצמה, העוזרת שמציעה לך רעיונות, הוקים ותסריטים מתוך ספר המותג ומה שעבד, האחסון של התוכן שלך, עדכונים ותיקונים. העוזרת ויצירת התמונות וההנפשות עובדות עד מכסה חודשית. יצירת תוכן והפקת וידאו אינן כלולות." } },
         { "@type": "Question", "name": "צריך חשבון Metricool או חשבונות אחרים?", "acceptedAnswer": { "@type": "Answer", "text": "לתזמון ולתוצאות צריך חשבון Metricool וחשבון אינסטגרם עסקי. שניהם על שמך ועל חשבונך, ואת מחברת אותם בעצמך דרך ההתחברות הרשמית. אני לא מקבלת את הסיסמה שלך." } },
         { "@type": "Question", "name": "ELVÉA° הוא מותג אמיתי?", "acceptedAnswer": { "@type": "Answer", "text": "לא. ELVÉA° הוא עולם מותג קונספט בדיוני שבניתי בסטודיו. המייסדת, המוצרים והפוסטים הומצאו לצורך ההדגמה. המערכת שמוצגת עליו אמיתית." } },
         { "@type": "Question", "name": "אין לי ספר מותג. אפשר להתחיל?", "acceptedAnswer": { "@type": "Answer", "text": "כן. ההקמה כוללת ספר מותג מקוצר: הבטחה, קהל, קול, מילים שאומרים ולא אומרים, צבעים וכללי תוכן. הוא הבסיס שממנו המערכת עובדת." } },
@@ -294,6 +294,9 @@ figcaption{margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted)}
 .pts{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.55}
 .pts b{color:#fff;font-weight:600}
 .claude .scr{border-radius:16px}
+.claude .by{margin-top:14px;font-size:15px;color:#D9CBBB}
+.hk li span small{margin-top:4px;font-weight:400}
+.piece .next{padding:10px 12px;border-radius:10px;background:var(--e-soft)}
 .claude .scr small{display:block;font-size:12px;font-weight:600;color:var(--e-olive)}
 
 /* day one, in numbers */
@@ -510,7 +513,7 @@ section[id]{scroll-margin-top:72px}
               <li><span>מה אף פעם לא משתנה אצלנו? הקו.</span><em class="stt st-sched">שמור</em></li>
               <li><span>הפורמולה לא בוחרת צד. גם את לא צריכה.</span><em class="stt st-wait">חדש</em></li>
             </ul>
-            <div class="acts"><span>נסחי הוקים עם <bdi dir="ltr">Claude</bdi></span><span>הוק חדש</span></div>
+            <div class="acts"><span>הוקים מהעוזרת</span><span>הוק חדש</span></div>
           </div>
           <div class="view" id="v-brand" role="tabpanel" aria-labelledby="t-brand">
             <p class="promise">מרכיבים בוטניים.<br>חיבורים מדויקים.</p>
@@ -548,7 +551,29 @@ section[id]{scroll-margin-top:72px}
   </div>
 </div></section>
 
-<section class="sec" id="features"><div class="in">
+<section class="sec" id="assistant"><div class="in">
+  <div class="head rv"><span class="eye">Assistant · <b>העוזרת</b></span><h2>עוזרת תוכן <b>שמכירה את המותג שלך.</b></h2><p>היא קוראת את ספר המותג שלך, את מה שכבר עלה ואת מה שעבד. ובלחיצה אחת מציעה לך את השבועות הקרובים.</p></div>
+  <div class="claude rv">
+    <div>
+      <span class="no">Brand · Data · Next</span>
+      <h3>לא מנחשת. לומדת ממה שעבד לך.</h3>
+<p>כל רעיון מגיע עם משפט שמסביר מאיפה הוא בא: מספר המותג שלך, או מפוסט שכבר עלה והצליח.</p>
+      <ul class="pts"><li><b>רעיונות לשבועות הקרובים.</b> שישה בכל פעם, ישר למדף.</li><li><b>הוקים לפוסט.</b> שישה משפטי פתיחה בקול של המותג.</li><li><b>תסריט מלא.</b> הוק, מהלך, סיום וכיתוב לפוסט אחד.</li></ul>
+      <p class="by">מאחורי הקלעים עובד <bdi dir="ltr">Claude</bdi>, עד מכסה חודשית.</p>
+    </div>
+    <div class="scr" role="img" aria-label="הצעות העוזרת לשבועות הקרובים ב-ELVÉA°: מה עבד בחודש האחרון, ושלושה רעיונות חדשים שנגזרו ממנו.">
+      <div class="top2"><span class="name">השבועות הקרובים</span><span class="sub">הצעות מתוך מה שעבד</span></div>
+      <p><small>מה עבד החודש</small>״למה לבחור בין הצמח למעבדה?״ · 212 שמירות, הכי הרבה החודש</p>
+      <ul class="hk">
+        <li><span>מה העור שלך עושה בזמן שאת ישנה?<small>למה: הוק שפותח בשאלה נשמר הכי הרבה. עוד שאלה אחת.</small></span><em class="stt st-done">במדף</em></li>
+        <li><span>כמה טיפות זה באמת מספיק?<small>למה: שאלה, והבטחת הדיוק מספר המותג.</small></span><em class="stt st-sched">למדף</em></li>
+        <li><span>טקס של דקה אחת, בכל בוקר.<small>למה: ״טקס״ הוא מילה של המותג, ועוד לא עלה עליה פוסט.</small></span><em class="stt st-sched">למדף</em></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec tint" id="features"><div class="in">
   <div class="head rv"><span class="eye">Inside · <b>מה יש במערכת</b></span><h2>שבע לשוניות. <b>מותג אחד.</b></h2><p>כל לשונית עונה על שאלה אחת שעולה כשמנהלים תוכן.</p></div>
   <ul class="q">
     <li class="rv"><span class="tb">המותג</span><h3>איך המותג שלי נשמע?</h3><p>ספר המותג המקוצר שלך: הבטחה, קהל, קול, מילים שאומרים ומילים שלא, צבעים וכללי תוכן. ממנו נכתב כל השאר.</p></li>
@@ -560,55 +585,39 @@ section[id]{scroll-margin-top:72px}
     <li class="rv"><span class="tb">תוצאות</span><h3>מה עבד?</h3><p>התוצאות של כל ריל מופיעות ליד התוכן עצמו, כך שרואים מה עבד ולמה.</p></li>
     <li class="rv"><span class="tb">העלאה ותזמון</span><h3>ואיך זה עולה לאינסטגרם?</h3><p>מעלים את הקובץ לכרטיס של הפוסט, ומתזמנים דרך חשבון <bdi dir="ltr">Metricool</bdi> שלך.</p></li>
   </ul>
-  <div class="claude rv">
-    <div>
-      <span class="no">Claude</span>
-      <h3>לחשוב עם <bdi dir="ltr">Claude</bdi>, מתוך ספר המותג</h3>
-      <p>המערכת לא מנחשת. היא קוראת את ספר המותג שלך ואת מה שכבר עלה, ורק אז מציעה.</p>
-      <ul class="pts"><li><b>רעיונות לשבועות הבאים.</b> שישה רעיונות בכל פעם, ישר למדף.</li><li><b>הוקים לפוסט.</b> שישה משפטי פתיחה בקול של המותג.</li><li><b>תסריט מלא.</b> הוק, מהלך, סיום וכיתוב לפוסט אחד.</li></ul>
-    </div>
-    <div class="scr">
-      <div class="top2"><span class="name">La Rencontre</span><span class="sub">נסחי הוקים עם <bdi dir="ltr">Claude</bdi></span></div>
-      <p><small>נכתב מתוך ספר המותג</small>הקו · לא בוחרות צד · מפגש, מדויק, טקס</p>
-      <ul class="hk">
-        <li><span>עלה. טיפה. ונקודת מפגש אחת: העור שלך.</span><em class="stt st-done">נבחר</em></li>
-        <li><span>למה לבחור בין הצמח למעבדה?</span><em class="stt st-sched">שמרי לבנק</em></li>
-        <li><span>בטבע, שום דבר לא פועל לבד.</span><em class="stt st-sched">שמרי לבנק</em></li>
-      </ul>
-    </div>
-  </div>
   <p class="pnote">כחלק מ-<a class="more" href="/brandos-custom.html">BrandOS</a>, אפשר להוסיף למערכת גם יצירת תמונות והנפשות בשפת המותג, מאמרים, סוכן שעונה בקול המותג, עמודי נחיתה והצעות מחיר. אלה נבנים בהתאמה אישית, לפי מה שהעסק צריך.</p>
 </div></section>
 
-<section class="sec tint" id="demo"><div class="in">
+<section class="sec" id="demo"><div class="in">
   <div class="duo">
     <div class="head rv"><span class="eye">Demo · <b>פוסט אחד מבפנים</b></span><h2>כל פוסט מקבל <b>כרטיס אחד.</b></h2><p>לוחצים על פוסט ביומן, וכל מה ששייך לו נפתח במקום אחד. בלי לחפש את הכיתוב בוואטסאפ ואת הסרטון בטלפון.</p>
-      <ul class="list"><li><b>הסרטון או התמונות,</b> כפי שיעלו.</li><li><b>הוק, תסריט וכיתוב,</b> עם ניסוח מ-<bdi dir="ltr">Claude</bdi> בקול של המותג.</li><li><b>תאריך, שעה וסטטוס:</b> ממתין לאישור, מוכן, מתוזמן, פורסם.</li><li><b>התוצאות,</b> ליד התוכן עצמו.</li></ul>
+      <ul class="list"><li><b>הסרטון או התמונות,</b> כפי שיעלו.</li><li><b>הוק, תסריט וכיתוב,</b> עם ניסוח מהעוזרת בקול של המותג.</li><li><b>תאריך, שעה וסטטוס:</b> ממתין לאישור, מוכן, מתוזמן, פורסם.</li><li><b>התוצאות,</b> ליד התוכן עצמו. העוזרת לוקחת אותן בחשבון בהצעות הבאות.</li></ul>
       <p class="hint"><bdi dir="ltr">ELVÉA°</bdi> הוא עולם מותג קונספט בדיוני. אצלך המערכת תלבש את הצבעים, הקול והתוכן של המותג שלך.</p>
     </div>
     <figure class="rv">
-      <div class="frame" role="img" aria-label="כרטיס של פיסת תוכן אחת בסטודיו של ELVÉA°: ריל בשם La Rencontre, מתוזמן ל-10 בדצמבר, עם הוק, מהלך התסריט, כיתוב וסטטוס.">
+      <div class="frame" role="img" aria-label="כרטיס של פיסת תוכן שכבר עלתה בסטודיו של ELVÉA°: ריל בשם Deux Natures, עם הוק, תסריט, כיתוב, התוצאות שלו, והערה שהוא נכנס להצעות הבאות.">
         <div class="bar"><i></i><i></i><i></i><span>brandos · content studio</span></div>
         <div class="scr" aria-hidden="true">
-          <div class="top2"><span class="name">La Rencontre</span><span class="sub">ריל · יום חמישי 10.12 · 19:00</span></div>
+          <div class="top2"><span class="name">Deux Natures</span><span class="sub">ריל · עלה ביום חמישי 26.11 · 19:00</span></div>
           <div class="piece">
             <img src="/elvea/assets/img/fil-03.webp" width="960" height="1200" alt="" loading="lazy" decoding="async">
             <div class="f">
-              <ul class="pipe"><li>ממתין לאישור</li><li>מוכן</li><li class="on">מתוזמן</li><li>פורסם</li></ul>
-              <p><small>הוק</small>עלה. טיפה. ונקודת מפגש אחת: העור שלך.</p>
+              <ul class="pipe"><li>ממתין לאישור</li><li>מוכן</li><li>מתוזמן</li><li class="on">פורסם</li></ul>
+              <p><small>הוק</small>למה לבחור בין הצמח למעבדה?</p>
               <p><small>תסריט</small>העלה לבד. הטיפה לבד. הקו שמחבר ביניהם. הבקבוק.</p>
               <p><small>כיתוב</small>אנחנו לא בוחרות צד. מרכיבים בוטניים, חיבורים מדויקים.</p>
-              <p><small>תוצאות</small>יופיעו כאן אחרי הפרסום.</p>
+              <p><small>תוצאות</small>חשיפה 4,820 · שמירות 212 · שיתופים 38</p>
+              <p class="next"><small>הלאה</small>הכי הרבה שמירות החודש. העוזרת כבר הציעה עוד שאלה אחת בכיוון הזה.</p>
             </div>
           </div>
         </div>
       </div>
-      <figcaption>כרטיס התוכן: כל מה ששייך לפוסט אחד.</figcaption>
+      <figcaption>כרטיס של פוסט שכבר עלה: התוצאה, ומה שהיא מזיזה בהצעות הבאות.</figcaption>
     </figure>
   </div>
 </div></section>
 
-<section class="sec" id="setup"><div class="in">
+<section class="sec tint" id="setup"><div class="in">
   <div class="head rv"><span class="eye">Setup · <b>מה את מקבלת</b></span><h2>המערכת מגיעה מלאה, <b>לא ריקה.</b></h2><p>אני מקימה את הסטודיו עבורך, כך שביום הראשון כבר יש בו את המותג שלך ותוכן לעבוד איתו.</p></div>
   <div class="setup">
     <div class="rv">
@@ -628,15 +637,15 @@ section[id]{scroll-margin-top:72px}
       <div class="row"><span>הקמה, חד־פעמי</span><b>₪2,500</b></div>
       <div class="row" id="launch"><span class="pill">מחיר מייסדות</span><b>₪1,990</b><span>לחמש הלקוחות הראשונות, עד 31.12.2026. ומתנה: 3 פיסות תוכן מוכנות לפרסום, כבר ביומן שלך.</span>
         <div class="cd" id="cd" role="timer" aria-label="הזמן שנשאר למחיר המייסדות"><span><b data-u="d">--</b>ימים</span><span><b data-u="h">--</b>שעות</span><span><b data-u="m">--</b>דקות</span><span><b data-u="s">--</b>שניות</span></div></div>
-      <div class="row"><span>תחזוקה שוטפת</span><b>₪390 <small>לחודש</small></b><span>המערכת, האחסון והעדכונים. בלי יצירת תוכן.</span></div>
+      <div class="row"><span>תחזוקה שוטפת</span><b>₪390 <small>לחודש</small></b><span>המערכת, העוזרת שמכירה את המותג שלך, האחסון והעדכונים. בלי יצירת תוכן.</span></div>
       <p>סוגרת איתי גם <a class="more" href="/websites/">אתר או עמוד נחיתה</a>? חודש התחזוקה הראשון עליי.</p>
       <a class="btn" href="#talk">אני רוצה סטודיו תוכן למותג שלי</a>
     </div>
   </div>
-  <p class="pnote">חשבונות של צד שלישי, כמו <bdi dir="ltr">Metricool</bdi> ואינסטגרם, רשומים על שמך ועל חשבונך. החשיבה עם <bdi dir="ltr">Claude</bdi> ויצירת התמונות וההנפשות כלולות עד מכסה חודשית. הפקת וידאו היא שירות נפרד, והסרטון המוכן עולה ליומן שלך. פיסת תוכן במתנת המייסדות היא הוק, טקסט לפוסט וויזואל, מוכנים לפרסום. סרטונים לא כלולים בה ומתומחרים בנפרד.</p>
+  <p class="pnote">חשבונות של צד שלישי, כמו <bdi dir="ltr">Metricool</bdi> ואינסטגרם, רשומים על שמך ועל חשבונך. העוזרת ויצירת התמונות וההנפשות כלולות עד מכסה חודשית. הפקת וידאו היא שירות נפרד, והסרטון המוכן עולה ליומן שלך. פיסת תוכן במתנת המייסדות היא הוק, טקסט לפוסט וויזואל, מוכנים לפרסום. סרטונים לא כלולים בה ומתומחרים בנפרד.</p>
 </div></section>
 
-<section class="sec tint" id="fit"><div class="in">
+<section class="sec" id="fit"><div class="in">
   <div class="head rv"><span class="eye">Fit · <b>למי זה מתאים</b></span><h2>למי זה מתאים, <b>ולמי פחות.</b></h2></div>
   <div class="fit">
     <div class="rv"><h3>מתאים לך אם</h3><ul class="list"><li>יש לך עסק פעיל, והתוכן הוא משימה שנדחית לסוף היום.</li><li>את לא תמיד יודעת מה לפרסם ואיך לפתוח, ומעדיפה להתחיל מרעיון מוכן ולא מדף ריק.</li><li>את כבר כותבת עם <bdi dir="ltr">Claude</bdi> ומכינה ויזואלים, אבל לא זוכרת מה עלה, מה מחכה ומה עבד.</li></ul></div>
@@ -644,12 +653,12 @@ section[id]{scroll-margin-top:72px}
   </div>
 </div></section>
 
-<section class="sec" id="faq"><div class="in">
+<section class="sec tint" id="faq"><div class="in">
   <div class="head rv"><span class="eye">Questions · <b>לפני שמדברות</b></span><h2>מה שואלים לפני שמתחילים</h2></div>
   <div class="faq">
     <details open><summary>המערכת כותבת ומפיקה את התוכן במקומי?</summary><p>לא. הסטודיו מנהל את התוכן ועוזר לחשוב אותו: רעיונות, הוקים ותסריטים שנכתבים מתוך ספר המותג שלך. את הצילום, העריכה והפרסום את עושה בעצמך, או מזמינה ממני הפקה כשירות נפרד.</p></details>
     <details><summary>כמה עולה סטודיו תוכן למותג?</summary><p>ההקמה עולה ₪2,500. במחיר מייסדות, לחמש הלקוחות הראשונות עד 31.12.2026, ההקמה עולה ₪1,990, ובמתנה 3 פיסות תוכן מוכנות לפרסום שמחכות ביומן. התחזוקה השוטפת עולה ₪390 לחודש, והיא לא כוללת יצירת תוכן. מי שסוגרת איתי גם <a href="/websites/">אתר או עמוד נחיתה</a> מקבלת את חודש התחזוקה הראשון בלי עלות. <a href="#talk">לשיחת התאמה</a>.</p></details>
-    <details><summary>מה כלול ב-₪390 לחודש?</summary><p>המערכת עצמה, האחסון של התוכן שלך, עדכונים ותיקונים, ומכסה חודשית של חשיבה עם <bdi dir="ltr">Claude</bdi> ושל יצירת תמונות והנפשות. יצירת תוכן והפקת וידאו אינן כלולות.</p></details>
+    <details><summary>מה כלול ב-₪390 לחודש?</summary><p>המערכת עצמה, העוזרת שמציעה לך רעיונות, הוקים ותסריטים מתוך ספר המותג ומה שעבד, האחסון של התוכן שלך, עדכונים ותיקונים. העוזרת ויצירת התמונות וההנפשות עובדות עד מכסה חודשית. יצירת תוכן והפקת וידאו אינן כלולות.</p></details>
     <details><summary><span>צריך חשבון <bdi dir="ltr">Metricool</bdi> או חשבונות אחרים?</span></summary><p>לתזמון ולתוצאות צריך חשבון <bdi dir="ltr">Metricool</bdi> וחשבון אינסטגרם עסקי. שניהם על שמך ועל חשבונך, ואת מחברת אותם בעצמך דרך ההתחברות הרשמית. אני לא מקבלת את הסיסמה שלך.</p></details>
     <details><summary><span><bdi dir="ltr">ELVÉA°</bdi> הוא מותג אמיתי?</span></summary><p>לא. <a href="/elvea/"><bdi dir="ltr">ELVÉA°</bdi></a> הוא עולם מותג קונספט בדיוני שבניתי בסטודיו. המייסדת, המוצרים והפוסטים הומצאו לצורך ההדגמה. המערכת שמוצגת עליו אמיתית.</p></details>
     <details><summary>אין לי ספר מותג. אפשר להתחיל?</summary><p>כן. ההקמה כוללת ספר מותג מקוצר: הבטחה, קהל, קול, מילים שאומרים ולא אומרים, צבעים וכללי תוכן. הוא הבסיס שממנו המערכת עובדת. מי שרוצה מותג שלם יכולה להמשיך ל<a href="/brand-worlds/">עולם מותג</a>.</p></details>
