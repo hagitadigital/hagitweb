@@ -571,6 +571,15 @@
     .fig img { width: 100%; height: auto; border: 1px solid rgba(139, 115, 85, 0.15); }
     .fig figcaption { font-size: 0.9rem; line-height: 1.6; color: var(--color-chocolate-text); margin-top: 10px; }
     .cmp th:empty { border-bottom-color: transparent; }
+    .seal { position: relative; border: 1px solid rgba(139, 115, 85, 0.15); }
+    .seal > img { display: block; border: 0; }
+    .seal__stage { position: absolute; left: 35.417%; top: 30.292%; width: 29.167%; aspect-ratio: 1 / 1; }
+    .seal__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0; pointer-events: none; transition: opacity .5s; }
+    .seal__stage.loaded img { opacity: 0; }
+    .seal__stage model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; --progress-bar-color: var(--color-copper); --progress-bar-height: 2px; touch-action: pan-y; outline: none; cursor: grab; }
+    .seal__hint { position: absolute; bottom: -4%; left: 50%; transform: translateX(-50%); font-family: 'Heebo', sans-serif; font-size: clamp(0.7rem, 1.2vw, 0.85rem); letter-spacing: .08em; color: var(--color-copper-text); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s; }
+    .seal__stage.loaded .seal__hint { opacity: 1; }
+    .seal__stage.touched .seal__hint { opacity: 0; }
   </style>
 
   <!-- Favicon -->
@@ -704,7 +713,13 @@
       <p>תו האיכות של ORÉVA°&lrm; לא מבטיח תוצאה. הוא מספר איך המוצר נולד: נוסחה מהקליניקה, אצווה קטנה, ריכוז פעיל, בלי בושם.</p>
     </div>
     <figure class="fig">
-      <img src="images/oreva/spoke/quality.webp" width="1200" height="685" loading="lazy" alt="תו האיכות של ORÉVA°: סובבי את הבקבוק, כל מה שכתוב עליו עומד מאחוריו, בקבוק הסרום GLOW עם משאבת נחושת במרכז וארבעה קודים סביבו">
+      <div class="seal">
+        <img src="images/oreva/spoke/quality-stage.webp" width="1200" height="685" loading="lazy" alt="תו האיכות של ORÉVA°: סובבי את הבקבוק, כל מה שכתוב עליו עומד מאחוריו, עם ארבעה קודים סביב הבקבוק: ריכוז פעיל, ללא בושם, נוסחה מהקליניקה, אצווה קטנה">
+        <div class="seal__stage" id="sealStage" data-src="oreva/assets/glow-3d.glb" data-poster="oreva/assets/glow-3d.webp">
+          <img src="oreva/assets/glow-3d.webp" width="900" height="900" loading="lazy" alt="GLOW Daily Serum, בקבוק זכוכית חלבית עם משאבת נחושת">
+          <span class="seal__hint" aria-hidden="true">גררי לסובב</span>
+        </div>
+      </div>
       <figcaption>תו האיכות: ארבעה דברים שהבקבוק מתחייב אליהם, בלי הבטחה של תוצאה.</figcaption>
     </figure>
 
@@ -811,6 +826,27 @@
       var a=t&&t.closest?t.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"]'):null;
       if(a)gtag('event','whatsapp_click',{link_url:a.href,page_path:location.pathname});
     },true);
+  })();
+  </script>
+  <script>
+  (function(){
+    var stage=document.getElementById('sealStage'); if(!stage||!('IntersectionObserver' in window))return;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var io=new IntersectionObserver(function(es){ if(!es[0].isIntersecting)return; io.disconnect(); mount(); },{rootMargin:'240px 0px'});
+    io.observe(stage);
+    function mount(){
+      import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js').then(function(){
+        var mv=document.createElement('model-viewer');
+        mv.setAttribute('src',stage.dataset.src); mv.setAttribute('poster',stage.dataset.poster); mv.setAttribute('alt','GLOW Daily Serum בתלת-ממד, גררי לסובב');
+        ['camera-controls','disable-zoom','disable-pan'].forEach(function(a){mv.setAttribute(a,'');});
+        if(!still){ mv.setAttribute('auto-rotate',''); mv.setAttribute('auto-rotate-delay','3500'); mv.setAttribute('rotation-per-second','14deg'); }
+        mv.setAttribute('camera-orbit','-15deg 84deg 105%'); mv.setAttribute('min-camera-orbit','auto auto 40%');
+        mv.setAttribute('interaction-prompt','none'); mv.setAttribute('shadow-intensity','0.9'); mv.setAttribute('shadow-softness','0.8'); mv.setAttribute('exposure','1.05'); mv.setAttribute('environment-image','neutral');
+        mv.addEventListener('load',function(){ stage.classList.add('loaded'); });
+        mv.addEventListener('pointerdown',function(){ stage.classList.add('touched'); });
+        stage.insertBefore(mv, stage.firstChild);
+      }).catch(function(){});
+    }
   })();
   </script>
 </body>
