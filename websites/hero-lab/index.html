@@ -90,12 +90,21 @@ header.top nav a.btn,header.top nav a.btn:hover{color:var(--cream)}
 header.top .btn{min-height:44px;padding:0 22px;font-size:16px}
 
 /* opening */
-.open{padding-block:88px 72px}
-.open .in{display:flex;flex-direction:column;gap:26px}
-.open h1{font-size:clamp(42px,6.4vw,88px);max-width:12em}
-.lead{font-size:22px;max-width:34em}
-.note{font-size:17px;color:var(--muted);max-width:40em}
-.method{position:relative;margin-top:30px;max-width:760px;direction:ltr}
+.open{padding-block:28px 56px}
+.open .in{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:8px 40px;align-items:center}
+.open .in>*{min-width:0}
+.copy{display:flex;flex-direction:column;gap:20px}
+.open h1{font-size:clamp(40px,5vw,72px)}
+.lead{font-size:20px;max-width:32em}
+.note{font-size:16px;color:var(--muted)}
+.method{position:relative;margin-top:8px;max-width:620px;direction:ltr}
+.open nav{grid-column:1/-1}
+/* a fan of three phones, each a real hero */
+.fan{position:relative;height:560px}
+.fan .ph{position:absolute;bottom:10px;left:50%;width:220px;margin-left:-110px;transform-origin:50% 165%;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.fan .ph:nth-child(2){z-index:2}
+.fan.on .ph:nth-child(1){transform:rotate(-15deg)}
+.fan.on .ph:nth-child(3){transform:rotate(15deg)}
 .method .line{position:relative;height:18px}
 .method .line::before{content:"";position:absolute;inset:8px 0 auto;height:1px;background:var(--line)}
 .method .line i{position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;background:var(--copper);animation:tick 7s cubic-bezier(.5,0,.4,1) infinite}
@@ -103,7 +112,7 @@ header.top .btn{min-height:44px;padding:0 22px;font-size:16px}
 .method ol{display:flex;justify-content:space-between;padding:0;margin:14px 0 0;list-style:none;direction:rtl;font-size:17px;color:var(--text);gap:12px}
 .method ol b{font:500 17px var(--latin);color:var(--copper-deep);margin-inline-end:6px;letter-spacing:.08em}
 
-.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:40px}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
 .idx a{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-size:17px;transition:border-color .3s,transform .3s}
 .idx a:hover{border-color:var(--copper);transform:translateY(-2px)}
 .idx b{font:500 16px var(--latin);color:var(--muted);letter-spacing:.06em}
@@ -164,20 +173,26 @@ footer a{color:var(--muted)}
 
 @media (max-width:900px){
   .idx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .open .in{grid-template-columns:1fr}
+  .fan{height:420px;margin-top:12px}
+  .fan .ph{width:160px;margin-left:-80px;border-radius:30px;padding:7px}
+  .fan .ph .scr{border-radius:24px}
   .shots{grid-template-columns:1fr;gap:28px}
   .ph{width:min(250px,72%);margin-inline:auto}
 }
 @media (max-width:640px){
   body{font-size:17px}
   header.top nav a:not(.btn){display:none}
-  .open{padding-block:56px 48px}
-  .lead{font-size:19px}
+  .open{padding-block:24px 40px}
+  .idx a{padding:10px;gap:8px;font-size:15px;white-space:nowrap}
+  .lead{font-size:18px}
   .method ol{font-size:15px}
   .ch{padding-block:52px}
   .legend{margin-inline-start:0}
 }
 @media (prefers-reduced-motion:reduce){
   .method .line i{animation:none;left:calc(100% - 18px)}
+  .fan .ph{transition:none}
   .ch,.k3,.k3 i{transition:none}
   .scr::after{display:none}
   .btn{transition:none}
@@ -197,14 +212,103 @@ footer a{color:var(--muted)}
 
 <main>
 <section class="open"><div class="in">
+  <div class="copy">
   <span class="eye">Hero Lab · <b>מעבדת הירו</b></span>
   <h1>מה העמוד מבטיח <b>ב־3 שניות?</b></h1>
   <p class="lead">לפני שמישהי קוראת, גוללת או לוחצת, ההירו כבר ענה לה על שאלה אחת: מה אני מקבלת כאן. שמונה הירואים של עמודי נחיתה. כל אחד נפתח בשני צבעים בלבד, ואז נכנס הצבע השלישי ומדליק את מה שצריך ללחוץ עליו.</p>
-  <p class="note">כל המותגים כאן בדויים. אלה קונספטים שבניתי כדי להראות את השיטה, לא אתרים של לקוחות. שניים מהם, גבוהה ומסלול, הם כיוון של הסטודיו מאפס.</p>
+  <p class="note">כל המותגים כאן בדויים: קונספטים שבניתי כדי להראות את השיטה, לא אתרים של לקוחות.</p>
   <div class="method" aria-hidden="true">
     <div class="line"><i></i></div>
     <ol><li><b>01</b>הבטחה אחת</li><li><b>02</b>שני צבעים</li><li><b>03</b>צבע שלישי לפעולה</li></ol>
   </div>
+  </div>
+  <div class="fan" id="fan" aria-hidden="true"><figure class="ph" style="--c3:#FF2E8C;--a3:#FF2E8C"><div class="scr" data-w="390"><div class="hx" style="width:390px;height:844px"><div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #ECE3CF; color: #1F4A3A; font-family: 'Assistant', sans-serif; overflow: hidden; display: flex; flex-direction: column">
+  <header style="height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 24px">ירוק בבית</div>
+    <span style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#1F4A3A" stroke-width="2.2" stroke-linecap="round"></path></svg>
+    </span>
+  </header>
+  <div style="padding: 12px 24px 0; display: flex; flex-direction: column; gap: 16px">
+    <p style="margin: 0; font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 46px; line-height: 1.04">צמח שלא ימות לך.<br><span style="font-weight: 500">או שנחליף אותו.</span></p>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5">כרטיס השקיה לפי החלון שלך. נבל ב־60 יום? שולחים חדש.</p>
+    <span style="text-decoration: none; display: block; text-align: center; background: #1F4A3A; color: #ECE3CF; border-radius: 12px; padding: 17px; font-size: 19px; font-weight: 700">מצאו צמח לחלון שלכם</span>
+  </div>
+  <div style="flex-grow: 1; position: relative">
+    <div style="position: absolute; bottom: 0; right: 24px; left: 24px; top: 24px; border-radius: 170px 170px 0 0; overflow: hidden; background: #E9DDC4">
+      <video class="hv" data-src="/images/hero-lab/05-plants.mp4" poster="/images/hero-lab/05-plants.webp" muted loop playsinline preload="none" aria-label="פוטוס בעציץ קרמיקה בהיר עם תג ורוד" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block"></video>
+    </div>
+    <div style="position: absolute; top: 18px; left: 22px; width: 108px; height: 108px; border-radius: 999px; background: var(--a3); color: #0F2219; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-10deg); text-align: center">
+      <div style="font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: 34px; line-height: 1">60</div>
+      <div style="font-size: 13px; font-weight: 700; line-height: 1.2">ימים<br>החלפה חינם</div>
+    </div>
+  </div>
+</div></div></div></figure><figure class="ph" style="--c3:#FFD700;--a3:#FFD700"><div class="scr" data-w="390"><div class="hx" style="width:390px;height:844px"><div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #B7D8F5; color: #14243D; font-family: 'Rubik', sans-serif; overflow: hidden; display: flex; flex-direction: column">
+  <header style="height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-family: 'Secular One', sans-serif; font-size: 26px; color: #E10600">סנפיר</div>
+    <span style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#14243D" stroke-width="2.2" stroke-linecap="round"></path></svg>
+    </span>
+  </header>
+  <div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="align-self: flex-start; background: var(--a3); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 14px">גילאי 4–9 · קבוצות של 4</div>
+    <p style="margin: 0; font-family: 'Secular One', sans-serif; font-weight: 400; font-size: 52px; line-height: 1; color: #E10600">8 שיעורים.<br>והוא שוחה לבד.</p>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5">בשיעור השמיני הוא חוצה את הבריכה בלי מצופים. לא חצה? השיעור הבא עלינו.</p>
+    <span style="text-decoration: none; display: block; text-align: center; background: var(--a3); border-radius: 16px; padding: 17px; font-size: 19px; font-weight: 700; box-shadow: 0 5px 0 #14243D">שריינו שיעור ניסיון</span>
+  </div>
+  <div style="position: relative; margin: 26px 24px 24px; flex-grow: 1; border-radius: 26px; overflow: hidden; box-shadow: 0 16px 40px rgba(20,36,61,0.18)">
+    <video class="hv" data-src="/images/hero-lab/01-swim.mp4" poster="/images/hero-lab/01-swim.webp" muted loop playsinline preload="none" aria-label="ילד שוחה לבד לאורך הבריכה" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; display: block"></video>
+    <div style="position: absolute; right: 12px; left: 12px; bottom: 12px; background: #FFFFFF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between">
+        <div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: #FFFFFF; border: 2px solid #E10600; color: #E10600">1</div>
+<div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: #FFFFFF; border: 2px solid #E10600; color: #E10600">2</div>
+<div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: #FFFFFF; border: 2px solid #E10600; color: #E10600">3</div>
+<div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: #FFFFFF; border: 2px solid #E10600; color: #E10600">4</div>
+<div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: #FFFFFF; border: 2px solid #E10600; color: #E10600">5</div>
+<div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: #FFFFFF; border: 2px solid #E10600; color: #E10600">6</div>
+<div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: #FFFFFF; border: 2px solid #E10600; color: #E10600">7</div>
+<div style="width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Secular One', sans-serif; font-size: 14px; background: var(--a3); border: 3px solid #E10600; color: #14243D">8</div>
+      </div>
+      <div style="font-family: 'Secular One', sans-serif; font-size: 16px; text-align: center">שיעור 8: חצה את הבריכה לבד</div>
+    </div>
+  </div>
+</div></div></div></figure><figure class="ph" style="--c3:#FF3D8B;--a3:#FF3D8B"><div class="scr" data-w="390"><div class="hx" style="width:390px;height:844px"><div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #0F1B3D; color: #FFFFFF; font-family: 'Rubik', sans-serif; overflow: hidden; display: flex; flex-direction: column; position: relative; z-index: 0">
+  <div style="position: absolute; inset: 0; z-index: -1"><video class="hv" data-src="/images/hero-lab/03-barber.mp4" poster="/images/hero-lab/03-barber.webp" muted loop playsinline preload="none" aria-label="ספר מסיים תספורת ללקוח מחייך" style="width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; display: block"></video><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,27,61,0.96) 0%, rgba(15,27,61,0.9) 48%, rgba(15,27,61,0.25) 72%, rgba(15,27,61,0.55) 100%)"></div></div>
+  <header style="height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-weight: 800; font-size: 26px">תור<span style="color: var(--a3)">.</span></div>
+    <span style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg>
+    </span>
+  </header>
+  <div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <p style="margin: 0; font-size: 50px; line-height: 1.04; font-weight: 800">תור למספרה<br>בשתי לחיצות.</p>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #C9D1EA">רואים מי פנוי עכשיו ליד הבית, בוחרים שעה, וזהו.</p>
+    <span style="text-decoration: none; display: block; text-align: center; background: var(--a3); color: #0F1B3D; border-radius: 999px; padding: 17px; font-size: 19px; font-weight: 800">מצאו תור פנוי</span>
+  </div>
+  
+  <div style="position: relative; margin: auto 24px 24px; background: #FFFFFF; color: #0F1B3D; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 40px rgba(0,0,0,0.35)">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <div style="font-weight: 700; font-size: 17px">המספרה של אבי</div>
+      <div style="font-size: 13px; color: #5A6688">5 דק׳ ממך</div>
+    </div>
+    <div style="font-size: 14px; font-weight: 500">לחיצה 1 · שעה</div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="border-radius: 10px; padding: 10px 0; text-align: center; font-size: 15px; font-weight: 700; background: #EEF0F6" dir="ltr">16:00</div>
+<div style="border-radius: 10px; padding: 10px 0; text-align: center; font-size: 15px; font-weight: 700; background: #EEF0F6" dir="ltr">16:45</div>
+<div style="border-radius: 10px; padding: 10px 0; text-align: center; font-size: 15px; font-weight: 700; background: var(--a3)" dir="ltr">17:30</div>
+<div style="border-radius: 10px; padding: 10px 0; text-align: center; font-size: 15px; font-weight: 700; background: #EEF0F6" dir="ltr">18:15</div>
+<div style="border-radius: 10px; padding: 10px 0; text-align: center; font-size: 15px; font-weight: 700; background: #EEF0F6" dir="ltr">19:00</div>
+<div style="border-radius: 10px; padding: 10px 0; text-align: center; font-size: 15px; font-weight: 700; background: #EEF0F6" dir="ltr">19:45</div>
+    </div>
+    <div style="font-size: 14px; font-weight: 500">לחיצה 2 · אישור</div>
+    <div style="display: flex; gap: 10px; align-items: center; background: #FFE3EE; border-radius: 12px; padding: 12px">
+      <div style="width: 24px; height: 24px; border-radius: 999px; background: var(--a3); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0F1B3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <div style="font-size: 15px; font-weight: 500">נקבע ל־17:30. תזכורת שעה לפני.</div>
+    </div>
+  </div>
+</div></div></div></figure></div>
   <nav aria-label="שמונה ההירואים"><ul class="idx"><li><a href="#h01"><span class="mini" style="--c1:#B7D8F5;--c2:#E10600;--c3:#FFD700" aria-hidden="true"><i></i><i></i><i></i></span><b>01</b> סנפיר</a></li><li><a href="#h02"><span class="mini" style="--c1:#1E1E1C;--c2:#D8CBB3;--c3:#2F6BFF" aria-hidden="true"><i></i><i></i><i></i></span><b>02</b> מאזן</a></li><li><a href="#h03"><span class="mini" style="--c1:#0F1B3D;--c2:#FFFFFF;--c3:#FF3D8B" aria-hidden="true"><i></i><i></i><i></i></span><b>03</b> תור.</a></li><li><a href="#h04"><span class="mini" style="--c1:#E9722E;--c2:#1C2547;--c3:#00DCF2" aria-hidden="true"><i></i><i></i><i></i></span><b>04</b> כחול עמוק</a></li><li><a href="#h05"><span class="mini" style="--c1:#ECE3CF;--c2:#1F4A3A;--c3:#FF2E8C" aria-hidden="true"><i></i><i></i><i></i></span><b>05</b> ירוק בבית</a></li><li><a href="#h06"><span class="mini" style="--c1:#DDD5C4;--c2:#2E5A3F;--c3:#F2462E" aria-hidden="true"><i></i><i></i><i></i></span><b>06</b> טרי.</a></li><li><a href="#h07"><span class="mini" style="--c1:#EBCFC3;--c2:#3B2418;--c3:#B9D27A" aria-hidden="true"><i></i><i></i><i></i></span><b>07</b> גבוהה</a></li><li><a href="#h08"><span class="mini" style="--c1:#0B2E33;--c2:#E3F1EC;--c3:#FFC531" aria-hidden="true"><i></i><i></i><i></i></span><b>08</b> מסלול</a></li></ul></nav>
 </div></section>
 
@@ -1053,6 +1157,7 @@ footer a{color:var(--muted)}
 (function(){
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches, io='IntersectionObserver' in window;
+var fan=document.getElementById('fan'); if(fan) setTimeout(function(){ fan.classList.add('on'); }, calm?0:250);
 document.documentElement.classList.add('js');
 
 /* every mockup is drawn at its real size (1440 / 390) and scaled to its frame */
