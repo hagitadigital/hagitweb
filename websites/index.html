@@ -141,7 +141,24 @@ p.lead{font-size:21px;max-width:27em}
 /* shelves */
 .shelf{border-top:1px solid var(--line)}
 .shelf.tint{background:var(--beige)}
-.hlab{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);color:var(--text)}
+/* Hero Lab band: three real heroes fanned beside the method */
+.hlab{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:64px;padding:44px 48px;border-radius:22px;background:var(--cream);border:1px solid var(--line);overflow:hidden}
+.hlab>*{min-width:0}
+.hlab .hc{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.hlab h3{font-size:clamp(28px,3vw,40px)}
+.hlab h3 b{font-weight:700;color:var(--copper-deep)}
+.hlab p{font-size:18px;max-width:30em}
+.hlab ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.hlab li{font-size:15px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 14px;background:#fff}
+.hlab li b{font:600 15px var(--en);color:var(--copper-deep);margin-inline-end:6px}
+.hlab .btn{margin-top:8px}
+.hfan{position:relative;display:block;height:400px}
+.hfan img{position:absolute;bottom:0;left:50%;width:168px;height:auto;margin-left:-84px;border-radius:26px;border:7px solid #1A1614;background:#1A1614;box-shadow:0 30px 60px -34px #2a201a99;transform-origin:50% 160%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hfan img:nth-child(1){transform:rotate(-13deg)}
+.hfan img:nth-child(2){z-index:2}
+.hfan img:nth-child(3){transform:rotate(13deg)}
+.hfan:hover img:nth-child(1){transform:rotate(-17deg)}
+.hfan:hover img:nth-child(3){transform:rotate(17deg)}
 .shelf .head{position:relative;padding-inline-start:84px}
 .shelf .head .no{position:absolute;right:0;top:-6px;font:500 58px/1 var(--latin);color:var(--copper);direction:ltr}
 .case{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -278,6 +295,11 @@ section[id]{scroll-margin-top:72px}
   .shelf .head{padding-inline-start:0;padding-top:58px}
   .shelf .head .no{top:0;font-size:48px}
   .also{margin-top:56px}
+  .hlab{grid-template-columns:1fr;gap:28px;margin-top:48px;padding:28px 22px 32px}
+  .hfan{order:-1;height:300px}
+  .hfan img{width:128px;margin-left:-64px;border-width:5px;border-radius:20px}
+  .hfan img:nth-child(1){transform:rotate(-10deg)}
+  .hfan img:nth-child(3){transform:rotate(10deg)}
   form.lead{padding:24px 20px}
 }
 @media (max-width:480px){.logo>span:last-child{display:none}}
@@ -363,7 +385,16 @@ section[id]{scroll-margin-top:72px}
       <a class="more" href="/landing/mirvach/" target="_blank" rel="noopener" data-ex="mirvach-landing">לעמוד החי ←</a>
     </article>
   </div>
-  <p class="hlab rv"><span>מה עמוד נחיתה מבטיח ב־3 שניות? שמונה הירואים, מפורקים לשני צבעים ולצבע שלישי שמסמן את הפעולה.</span><a class="more" href="/websites/hero-lab/" data-ex="hero-lab">ל-Hero Lab ←</a></p>
+  <div class="hlab rv">
+    <div class="hc">
+      <span class="eye">Hero Lab · <b>מעבדת הירו</b></span>
+      <h3>מה העמוד מבטיח <b>ב־3 שניות?</b></h3>
+      <p>לפני שקוראים, גוללים או לוחצים, ההירו כבר ענה על שאלה אחת: מה מקבלים כאן. שמונה הירואים של עמודי נחיתה, כל אחד נפתח בשני צבעים, ואז נכנס צבע שלישי ומדליק את מה שצריך ללחוץ עליו.</p>
+      <ol><li><b>01</b>הבטחה אחת</li><li><b>02</b>שני צבעים</li><li><b>03</b>צבע שלישי לפעולה</li></ol>
+      <a class="btn" href="/websites/hero-lab/" data-ex="hero-lab">לשמונה ההירואים ←</a>
+    </div>
+    <a class="hfan" href="/websites/hero-lab/" data-ex="hero-lab" tabindex="-1" aria-hidden="true"><img src="/images/hero-lab/fan-1.webp" width="390" height="844" alt="" loading="lazy" decoding="async"><img src="/images/hero-lab/fan-2.webp" width="390" height="844" alt="" loading="lazy" decoding="async"><img src="/images/hero-lab/fan-3.webp" width="390" height="844" alt="" loading="lazy" decoding="async"></a>
+  </div>
 </div></section>
 
 <section class="shelf sec" id="content"><div class="in">
