@@ -1,8 +1,8 @@
-# CHASEN° · "תקשיבו לשנייה הראשונה." — 18.6s studio reel (9:16).
-# Builds reel.html next to this file. Render: node <skill>/scripts/render.js reel.html 18.6 out.mp4
+# CHASEN° · "תקשיבו לשנייה הראשונה." — 21s studio reel (9:16).
+# Builds reel.html next to this file. Render: node <skill>/scripts/render.js reel.html 21 out.mp4
 import os, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = 18.6
+D = 21.0
 OP_FROM = 37   # opener starts at 1.5s: 0.85s of stillness, then the whisk hits the bowl (sound)
 SND = 0.85
 def P(t): return '%.3f%%' % (max(0, min(D, t)) / D * 100)
@@ -57,7 +57,7 @@ html.append('<div style="position:absolute;top:1590px;left:0;right:0;text-align:
 html.append('</section>')
 
 # ── S2 · 5.0–8.2 the site's whisking film, relit: dark grade + a raking copper light ──
-A2, B2 = 3.6, 6.8
+A2, B2 = 3.6, 6.4
 html.append('<section class="scene" style="%s;background:#0B0D09">' % show(A2, B2, .2))
 html.append('<div class="stack" style="filter:brightness(.62) contrast(1.28) saturate(1.15)">%s</div>' % seq('a/ch/ch_%03d.jpg', 31, 96, 1, A2, (B2 - A2) / 66))
 html.append('<div class="stack" style="mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(196,118,90,.9),rgba(196,118,90,0) 60%)"></div>')
@@ -70,27 +70,77 @@ html.append('''<div style="position:absolute;top:1360px;left:60px;right:60px;tex
 </div>''' % (HE, CREAM, rise(A2 + .3, .5, 120), rise(A2 + .8, .5, 130)))
 html.append('</section>')
 
-# ── S3 · 8.2–11.2 powder: three labels, three words ──────────────────────────────
-A3, B3 = 6.8, 9.8
-html.append('<section class="scene" style="%s;background:%s">' % (show(A3, B3, .2), CREAM))
-html.append('<div class="stack" style="filter:contrast(1.08) saturate(1.1)">%s</div>' % seq('a/po/po_%03d.jpg', 1, 96, 1, A3, (B3 - A3) / 96))
-html.append('<div class="stack" style="background:linear-gradient(180deg,rgba(244,231,213,.85) 0%,rgba(244,231,213,0) 30%)"></div>')
-W3 = [('Poudre.', '01', A3 + .15), ('Eau.', '02', A3 + 1.15), ('Geste.', '03', A3 + 2.1)]
-for i, (w, num, t) in enumerate(W3):
-    end = W3[i + 1][2] if i < 2 else B3 + 1
-    html.append('<div style="position:absolute;top:190px;left:0;right:0;text-align:center;%s;font-size:190px;line-height:1;color:%s;%s" dir="ltr">%s</div>' % (CO, DEEP, show(t, end - .2, .1), w))
-labels = [('01 · Poudre', 'top:1690px;left:70px', A3 + .15), ('02 · Eau', 'top:1690px;left:0;right:0;text-align:center', A3 + 1.15), ('03 · Geste', 'top:1690px;right:70px', A3 + 2.1)]
-for txt, pos, t in labels:
-    html.append('<div style="position:absolute;%s;%s;font-size:22px;color:%s;%s" dir="ltr">%s</div>' % (pos, LA, DEEP, rise(t, .4, 16), txt))
-html.append('<div style="position:absolute;top:1660px;left:70px;right:70px;height:2px;background:%s;transform-origin:left;%s"></div>' % (COPPER, 'animation-name:%s' % kf('0%%,%s{transform:scaleX(0)}%s,100%%{transform:scaleX(1)}' % (P(A3 + .1), P(B3 - .3)))))
+# ── S3 · 6.4–12.1 the live screen: the site's Atelier, recorded, on a phone turning in from the dark ──
+A3, B3 = 6.4, 12.1
+SCR0 = 6.5                                   # the screen recording starts (5.5s at 30fps)
+html.append('<section class="scene" style="%s;background:radial-gradient(ellipse 70%% 55%% at 50%% 52%%,#2A3A22 0%%,#121A10 55%%,#070806 100%%)">' % show(A3, B3, .2))
+html.append('<div class="stack" style="background:radial-gradient(circle at 50%% 52%%,rgba(196,118,90,.34) 0%%,rgba(196,118,90,0) 42%%);%s"></div>' %
+            ('animation-name:%s' % kf('0%%,%s{opacity:0}%s,100%%{opacity:1}' % (P(A3 + .2), P(A3 + 1.2)))))
+html.append('''<div style="position:absolute;top:150px;left:60px;right:60px;text-align:center;%s;color:%s" dir="rtl">
+  <div style="font-size:74px;font-weight:300;line-height:1.15;%s">הכוס הזאת עוד לא קיימת.</div>
+  <div class="sweep2" style="font-size:84px;font-weight:600;line-height:1.2;%s">עד שאת מכינה אותה.</div>
+</div>''' % (HE, CREAM, rise(A3 + .5, .5), rise(A3 + 1.1, .5)))
+turn = kf('0%%,%s{transform:rotateY(-78deg) rotateX(14deg) translateZ(-500px) translateY(120px)}%s{transform:rotateY(-16deg) rotateX(5deg) translateZ(0) translateY(0)}%s{transform:rotateY(12deg) rotateX(3deg) translateZ(40px)}%s,100%%{transform:rotateY(84deg) rotateX(2deg) translateZ(-200px)}' % (P(A3), P(A3 + 1.1), P(B3 - .5), P(B3 + .1)))
+sheen = kf('0%%,%s{transform:translateX(-120%%)}%s,%s{transform:translateX(120%%)}%s{transform:translateX(-120%%)}%s,100%%{transform:translateX(120%%)}' % (P(A3 + .7), P(A3 + 1.8), P(B3 - 1.6), P(B3 - 1.59), P(B3 - .5)))
+html.append('''<div style="position:absolute;left:0;right:0;top:470px;height:1240px;perspective:2200px;perspective-origin:50%% 40%%">
+ <div style="position:absolute;left:265px;top:20px;width:550px;height:1150px;transform-style:preserve-3d;animation-name:%s;animation-timing-function:cubic-bezier(.3,0,.2,1)">
+  <div style="position:absolute;inset:0;border-radius:74px;background:linear-gradient(135deg,#3A3631,#111 40%%,#1C1A17);box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 2px rgba(196,118,90,.45),inset 0 0 0 2px rgba(255,255,255,.08)"></div>
+  <div style="position:absolute;left:18px;top:18px;right:18px;bottom:18px;border-radius:58px;overflow:hidden;background:%s">
+   %s
+   <div class="stack" style="background:linear-gradient(115deg,rgba(255,255,255,0) 38%%,rgba(255,236,214,.28) 50%%,rgba(255,255,255,0) 62%%);animation-name:%s;animation-timing-function:linear"></div>
+   <div style="position:absolute;top:14px;left:50%%;width:150px;height:38px;margin-left:-75px;border-radius:20px;background:#0A0A0A"></div>
+  </div>
+ </div>
+</div>''' % (turn, CREAM, seq('a/scr/scr_%03d.jpg', 1, 165, 1, SCR0, 1 / 30), sheen))
+html.append('<div style="position:absolute;top:1760px;left:0;right:0;text-align:center;%s;font-size:22px;color:rgba(244,231,213,.75);%s" dir="ltr">L\'Atelier · chasen° · live</div>' % (LA, rise(A3 + 1.2, .5, 16)))
+html.append('</section>')
+
+# ── S3b · 12.1–16.6 six screens on a turning ring: the world's touchpoints ──
+A4b, B4b = 12.1, 16.6
+TP = [('wall', 'Le Mur', 'קיר המטרפות'), ('five', 'Les Cinq', 'חמש הכוסות'), ('kit', 'Le Coffret', 'ערכת הבית'),
+      ('card', 'La Carte', 'הכרטיס'), ('bag', 'Le Sac', 'השקית'), ('hand', 'À emporter', 'לדרך')]
+STEPS4 = [A4b + .55 + k * .72 for k in range(5)]      # the ring turns 60° at each step
+TURN = .42
+rk = '0%%,%s{transform:rotateY(0deg)}' % P(STEPS4[0])
+for k, t in enumerate(STEPS4):
+    rk += '%s,%s{transform:rotateY(%ddeg)}' % (P(t + TURN), P(STEPS4[k + 1]) if k < 4 else '100%', -60 * (k + 1))
+ringk = kf(rk)
+html.append('<section class="scene" style="%s;background:radial-gradient(ellipse 80%% 60%% at 50%% 46%%,#26331F 0%%,#0E140C 60%%,#060705 100%%)">' % show(A4b, B4b, .2))
+html.append('<div class="stack" style="background:radial-gradient(circle at 50%% 44%%,rgba(196,118,90,.30) 0%%,rgba(196,118,90,0) 40%%)"></div>')
+html.append('<div style="position:absolute;top:150px;left:0;right:0;text-align:center;%s;font-size:24px;color:rgba(244,231,213,.8);%s" dir="ltr">Chasen° · Les touchpoints</div>' % (LA, rise(A4b + .1, .4, 16)))
+slots = ''.join('''<div style="position:absolute;left:-200px;top:-300px;width:400px;height:600px;transform:rotateY(%ddeg) translateZ(430px);backface-visibility:hidden;-webkit-backface-visibility:hidden">
+  <img src="a/tp/%s.jpg" alt="" style="width:400px;height:600px;border-radius:30px;display:block;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 2px rgba(196,118,90,.35)">
+  <div style="position:absolute;inset:0;border-radius:30px;background:linear-gradient(115deg,rgba(255,255,255,0) 40%%,rgba(255,236,214,.18) 52%%,rgba(255,255,255,0) 64%%)"></div>
+</div>''' % (i * 60, slug) for i, (slug, _, _) in enumerate(TP))
+html.append('''<div style="position:absolute;left:540px;top:880px;width:0;height:0;perspective:1900px;perspective-origin:0 -120px">
+ <div style="position:absolute;transform-style:preserve-3d;transform:rotateX(-6deg)">
+  <div style="position:absolute;transform-style:preserve-3d;animation-name:%s;animation-timing-function:cubic-bezier(.55,0,.25,1)">%s</div>
+ </div>
+</div>''' % (ringk, slots))
+for i, (slug, fr, he) in enumerate(TP):
+    a = A4b + .1 if i == 0 else STEPS4[i - 1] + TURN - .1
+    b = STEPS4[i] + .05 if i < 5 else B4b + 1
+    html.append('<div style="position:absolute;top:1340px;left:0;right:0;display:flex;justify-content:center;align-items:baseline;gap:26px;%s" dir="rtl"><span style="%s;font-size:46px;font-weight:600;color:%s">%s</span><span style="%s;font-size:96px;color:%s" dir="ltr">%s</span></div>' % (
+        show(a, b, .12), HE, '#A9C47F', he, CO, CREAM, fr))
+html.append('<div style="position:absolute;top:1520px;left:0;right:0;display:flex;justify-content:center;gap:16px">%s</div>' % ''.join(
+    '<i style="display:block;width:12px;height:12px;border-radius:6px;background:%s;%s"></i>' % (COPPER, show(STEPS4[i - 1] + TURN - .1 if i else A4b + .1, STEPS4[i] + .05 if i < 5 else B4b + 1, .1)) if False else
+    '<i style="display:block;width:12px;height:12px;border-radius:6px;background:rgba(244,231,213,.28);position:relative"><b style="position:absolute;inset:0;border-radius:6px;background:%s;%s"></b></i>' % (COPPER, show(STEPS4[i - 1] + TURN - .1 if i else A4b + .1, STEPS4[i] + .05 if i < 5 else B4b + 1, .1)) for i in range(6)))
+CODES = {'wall': ['המטרפה', 'חמשת צבעי הטעמים', 'קרם חם'], 'five': ['חמשת צבעי הטעמים', 'סימן המטרפה', 'הכוס השכבתית'],
+         'kit': ['המטרפה', 'חמשת צבעי הטעמים', 'קרם חם'], 'card': ['כרטיס עם שם משלו', 'סימן המטרפה', 'הכוס השכבתית'],
+         'bag': ['המטרפה, ביד', 'סימן המטרפה', 'קרם חם'], 'hand': ['סימן המטרפה', 'צבע הטעם', 'הכוס השכבתית']}
+for i, (slug, fr, he) in enumerate(TP):
+    a = A4b + .1 if i == 0 else STEPS4[i - 1] + TURN - .1
+    b = STEPS4[i] + .05 if i < 5 else B4b + 1
+    chips = ''.join('<span style="padding:12px 30px;border:2px solid #6E9A45;border-radius:999px;background:rgba(244,231,213,.10);%s;font-size:34px;color:%s;white-space:nowrap">%s</span>' % (HE, CREAM, c) for c in CODES[slug])
+    html.append('<div style="position:absolute;top:1600px;left:40px;right:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;%s" dir="rtl">%s</div>' % (show(a, b, .12), chips))
 html.append('</section>')
 
 # ── S4 · 11.2–14.8 the pattern: the same glass, five flavours ─────────────────────
-A4, B4 = 9.8, 13.4
+A4, B4 = 16.6, 18.6
 FL = [('classic', 'Classique', '#4C6B33'), ('fraise', 'Fraise', '#C9878E'), ('hojicha', 'Hōjicha', '#9A6A43'), ('yuzu', 'Yuzu', '#C9A13B'), ('bleu', 'Bleu', '#5B78B0')]
 BGS = ['#4C6B33', '#B46F78', '#7E5634', '#B48F2E', '#4F6A9E']
 html.append('<section class="scene" style="%s">' % show(A4, B4, .15))
-steps = [A4 + i * .55 for i in range(5)]
+steps = [A4 + i * .4 for i in range(5)]
 bgk = '0%%,%s{background-color:%s}' % (P(steps[0]), BGS[0]) + ''.join('%s,%s{background-color:%s}' % (P(steps[i]), P((steps[i + 1] - .01) if i < 4 else D), BGS[i]) for i in range(1, 5))
 html.append('<div class="stack" style="animation-name:%s;animation-timing-function:steps(1,end)"></div>' % kf(bgk))
 drift = 'animation-name:%s;animation-timing-function:linear' % kf('0%%,%s{transform:translateY(0) rotate(-8deg)}%s,100%%{transform:translateY(-260px) rotate(-8deg)}' % (P(A4), P(B4)))
@@ -113,19 +163,8 @@ html.append('''<div style="position:absolute;top:720px;left:0;right:0;height:480
                  CO, FL[i][2] if i else '#A9C47F', show(steps[i] + (.02 if i else .3), (steps[i + 1] if i < 4 else B4 + 1) - .02, .06), 'N° 0%d · %s' % (i + 1, FL[i][1])) for i in range(5))))
 html.append('</section>')
 
-# ── S5 · 14.8–17.6 the glass fills; "La Carte." fills with it ──────────────────────
-A5, B5 = 13.4, 16.2
-html.append('<section class="scene" style="%s;background:%s">' % (show(A5, B5, .2), CREAM))
-html.append('<div class="stack" style="top:260px">%s</div>' % seq('a/ve/ve_%03d.jpg', 1, 72, 1, A5, (B5 - A5) / 72))
-html.append('<div class="stack" style="height:330px;background:%s"></div>' % CREAM)
-html.append('<div class="stack" style="top:250px;height:120px;background:linear-gradient(180deg,%s,rgba(244,231,213,0))"></div>' % CREAM)
-fill = 'animation-name:%s;animation-timing-function:cubic-bezier(.45,0,.3,1)' % kf('0%%,%s{background-position:0 0%%}%s,100%%{background-position:0 100%%}' % (P(A5 + .2), P(B5 - .4)))
-html.append('<div style="position:absolute;top:70px;left:0;right:0;text-align:center;%s;font-size:200px;line-height:1.05;-webkit-text-stroke:2px %s;color:transparent;background:linear-gradient(0deg,%s 0%%,%s 50%%,rgba(0,0,0,0) 50%%,rgba(0,0,0,0) 100%%);background-size:100%% 200%%;-webkit-background-clip:text;background-clip:text;%s" dir="ltr">La Carte.</div>' % (CO, MATCHA, MATCHA, MATCHA, fill))
-html.append('<div style="position:absolute;top:1700px;left:0;right:0;text-align:center;%s;font-size:58px;font-weight:500;color:%s;%s" dir="rtl">הכוס הזאת עוד לא קיימת.</div>' % (HE, DEEP, rise(A5 + 1.0, .5, 24)))
-html.append('</section>')
-
 # ── S6 · 17.6–20 end card in a closing spotlight (holds to the last frame) ────────
-A6 = 16.2
+A6 = 18.6
 html.append('<section class="scene" style="%s;background:#0A0B08">' % show(A6, D, .2))
 html.append('<div class="stack" style="background:radial-gradient(circle at 50%% 44%%,rgba(196,118,90,.38) 0%%,rgba(196,118,90,.08) 34%%,rgba(0,0,0,0) 60%%);transform-origin:50%% 44%%;%s"></div>' %
             ('animation-name:%s' % kf('0%%,%s{transform:scale(2.2);opacity:.4}%s,100%%{transform:scale(1);opacity:1}' % (P(A6), P(A6 + 1.6)))))
