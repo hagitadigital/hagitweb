@@ -8,3 +8,4 @@
 - Audio: opener audio 1.5–5.04s + two crossfaded loops of its whisking, +16dB, limiter, fade out 5.4–7.0s; silent after (room for an Instagram track).
 - **Version B** (`CHASEN-screens-B-*.mp4`, 19.2s, `src/gen_b.py` → `reel_b.html`): opener used from 2.33s so the whisk sound is on frame 0, phone lands in 0.55s and the screen recording starts at its first click, scenes ~1.5s shorter. Audio from 2.33s, fade out 4.6–6.0s.
 - Virality Predictor (first 15.9s, max 16s): A — overall 58 · hook 49 · sustain 87 · viral 58; engagement peaks at 0s and dips from 6s (phone entrance).
+- Virality Predictor B: overall 59 · hook 49 · sustain 88 · viral 58; same 0s peak, dip from ~6s is flatter (0.51 vs 0.49) and rises to 0.54 on the colour pattern. No credits charged for either analysis.
