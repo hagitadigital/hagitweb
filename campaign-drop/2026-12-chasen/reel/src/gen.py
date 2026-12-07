@@ -1,8 +1,8 @@
-# CHASEN° · "תקשיבו לשנייה הראשונה." — 21s studio reel (9:16).
-# Builds reel.html next to this file. Render: node <skill>/scripts/render.js reel.html 21 out.mp4
+# CHASEN° · "תקשיבו לשנייה הראשונה." — 22.5s studio reel (9:16).
+# Builds reel.html next to this file. Render: node <skill>/scripts/render.js reel.html 22.5 out.mp4
 import os, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = 21.0
+D = 22.5
 OP_FROM = 37   # opener starts at 1.5s: 0.85s of stillness, then the whisk hits the bowl (sound)
 SND = 0.85
 def P(t): return '%.3f%%' % (max(0, min(D, t)) / D * 100)
@@ -163,22 +163,38 @@ html.append('''<div style="position:absolute;top:720px;left:0;right:0;height:480
                  CO, FL[i][2] if i else '#A9C47F', show(steps[i] + (.02 if i else .3), (steps[i + 1] if i < 4 else B4 + 1) - .02, .06), 'N° 0%d · %s' % (i + 1, FL[i][1])) for i in range(5))))
 html.append('</section>')
 
-# ── S6 · 17.6–20 end card in a closing spotlight (holds to the last frame) ────────
+# ── S6 · 18.6–22.5 the promise, then the studio outro: it shrinks into the window (holds to the last frame) ──
 A6 = 18.6
-html.append('<section class="scene" style="%s;background:#0A0B08">' % show(A6, D, .2))
+SH = 19.9                                    # the world shrinks into the studio window
+S_BG, S_INK = '#FAF8F3', '#6B563F'
+# studio outro, behind the shrinking world
+html.append('<section class="scene" style="%s;background:%s">' % (show(SH, D, .25), S_BG))
+html.append('''<div style="position:absolute;top:96px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;%s">
+  <div style="font-size:28px;font-weight:500;letter-spacing:.06em;color:%s" dir="rtl"><span dir="ltr">CHASEN°</span> · עולם מותג 19</div>
+  <div style="font-size:64px;font-weight:600;line-height:1.2;color:%s;%s" dir="rtl">עוד לפני הלוגו,<br>כבר ידעת <span style="color:%s">מי זה</span>.</div>
+</div>''' % (HE, COPPER, S_INK, rise(SH + .35, .5, 24), COPPER))
+html.append('''<div style="position:absolute;top:1440px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;%s;%s">
+  <div style="font-size:46px;font-weight:500;line-height:1.3;color:%s" dir="rtl">ואת העסק שלך?<br>איך מזהים אותו בלי לראות?</div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 56px;background:%s;color:%s;border-radius:12px" dir="rtl"><span style="font-size:36px;font-weight:500">אבחון פער המותג</span><span style="font-size:22px;opacity:.8">30 דק׳ · בלי עלות</span></div>
+  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.3em;color:#8B7355" dir="ltr">HAGITANTEBI.CO.IL</div>
+</div>''' % (HE, rise(SH + .8, .5, 30), COPPER, S_INK, S_BG))
+for pos in ['top:412px;left:240px;border-top:2px solid;border-left:2px solid', 'top:412px;left:796px;border-top:2px solid;border-right:2px solid',
+            'top:1387px;left:240px;border-bottom:2px solid;border-left:2px solid', 'top:1387px;left:796px;border-bottom:2px solid;border-right:2px solid']:
+    html.append('<div style="position:absolute;%s;width:44px;height:44px;color:%s;border-color:%s;%s"></div>' % (pos, COPPER, COPPER, rise(SH + .6, .4, 0)))
+html.append('</section>')
+# the world's last card: full screen, then scaled to .5 inside the window
+shrink = kf('0%%,%s{transform:scale(1)}%s,100%%{transform:scale(.5)}' % (P(SH), P(SH + .8)))
+html.append('<section class="scene" style="%s;overflow:visible"><div class="stack" style="overflow:hidden;background:#0A0B08;transform-origin:50%% 46%%;box-shadow:0 50px 140px rgba(59,46,51,.3);animation-name:%s;animation-timing-function:cubic-bezier(.6,0,.2,1)">' % (show(A6, D, .2), shrink))
 html.append('<div class="stack" style="background:radial-gradient(circle at 50%% 44%%,rgba(196,118,90,.38) 0%%,rgba(196,118,90,.08) 34%%,rgba(0,0,0,0) 60%%);transform-origin:50%% 44%%;%s"></div>' %
-            ('animation-name:%s' % kf('0%%,%s{transform:scale(2.2);opacity:.4}%s,100%%{transform:scale(1);opacity:1}' % (P(A6), P(A6 + 1.6)))))
+            ('animation-name:%s' % kf('0%%,%s{transform:scale(2.2);opacity:.4}%s,100%%{transform:scale(1);opacity:1}' % (P(A6), P(A6 + 1.2)))))
 html.append('<div style="position:absolute;top:150px;left:0;right:0;text-align:center;%s;font-size:22px;color:rgba(244,231,213,.7)" dir="ltr">Le matcha ne se commande pas. Il se compose.</div>' % LA.replace('.32em', '.18em'))
-html.append('''<div style="position:absolute;top:640px;left:60px;right:60px;text-align:center;%s;color:%s" dir="rtl">
+html.append('''<div style="position:absolute;top:600px;left:60px;right:60px;text-align:center;%s;color:%s" dir="rtl">
   <div style="font-size:92px;font-weight:300;line-height:1.15;%s">מאצ'ה לא מזמינים.</div>
   <div class="sweep" style="font-size:150px;font-weight:600;line-height:1.15;%s">מרכיבים.</div>
-</div>''' % (HE, CREAM, rise(A6 + .25, .5), rise(A6 + .7, .5)))
-html.append('''<div style="position:absolute;top:1330px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:26px;%s">
-  <div style="%s;font-size:64px;color:%s" dir="ltr">Chasen° <span style="%s;font-style:normal;font-size:30px;color:rgba(244,231,213,.8)">· עולם מותג 19</span></div>
-  <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 56px;border:1.5px solid %s;border-radius:12px;color:%s" dir="rtl"><span style="%s;font-size:36px;font-weight:500">אבחון פער המותג</span><span style="%s;font-size:22px;opacity:.8">30 דק׳ · בלי עלות</span></div>
-  <div style="%s;font-size:20px;color:rgba(244,231,213,.6)" dir="ltr">Brand Worlds Studio · hagitantebi.co.il</div>
-</div>''' % (rise(A6 + 1.1, .5), CO, CREAM, HE, COPPER, CREAM, HE, HE, LA))
-html.append('</section>')
+</div>''' % (HE, CREAM, rise(A6 + .2, .5), rise(A6 + .55, .5)))
+html.append('<div style="position:absolute;top:1240px;left:0;right:0;text-align:center;%s;font-size:120px;color:%s;%s" dir="ltr">Chasen°</div>' % (CO, CREAM, rise(A6 + .8, .5)))
+html.append('<div style="position:absolute;top:1420px;left:0;right:0;text-align:center;font-family:\'Cormorant Garamond\',serif;font-size:26px;letter-spacing:.24em;color:rgba(244,231,213,.7);%s" dir="ltr">BRAND WORLDS STUDIO · WORLD N°19</div>' % rise(A6 + 1.0, .5, 16))
+html.append('</div></section>')
 
 page = '''<!doctype html>
 <html lang="he"><head><meta charset="utf-8"><title>CHASEN reel · listen</title>
@@ -195,7 +211,7 @@ html,body{margin:0;background:#000}
 @keyframes bf{0%%{opacity:0}.01%%{opacity:1}.5%%{opacity:1}.51%%,100%%{opacity:0}}
 /* copper light running through the letters */
 .sweep,.sweep2{color:transparent;background:linear-gradient(100deg,#F4E7D5 0%%,#F4E7D5 42%%,#FFD3A6 48%%,#E09A6E 50%%,#FFD3A6 52%%,#F4E7D5 58%%,#F4E7D5 100%%);background-size:300%% 100%%;-webkit-background-clip:text;background-clip:text;animation-name:sweep;animation-timing-function:linear}
-@keyframes sweep{0%%{background-position:100%% 0}%(sw1)s{background-position:0%% 0}%(sw1b)s,%(sw2)s{background-position:100%% 0}100%%{background-position:0%% 0}}
+@keyframes sweep{0%%{background-position:100%% 0}%(sw1)s{background-position:0%% 0}%(sw1b)s,%(sw2)s{background-position:100%% 0}%(sw3)s,100%%{background-position:0%% 0}}
 .sweep2{animation-name:sweep2}
 @keyframes sweep2{0%%,%(s2a)s{background-position:100%% 0}%(s2b)s,100%%{background-position:0%% 0}}
 /* sound bars under the hook */
@@ -218,5 +234,5 @@ for b in range(5):
         h = .18 if t < SND else .25 + .75 * abs(((s * (b + 2) * 7) % 11) / 10)
         fr.append('%s{transform:scaleY(%.2f)}' % (P(t), h))
     bars.append('@keyframes b%d{%s100%%{transform:scaleY(.25)}}' % (b, ''.join(fr)))
-open(os.path.join(HERE, 'reel.html'), 'w').write(page % dict(sw1=P(1.9), sw1b=P(1.91), sw2=P(A6 + .9), s2a=P(A2 + 1.2), s2b=P(A2 + 2.4), D=D, COPPER=COPPER, css='\n'.join(css), html='\n'.join(html), bars='\n'.join(bars)))
+open(os.path.join(HERE, 'reel.html'), 'w').write(page % dict(sw1=P(1.9), sw1b=P(1.91), sw2=P(A6 + .8), sw3=P(A6 + 1.9), s2a=P(A2 + 1.2), s2b=P(A2 + 2.4), D=D, COPPER=COPPER, css='\n'.join(css), html='\n'.join(html), bars='\n'.join(bars)))
 print('reel.html written · opener frames:', N_OP, '@', OP_FPS)
