@@ -42,6 +42,7 @@ if N_OP:
 html.append('<div class="stack" style="background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 58%,rgba(0,0,0,.72) 100%)"></div>')
 # top labels
 html.append('<div style="position:absolute;top:96px;left:0;right:0;text-align:center;%s;font-size:22px;color:rgba(244,231,213,.78)" dir="ltr">Chasen° · Bar à Matcha</div>' % LA)
+html.append('<div style="position:absolute;top:140px;left:0;right:0;text-align:center;%s;font-size:26px;font-weight:400;letter-spacing:.08em;color:rgba(244,231,213,.7)" dir="rtl">עולם קונספט · Brand Worlds Studio</div>' % HE)
 # the hook — on screen from frame 0, copper light runs through the letters
 html.append('''<div style="position:absolute;top:1290px;left:70px;right:70px;text-align:center;%s;%s" dir="rtl">
   <div class="sweep" style="font-size:112px;font-weight:300;line-height:1.08">תקשיבו</div>
@@ -171,7 +172,7 @@ S_BG, S_INK = '#FAF8F3', '#6B563F'
 # studio outro, behind the shrinking world
 html.append('<section class="scene" style="%s;background:%s">' % (show(SH, D, .25), S_BG))
 html.append('''<div style="position:absolute;top:96px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;%s">
-  <div style="font-size:28px;font-weight:500;letter-spacing:.06em;color:%s" dir="rtl"><span dir="ltr">CHASEN°</span> · עולם מותג 19</div>
+  <div style="font-size:28px;font-weight:500;letter-spacing:.06em;color:%s" dir="rtl"><span dir="ltr">CHASEN°</span> · עולם קונספט 19</div>
   <div style="font-size:64px;font-weight:600;line-height:1.2;color:%s;%s" dir="rtl">עוד לפני הלוגו,<br>כבר ידעת <span style="color:%s">מי זה</span>.</div>
 </div>''' % (HE, COPPER, S_INK, rise(SH + .35, .5, 24), COPPER))
 html.append('''<div style="position:absolute;top:1440px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;%s;%s">
