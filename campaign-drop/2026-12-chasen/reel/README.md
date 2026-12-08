@@ -9,3 +9,11 @@
 - **Version B** (`CHASEN-screens-B-*.mp4`, 19.2s, `src/gen_b.py` → `reel_b.html`): opener used from 2.33s so the whisk sound is on frame 0, phone lands in 0.55s and the screen recording starts at its first click, scenes ~1.5s shorter. Audio from 2.33s, fade out 4.6–6.0s.
 - Virality Predictor (first 15.9s, max 16s): A — overall 58 · hook 49 · sustain 87 · viral 58; engagement peaks at 0s and dips from 6s (phone entrance).
 - Virality Predictor B: overall 59 · hook 49 · sustain 88 · viral 58; same 0s peak, dip from ~6s is flatter (0.51 vs 0.49) and rises to 0.54 on the colour pattern. No credits charged for either analysis.
+
+## Version C — the little Hagit + copper line and ball + music (19.2s)
+- `CHASEN-screens-C-9x16.mp4`, `CHASEN-screens-C-4x5.mp4` (frame45.sh). Source: `src/gen_c.py` → `src/reel_c.html` (B's timeline plus an overlay layer at absolute times).
+- 2.85–5.25 the line draws under the whisk, the ball rolls to centre, she jumps in and balances on the ball; 5.05 the ball opens a copper portal into the phone. The S2 caption moved to the top.
+- 5.85–9.7 she drops onto the phone and sits on its top edge. 13.6–15.4 a line along the ink band; she leaps across the flavours with the ball. Outro: the ball rolls along the window top and she sits on its corner, waving.
+- Cut-outs: rembg `u2net_human_seg` (alpha matting) from her own studio photos, in `src/a/me/` — gitignored, never committed. Without them the overlay renders empty.
+- Audio: whisk sound from the opener (audioB) full for 1.3s, then down to 30%; the SITES-HAGIT 120 BPM music (`campaign-drop/2026-11-hagit-worlds/src/music.mp3`, branch ccr-819d20a7-ck4c3h) enters at 1.0s, fade out 18.0–19.2.
+- Rebuild: `cd src && python3 gen_c.py && node render.js reel_c.html 19.2 silent.mp4`, then mux audio.
