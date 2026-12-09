@@ -502,14 +502,14 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ======================= 3 · the flake: geometry ======================= */
   /* A wedge of 30°: apex at (0.5,1), top edge from (0.232,0) to (0.768,0). Cuts are strokes in that unit square.
      Unfolded = 12 copies, every other one mirrored: a true six-fold paper snowflake. */
-  var HALF = 0.268;
+  var HALF = 0.268, CUT = .085; /* cut width, as a share of the wedge height */
   function wedgeCanvas(strokes, S, color){
     var c = document.createElement('canvas'); c.width = c.height = S;
     var g = c.getContext('2d');
     g.beginPath(); g.moveTo(.5 * S, S); g.lineTo((.5 - HALF) * S, 0); g.lineTo((.5 + HALF) * S, 0); g.closePath();
     g.fillStyle = color || '#F3EEE3'; g.fill();
     g.globalCompositeOperation = 'destination-out';
-    g.lineCap = g.lineJoin = 'round'; g.lineWidth = S * .055;
+    g.lineCap = g.lineJoin = 'round'; g.lineWidth = S * CUT;
     (strokes || []).forEach(function(st){
       if(!st || st.length < 2) return;
       g.beginPath(); g.moveTo(st[0][0] * S, st[0][1] * S);
@@ -519,8 +519,31 @@ document.addEventListener('DOMContentLoaded', function () {
     return c;
   }
   function drawFlake(ctx, size, strokes, t, color){
-    var w = wedgeCanvas(strokes, 256, color), R = size * .48;
+    var R = size * .48;
     ctx.clearRect(0, 0, size, size);
+    if(t >= 1){
+      /* fully open: one sheet of paper, cuts punched through every fold (no seams between the 12 wedges) */
+      ctx.save(); ctx.translate(size / 2, size / 2);
+      var rr = R * Math.sqrt(1 + HALF * HALF), a0 = Math.atan(HALF);
+      ctx.beginPath();
+      for(var v = 0; v < 12; v++){ var an = a0 + v * Math.PI / 6; ctx.lineTo(Math.sin(an) * rr, -Math.cos(an) * rr); }
+      ctx.closePath(); ctx.fillStyle = color || '#F3EEE3'; ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = R * CUT;
+      for(var k = 0; k < 12; k++){
+        ctx.save(); ctx.rotate(k * Math.PI / 6); if(k % 2) ctx.scale(-1, 1);
+        (strokes || []).forEach(function(st){
+          if(!st || st.length < 2) return;
+          ctx.beginPath(); ctx.moveTo((st[0][0] - .5) * R, (st[0][1] - 1) * R);
+          for(var i = 1; i < st.length; i++) ctx.lineTo((st[i][0] - .5) * R, (st[i][1] - 1) * R);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+      ctx.restore();
+      return;
+    }
+    var w = wedgeCanvas(strokes, 256, color);
     ctx.save(); ctx.translate(size / 2, size / 2);
     for(var k = 0; k < 12; k++){
       ctx.save(); ctx.rotate(k * Math.PI / 6 * t); if(k % 2) ctx.scale(-1, 1);
@@ -546,6 +569,12 @@ document.addEventListener('DOMContentLoaded', function () {
         pts.push([+(.5 + u * hw).toFixed(3), +y.toFixed(3)]);
       }
       out.push(pts);
+    }
+    /* notches into the outer rim, so the silhouette is lace and not a polygon */
+    var nr = 1 + Math.floor(r() * 2);
+    for(var q = 0; q < nr; q++){
+      var x0 = .5 + (r() * 1.4 - .7) * HALF, d = .08 + r() * .12, w = .05 + r() * .06;
+      out.push([[+(x0 - w).toFixed(3), -.05], [+x0.toFixed(3), +d.toFixed(3)], [+(x0 + w).toFixed(3), -.05], [+(x0 - w).toFixed(3), -.05]]);
     }
     return out;
   }
@@ -654,15 +683,22 @@ document.addEventListener('DOMContentLoaded', function () {
   function headers(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }; }
   function loadWall(){
     var mine = ls('plie-mine') || [];
-    var seeds = []; for(var i = 0; i < 18; i++) seeds.push({ pattern: seedPattern(1013 + i * 7919), name: null });
+    var seeds = []; for(var i = 0; i < 40; i++) seeds.push({ pattern: seedPattern(1013 + i * 7919), name: null });
+    var lastRows = [], lastCols = 0;
+    function cols(){ return getComputedStyle(wall).gridTemplateColumns.split(' ').filter(Boolean).length || 1; }
     function paint(rows){
+      lastRows = rows; lastCols = cols();
       wall.innerHTML = '';
       mine.slice(-3).reverse().forEach(function(m){ wall.appendChild(tile(m, true)); });
       var own = mine.slice(-3).map(function(m){ return JSON.stringify(m.pattern); });
       rows.forEach(function(r){ var k = JSON.stringify(r.pattern), j = own.indexOf(k); if(j > -1){ own[j] = null; return; } wall.appendChild(tile(r, false)); });
-      if(rows.length < 12) seeds.slice(0, 18 - rows.length).forEach(function(r){ wall.appendChild(tile(r, false)); });
+      /* fill the wall with the studio's example flakes up to whole rows (at least 18 tiles) */
+      var n = wall.children.length, c = lastCols, target = Math.max(n, 18);
+      target = Math.ceil(target / c) * c;
+      if(n < 18 || target > n) seeds.slice(0, target - n).forEach(function(r){ wall.appendChild(tile(r, false)); });
       setCount();
     }
+    wall.repaint = function(){ if(cols() !== lastCols) paint(lastRows); };
     if(!SHARED){ paint([]); noteEl.textContent = 'הפתיתים בלי שם הם דוגמאות שהסטודיו גזר.'; return; }
     var h = headers(); h.Prefer = 'count=exact';
     fetch(SB_URL + '/rest/v1/guestbook?select=pattern,name,created_at&order=created_at.desc&limit=60', { headers: h })
@@ -673,6 +709,7 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function(rows){ paint((rows || []).filter(function(r){ return Array.isArray(r.pattern); })); })
       .catch(function(){ paint([]); });
   }
+  var wallRT; window.addEventListener('resize', function(){ clearTimeout(wallRT); wallRT = setTimeout(function(){ if(wall.repaint) wall.repaint(); }, 200); });
   var wallIO = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ loadWall(); wallIO.disconnect(); } }, { rootMargin: '600px 0px' });
   wallIO.observe(document.getElementById('livre'));
 
