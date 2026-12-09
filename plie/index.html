@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <p class="hint" id="hint" aria-live="polite">געי בדף כדי לקפל אותו. שלוש פעמים.</p>
   <div class="sign" id="sign">
     <input id="name" type="text" maxlength="16" autocomplete="given-name" placeholder="השם שלך (לא חובה)" aria-label="השם שיופיע מתחת לפתית">
-    <small>השם מופיע בספר האורחים אחרי סינון אוטומטי. הפתית מופיע מיד.</small>
+    <small>הפתית והשם יוצגו בקיר לכל מי שנכנס לעולם. השם עובר סינון אוטומטי, ואפשר גם בלי.</small>
   </div>
   <div class="tools">
     <button class="btn ghost hidden" id="undo" type="button">ביטול גזירה</button>
@@ -407,8 +407,8 @@ document.addEventListener('DOMContentLoaded', function () {
 (function(){
   'use strict';
   /* Shared guestbook (Supabase). Fill both to turn it on; empty = local mode. The anon key is public by design. */
-  var SB_URL = '';
-  var SB_KEY = '';
+  var SB_URL = 'https://aehkiowvovwbdnoheugs.supabase.co';
+  var SB_KEY = 'sb_publishable_aa6tRS5DRngUMIpEN4cWNg_I6TKNbln'; /* public by design: RLS allows insert + read of the filtered view only */
   var SHARED = !!(SB_URL && SB_KEY);
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -648,7 +648,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return b;
   }
   function setCount(){
-    if(SHARED && total !== null){ countEl.innerHTML = '<b>' + total.toLocaleString('he-IL') + '</b> פתיתים. אין שניים זהים.'; }
+    if(SHARED && total > 0){ countEl.innerHTML = '<b>' + total.toLocaleString('he-IL') + '</b> פתיתים. אין שניים זהים.'; }
     else countEl.textContent = 'אין שני פתיתים זהים.';
   }
   function headers(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }; }
@@ -658,7 +658,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function paint(rows){
       wall.innerHTML = '';
       mine.slice(-3).reverse().forEach(function(m){ wall.appendChild(tile(m, true)); });
-      rows.forEach(function(r){ wall.appendChild(tile(r, false)); });
+      var own = mine.slice(-3).map(function(m){ return JSON.stringify(m.pattern); });
+      rows.forEach(function(r){ var k = JSON.stringify(r.pattern), j = own.indexOf(k); if(j > -1){ own[j] = null; return; } wall.appendChild(tile(r, false)); });
       if(rows.length < 12) seeds.slice(0, 18 - rows.length).forEach(function(r){ wall.appendChild(tile(r, false)); });
       setCount();
     }
