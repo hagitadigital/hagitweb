@@ -677,7 +677,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return b;
   }
   function setCount(){
-    if(SHARED && total > 0){ countEl.innerHTML = '<b>' + total.toLocaleString('he-IL') + '</b> פתיתים. אין שניים זהים.'; }
+    if(SHARED && total > 0){ countEl.innerHTML = total === 1 ? '<b>פתית אחד</b> בספר. אין שניים זהים.' : '<b>' + total.toLocaleString('he-IL') + '</b> פתיתים. אין שניים זהים.'; }
     else countEl.textContent = 'אין שני פתיתים זהים.';
   }
   function headers(){ return { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }; }
