@@ -264,6 +264,40 @@ button{font:inherit;color:inherit}
 .photos figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 @media(max-width:760px){.club .photos{grid-template-columns:1fr}}
 
+/* ---------- 4½ · SIGN YOUR MEMORY ---------- */
+.sign-sec{background:var(--blush)}
+.sign-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center;margin-top:40px}
+@media(max-width:900px){.sign-grid{grid-template-columns:minmax(0,1fr)}}
+.sign-sec .wrap{min-width:0}
+.pads{display:grid;gap:18px}
+.pad{background:var(--paper);border:1px solid #EADFCF;padding:14px 16px 12px;position:relative}
+.pad .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.pad .lbl b{font-family:var(--he-serif);font-weight:500;font-size:19px;color:var(--ink)}
+.pad canvas{display:block;width:100%;height:120px;touch-action:none;cursor:crosshair;border-bottom:1px dashed rgba(58,42,48,.25);
+  background:repeating-linear-gradient(transparent 0 39px,rgba(80,110,190,.16) 39px 40px)}
+.pad.adult canvas{background:linear-gradient(transparent 92px,rgba(168,132,78,.45) 92px 93px,transparent 93px)}
+.pad .clr{border:0;background:none;color:var(--plum);font:500 13px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pad .ph{position:absolute;inset:auto 0 30px 0;text-align:center;font-family:var(--hand);font-size:26px;color:rgba(58,42,48,.28);pointer-events:none;transition:opacity .3s}
+.pad.has .ph{opacity:0}
+.sig-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sig-chips button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(58,42,48,.15)}
+.sig-chips button[aria-pressed="true"]{border-color:var(--ink)}
+.sig-stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,4vw,44px);direction:ltr;padding:clamp(30px,5vw,56px) 10px;background:color-mix(in srgb,var(--c) 24%,var(--cream));transition:background .5s;min-height:420px}
+.sig-stage .btl{--w:clamp(170px,22vw,240px)}
+.sig-stage .btl .slv{height:56%;top:26%}
+.sig-stage .btl .slv .p{justify-content:flex-start;padding-top:9%}
+.sig-stage .btl .sg{width:86%;height:44%;margin-top:4%;background:center/contain no-repeat}
+.big-er{--c:var(--c1);width:clamp(190px,22vw,250px);height:clamp(84px,9.5vw,108px);border-radius:18px;display:flex;overflow:hidden;box-shadow:0 18px 26px -14px rgba(58,42,48,.4);flex:none;margin-bottom:6px;transform:rotate(-6deg)}
+.big-er .r{flex:0 0 28%;background:var(--c);border-radius:18px 0 0 18px;position:relative}
+.big-er .r::after{content:"";position:absolute;left:0;top:0;width:34%;height:30%;background:rgba(255,255,255,.18);border-radius:18px 0 40% 0}
+.big-er .s{flex:1;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px;border-radius:0 18px 18px 0}
+.big-er .s b{font-family:var(--serif);font-weight:500;font-size:11px;letter-spacing:.24em;color:var(--ink)}
+.big-er .sg{width:100%;height:58%;background:center/contain no-repeat}
+.sig-cap{direction:ltr;display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px;color:var(--muted)}
+.sig-cap span:last-child{text-align:right}
+.ccard .csig{height:38px;margin:10px auto 0;width:70%;background:center/contain no-repeat;border-bottom:1px solid rgba(168,132,78,.4)}
+.ccard .csig-l{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+
 /* ---------- 5 · THE MEMORY ARCHIVE ---------- */
 .archive .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
 @media(max-width:900px){.archive .wrap{grid-template-columns:1fr}}
@@ -489,6 +523,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="t">The Eraser Club</div>
         <div class="t" style="font-size:11px;margin-top:6px">Collector Card</div>
         <div class="no">No. 0287 / 5000</div>
+        <div class="csig" id="csig"></div><div class="csig-l">Signed by the collector</div>
         <div class="marks" aria-hidden="true">
           <span class="mark" style="--c:var(--c1)"></span><span class="mark" style="--c:var(--c2)"></span><span class="mark" style="--c:var(--c3)"></span><span class="mark" style="--c:var(--c4)"></span><span class="mark" style="--c:var(--c5)"></span><span class="mark rare" title="Rare edition"></span>
         </div>
@@ -504,6 +539,49 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="wrap photos">
     <figure class="rv"><img src="assets/collector.webp" width="1800" height="1344" loading="lazy" alt="קופסת The Collector's Edition של UNERASED פתוחה: חמישה בקבוקי מיניאטורה ממוספרים 01 עד 05 למעלה, ומגירה שלופה עם חמישה מחקים תואמים וסרט ורוד"><figcaption>The Collector's Edition · חמש מיניאטורות של 10 מ"ל וחמישה מחקים במגירה.</figcaption></figure>
     <figure class="rv"><img src="assets/card.webp" width="1400" height="1750" loading="lazy" alt="כרטיס אספנית מנייר כותנה עם הטבעת זהב: UNERASED, The Eraser Club, No. 0287 / 5000, ושתי גומחות מלאות מתוך חמש"><figcaption>הכרטיס האמיתי: שתי גומחות מלאות, שלוש מחכות.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================= 4½ · SIGN YOUR MEMORY ======================= -->
+<section class="sec sign-sec" id="sign">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Sign Your Memory</span>
+      <h2 class="h2">פעם כתבת את השם שלך על המחק,<br>שאף אחת לא תיקח.</h2>
+      <p class="lead">אז נחתום פעמיים. על המחק, השם כמו שכתבת אותו בכיתה ג', בעט כחול. על הבקבוק, החתימה שלך היום, בהטבעת זהב. שתי חתימות של אותה אחת, וכל בקבוק הופך לאחד מאחד.</p>
+    </div>
+    <div class="sign-grid">
+      <div class="pads rv">
+        <div class="pad kid" id="padKid">
+          <div class="lbl"><b>כמו בכיתה ג'</b><button class="clr" type="button" data-clear="kid">למחוק</button></div>
+          <canvas aria-label="משטח חתימה: השם שלך כמו שכתבת בכיתה ג'"></canvas>
+          <span class="ph">כתבי כאן את השם</span>
+        </div>
+        <div class="pad adult" id="padAdult">
+          <div class="lbl"><b>כמו היום</b><button class="clr" type="button" data-clear="adult">למחוק</button></div>
+          <canvas aria-label="משטח חתימה: החתימה שלך היום"></canvas>
+          <span class="ph">ועכשיו החתימה שלך</span>
+        </div>
+        <div>
+          <span class="hint" style="margin:0 0 8px;display:block">הניחוח שלך</span>
+          <div class="sig-chips" id="sigChips">
+            <button type="button" aria-pressed="true" style="--c:var(--c1)" data-i="0" aria-label="01 Strawberry"></button>
+            <button type="button" aria-pressed="false" style="--c:var(--c2)" data-i="1" aria-label="02 Peach"></button>
+            <button type="button" aria-pressed="false" style="--c:var(--c3)" data-i="2" aria-label="03 Apple"></button>
+            <button type="button" aria-pressed="false" style="--c:var(--c4)" data-i="3" aria-label="04 Grape"></button>
+            <button type="button" aria-pressed="false" style="--c:var(--c5)" data-i="4" aria-label="05 Vanilla"></button>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:0">הדגמה: החתימה מצוירת רק במסך שלך, לא נשמרת ולא נשלחת.</p>
+      </div>
+      <div class="rv">
+        <div class="sig-stage" id="sigStage" style="--c:var(--c1)" aria-hidden="true">
+          <div class="big-er" id="sigEr"><span class="r"></span><span class="s"><b>UNERASED</b><span class="sg" id="sgKid"></span></span></div>
+          <div class="btl" id="sigBtl"><div class="cap"></div><div class="neck"></div><div class="glass"><div class="slv"><div class="p"><span class="w">UNERASED</span><hr><span class="sg" id="sgAdult"></span></div><div class="k"></div></div></div></div>
+        </div>
+        <div class="sig-cap"><span>One for the girl you were.</span><span>One for the woman you are.</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -656,6 +734,32 @@ document.addEventListener('DOMContentLoaded', function () {
       : n===5 ? 'האוסף שלם, 5 מתוך 5. הגומחה הזהובה נפתחה: את ברשימה למהדורה הנדירה.'
       : 'יש לך '+n+' מתוך 5. עוד '+(5-n)+' והאוסף שלם.';
   })});
+
+  /* 4½ · sign your memory: two pads, painted onto the eraser, the bottle and the collector card */
+  function pad(el,color,width,out,also){
+    var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),drawing=false,pts=[],dirty=false;
+    function size(){ var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),img=dirty?cv.toDataURL():null;
+      cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); ctx.setTransform(d,0,0,d,0,0);
+      ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=color; ctx.lineWidth=width;
+      if(img){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,r.width,r.height)};im.src=img;} }
+    size(); addEventListener('resize',size);
+    function xy(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+    cv.addEventListener('pointerdown',function(e){ var r=cv.getBoundingClientRect(); if(Math.abs(cv.width-r.width*Math.min(devicePixelRatio||1,2))>2) size(); drawing=true;cv.setPointerCapture(e.pointerId);pts=[xy(e)];el.classList.add('has');e.preventDefault()});
+    cv.addEventListener('pointermove',function(e){ if(!drawing)return; var p=xy(e);pts.push(p);
+      if(pts.length>2){var a=pts[pts.length-3],b=pts[pts.length-2];ctx.beginPath();ctx.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);ctx.quadraticCurveTo(b[0],b[1],(b[0]+p[0])/2,(b[1]+p[1])/2);ctx.stroke();}
+      else{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);ctx.lineTo(p[0],p[1]);ctx.stroke();} });
+    function end(){ if(!drawing)return; drawing=false; dirty=true; paint(); }
+    cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); 
+    function paint(){ var u=dirty?'url('+cv.toDataURL()+')':'none'; out.forEach(function(o){o.style.backgroundImage=u}); }
+    return {clear:function(){ctx.clearRect(0,0,cv.width,cv.height);dirty=false;el.classList.remove('has');paint()}};
+  }
+  var kid=pad(document.getElementById('padKid'),'#2F4FA8',3.2,[document.getElementById('sgKid')]);
+  var adult=pad(document.getElementById('padAdult'),'#A8844E',2.4,[document.getElementById('sgAdult'),document.getElementById('csig')]);
+  document.querySelectorAll('[data-clear]').forEach(function(b){b.addEventListener('click',function(){(b.dataset.clear==='kid'?kid:adult).clear()})});
+  var stage=document.getElementById('sigStage'),chips=document.querySelectorAll('#sigChips button');
+  chips.forEach(function(c){c.addEventListener('click',function(){ var col=S[+c.dataset.i].c;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    stage.style.setProperty('--c',col); document.getElementById('sigEr').style.setProperty('--c',col); document.getElementById('sigBtl').style.setProperty('--c',col); })});
 
   /* 5 · the memory archive (local only, nothing is sent) */
   var form=document.getElementById('memForm'),notes=document.getElementById('notes');
