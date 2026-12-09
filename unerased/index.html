@@ -272,7 +272,7 @@ button{font:inherit;color:inherit}
 /* ---------- 4½ · SIGN YOUR MEMORY ---------- */
 .sign-sec{background:var(--blush)}
 .sign-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center;margin-top:40px}
-@media(max-width:900px){.sign-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.sign-grid{grid-template-columns:minmax(0,1fr)}.sign-grid>.rv:last-child{order:-1}}
 .sign-sec .wrap{min-width:0}
 .pads{display:grid;gap:18px}
 .pad{background:var(--paper);border:1px solid #EADFCF;padding:14px 16px 12px;position:relative}
@@ -287,17 +287,15 @@ button{font:inherit;color:inherit}
 .sig-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .sig-chips button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(58,42,48,.15)}
 .sig-chips button[aria-pressed="true"]{border-color:var(--ink)}
-.sig-stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,4vw,44px);direction:ltr;padding:clamp(30px,5vw,56px) 10px;background:color-mix(in srgb,var(--c) 24%,var(--cream));transition:background .5s;min-height:420px}
-.sig-stage .btl{--w:clamp(170px,22vw,240px)}
-.sig-stage .btl .slv{height:56%;top:26%}
-.sig-stage .btl .slv .p{justify-content:flex-start;padding-top:9%}
-.sig-stage .btl .sg{width:86%;height:44%;margin-top:4%;background:center/contain no-repeat}
-.big-er{--c:var(--c1);width:clamp(190px,22vw,250px);height:clamp(84px,9.5vw,108px);border-radius:18px;display:flex;overflow:hidden;box-shadow:0 18px 26px -14px rgba(58,42,48,.4);flex:none;margin-bottom:6px;transform:rotate(-6deg)}
-.big-er .r{flex:0 0 28%;background:var(--c);border-radius:18px 0 0 18px;position:relative}
-.big-er .r::after{content:"";position:absolute;left:0;top:0;width:34%;height:30%;background:rgba(255,255,255,.18);border-radius:18px 0 40% 0}
-.big-er .s{flex:1;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px;border-radius:0 18px 18px 0}
-.big-er .s b{font-family:var(--serif);font-weight:500;font-size:11px;letter-spacing:.24em;color:var(--ink)}
-.big-er .sg{width:100%;height:58%;background:center/contain no-repeat}
+.sig-stage{position:relative;aspect-ratio:1;overflow:hidden;background:var(--blush-2);box-shadow:0 26px 50px -30px rgba(58,42,48,.5)}
+.sig-stage canvas{display:block;width:100%;height:100%}
+.keep-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn[hidden]{display:none}
+.keep{border:0;padding:clamp(18px,4vw,28px);background:var(--paper);color:var(--ink);width:min(92vw,430px);max-height:94vh;overflow:auto;margin:auto;box-shadow:0 40px 80px -30px rgba(58,42,48,.7)}
+.keep::backdrop{background:rgba(58,42,48,.62)}
+.keep h2{font-family:var(--he-serif);font-weight:400;font-size:26px;line-height:1.2;margin-bottom:14px}
+.keep img{width:auto;max-width:100%;max-height:60vh;margin:0 auto 16px;box-shadow:0 14px 30px -18px rgba(58,42,48,.6)}
+.keep .hint{margin-top:12px}
 .sig-cap{direction:ltr;display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px;color:var(--muted)}
 .sig-cap span:last-child{text-align:right}
 .ccard .csig{height:38px;margin:10px auto 0;width:70%;background:center/contain no-repeat;border-bottom:1px solid rgba(168,132,78,.4)}
@@ -579,13 +577,14 @@ document.addEventListener('DOMContentLoaded', function () {
             <button type="button" aria-pressed="false" style="--c:var(--c5)" data-i="4" aria-label="05 Vanilla"></button>
           </div>
         </div>
-        <p class="hint" style="margin-top:0">הדגמה: החתימה מצוירת רק במסך שלך, לא נשמרת ולא נשלחת.</p>
+        <div class="keep-row">
+          <button class="btn solid" id="keepBtn" type="button">להכין את הבקבוק שלי</button>
+          <span class="hint" id="keepHint" style="margin:0" aria-live="polite">תמונה אחת לשמירה ולשיתוף, עם שתי החתימות שלך.</span>
+        </div>
+        <p class="hint" style="margin-top:0">הדגמה: החתימה מצוירת רק במסך שלך. התמונה נוצרת במכשיר שלך, ושום דבר לא נשמר אצלנו ולא נשלח.</p>
       </div>
       <div class="rv">
-        <div class="sig-stage" id="sigStage" style="--c:var(--c1)" aria-hidden="true">
-          <div class="big-er" id="sigEr"><span class="r"></span><span class="s"><b>UNERASED</b><span class="sg" id="sgKid"></span></span></div>
-          <div class="btl" id="sigBtl"><div class="cap"></div><div class="neck"></div><div class="glass"><div class="slv"><div class="p"><span class="w">UNERASED</span><hr><span class="sg" id="sgAdult"></span></div><div class="k"></div></div></div></div>
-        </div>
+        <div class="sig-stage" id="sigStage" aria-hidden="true"><canvas id="sigCanvas" width="1024" height="1024"></canvas></div>
         <div class="sig-cap"><span>One for the girl you were.</span><span>One for the woman you are.</span></div>
       </div>
     </div>
@@ -613,6 +612,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <button class="btn solid" type="submit">לתייק במגירה</button>
         </div>
         <p class="note">זו הדגמה: מה שכתבת נשאר רק במסך שלך ולא נשלח לשום מקום.</p>
+        <button class="btn ghost" id="memKeep" type="button" style="margin-top:14px" hidden>להוסיף את הזיכרון לבקבוק שלי</button>
       </form>
       <div class="notes" id="notes">
         <div class="memo" style="--c:var(--c4);--rt:-1.5deg"><p>החלפתי את הסגול בשלושה ורודים. מתחרטת עד היום.</p><small>04 Grape · Archive</small></div>
@@ -681,6 +681,17 @@ document.addEventListener('DOMContentLoaded', function () {
   <span><span class="ltr">UNERASED°</span> הוא מותג קונספט בדיוני · עולם מס׳ 19 · © Brand Worlds Studio — חגית אנטבי</span>
   <span><a href="https://hagitantebi.co.il/">hagitantebi.co.il</a> · <a href="https://hagitantebi.co.il/brand-worlds/">Brand Worlds</a></span>
 </footer>
+
+<dialog class="keep" id="keep" aria-labelledby="keepT">
+  <h2 id="keepT">הבקבוק שלך. אחד מאחד.</h2>
+  <img id="keepImg" width="1080" height="1920" alt="">
+  <div class="keep-row">
+    <a class="btn solid" id="keepSave" download="unerased-my-bottle.jpg">לשמור את התמונה</a>
+    <button class="btn ghost" id="keepShare" type="button" hidden>לשתף</button>
+    <button class="btn ghost" id="keepClose" type="button">לסגור</button>
+  </div>
+  <p class="hint">התמונה נוצרה במכשיר שלך ולא נשלחה לשום מקום.</p>
+</dialog>
 
 <script>
 (function(){
@@ -770,31 +781,107 @@ document.addEventListener('DOMContentLoaded', function () {
       : 'יש לך '+n+' מתוך 5. עוד '+(5-n)+' והאוסף שלם.';
   })});
 
-  /* 4½ · sign your memory: two pads, painted onto the eraser, the bottle and the collector card */
-  function pad(el,color,width,out,also){
-    var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),drawing=false,pts=[],dirty=false;
+  /* 4½ · sign your memory: two pads, inked live onto the real bottle photo, the eraser and the collector card */
+  function pad(el,color,width,out,onchange){
+    var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),drawing=false,pts=[],dirty=false,bb=null;
     function size(){ var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),img=dirty?cv.toDataURL():null;
       cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); ctx.setTransform(d,0,0,d,0,0);
       ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle=color; ctx.lineWidth=width;
-      if(img){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,r.width,r.height)};im.src=img;} }
+      if(img){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,r.width,r.height);onchange()};im.src=img;} }
     size(); addEventListener('resize',size);
     function xy(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+    /* the inked area, as fractions of the pad: lets the photo show the signature large whatever its size */
+    function grow(p){ var r=cv.getBoundingClientRect(),x=p[0]/r.width,y=p[1]/r.height;
+      if(!bb)bb=[x,y,x,y]; else{ bb[0]=Math.min(bb[0],x); bb[1]=Math.min(bb[1],y); bb[2]=Math.max(bb[2],x); bb[3]=Math.max(bb[3],y); } }
     cv.addEventListener('pointerdown',function(e){ var r=cv.getBoundingClientRect(); if(Math.abs(cv.width-r.width*Math.min(devicePixelRatio||1,2))>2) size(); drawing=true;cv.setPointerCapture(e.pointerId);pts=[xy(e)];el.classList.add('has');e.preventDefault()});
-    cv.addEventListener('pointermove',function(e){ if(!drawing)return; var p=xy(e);pts.push(p);
+    cv.addEventListener('pointermove',function(e){ if(!drawing)return; var p=xy(e);pts.push(p); if(pts.length===2)grow(pts[0]); grow(p);
       if(pts.length>2){var a=pts[pts.length-3],b=pts[pts.length-2];ctx.beginPath();ctx.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);ctx.quadraticCurveTo(b[0],b[1],(b[0]+p[0])/2,(b[1]+p[1])/2);ctx.stroke();}
-      else{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);ctx.lineTo(p[0],p[1]);ctx.stroke();} });
-    function end(){ if(!drawing)return; drawing=false; dirty=true; paint(); }
-    cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); 
+      else{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);ctx.lineTo(p[0],p[1]);ctx.stroke();}
+      onchange(); });
+    function end(){ if(!drawing)return; drawing=false; if(bb)dirty=true; else el.classList.remove('has'); paint(); onchange(); }
+    cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
     function paint(){ var u=dirty?'url('+cv.toDataURL()+')':'none'; out.forEach(function(o){o.style.backgroundImage=u}); }
-    return {clear:function(){ctx.clearRect(0,0,cv.width,cv.height);dirty=false;el.classList.remove('has');paint()}};
+    return {cv:cv, box:function(){return bb}, clear:function(){ctx.clearRect(0,0,cv.width,cv.height);dirty=false;bb=null;el.classList.remove('has');paint();onchange()}};
   }
-  var kid=pad(document.getElementById('padKid'),'#2F4FA8',3.2,[document.getElementById('sgKid')]);
-  var adult=pad(document.getElementById('padAdult'),'#A8844E',2.4,[document.getElementById('sgAdult'),document.getElementById('csig')]);
+  /* where the ink lands on the 1024px photo: the blank half of each label (centre, size, tilt) */
+  var SPOT={kid:{cx:887,cy:672,w:136,h:46,rot:-9.5},adult:{cx:301,cy:652,w:268,h:92,rot:0}};
+  var plates={},scentI=0,stageCv=document.getElementById('sigCanvas'),sg=stageCv.getContext('2d'),sraf=0;
+  function plate(i,cb){ var im=plates[i];
+    if(!im){ im=plates[i]=new Image(); im.decoding='async'; im.src='assets/sign/'+S[i].n+'.webp'; }
+    if(im.complete&&im.naturalWidth)cb(im); else im.addEventListener('load',function(){cb(im)}); }
+  function ink(g,pd,sp){ var bb=pd.box(); if(!bb)return;
+    var cv=pd.cv,m=cv.height*.06,sx=Math.max(0,bb[0]*cv.width-m),sy=Math.max(0,bb[1]*cv.height-m),
+        sw=Math.min(cv.width,bb[2]*cv.width+m)-sx,sh=Math.min(cv.height,bb[3]*cv.height+m)-sy;
+    if(sw<2||sh<2)return;
+    var k=Math.min(sp.w/sw,sp.h/sh,1.25*120/cv.height),w=sw*k,h=sh*k;
+    g.save(); g.translate(sp.cx,sp.cy); g.rotate(sp.rot*Math.PI/180);
+    /* the pad shrinks onto the label, so the line is stamped five times to keep the weight of a real pen */
+    var t=document.createElement('canvas'),tg; t.width=Math.ceil(w)+4; t.height=Math.ceil(h)+4; tg=t.getContext('2d');
+    [[0,0],[.8,0],[-.8,0],[0,.8],[0,-.8]].forEach(function(o){ tg.drawImage(cv,sx,sy,sw,sh,2+o[0],2+o[1],w,h); });
+    g.globalCompositeOperation='multiply'; g.drawImage(t,-w/2-2,-h/2-2);
+    g.restore(); }
+  function scene(g,im){ g.drawImage(im,0,0,1024,1024); ink(g,kid,SPOT.kid); ink(g,adult,SPOT.adult); }
+  function stageDraw(){ if(sraf)return; sraf=requestAnimationFrame(function(){ sraf=0; var i=scentI;
+    plate(i,function(im){ if(i===scentI)scene(sg,im); }); }); }
+  var kid,adult;
+  kid=pad(document.getElementById('padKid'),'#2F4FA8',3.2,[],function(){ if(adult)stageDraw(); });
+  adult=pad(document.getElementById('padAdult'),'#A8844E',2.4,[document.getElementById('csig')],stageDraw);
   document.querySelectorAll('[data-clear]').forEach(function(b){b.addEventListener('click',function(){(b.dataset.clear==='kid'?kid:adult).clear()})});
-  var stage=document.getElementById('sigStage'),chips=document.querySelectorAll('#sigChips button');
-  chips.forEach(function(c){c.addEventListener('click',function(){ var col=S[+c.dataset.i].c;
-    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
-    stage.style.setProperty('--c',col); document.getElementById('sigEr').style.setProperty('--c',col); document.getElementById('sigBtl').style.setProperty('--c',col); })});
+  var chips=document.querySelectorAll('#sigChips button');
+  chips.forEach(function(c){c.addEventListener('click',function(){ scentI=+c.dataset.i;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); stageDraw(); })});
+  stageDraw();
+
+  /* 4¾ · the keepsake: her bottle as one 1080×1920 image, drawn on her device (nothing is uploaded) */
+  var lastMem='',keep=document.getElementById('keep'),keepImg=document.getElementById('keepImg'),keepSave=document.getElementById('keepSave'),
+      keepShare=document.getElementById('keepShare'),keepHint=document.getElementById('keepHint'),keepUrl='',keepFile=null,KEEP_HINT=keepHint.textContent;
+  function spaced(g,t,x,y,sp,goldAt){ var w=-sp,i; for(i=0;i<t.length;i++)w+=g.measureText(t[i]).width+sp;
+    var cx=x-w/2,base=g.fillStyle; g.textAlign='left'; g.direction='ltr';
+    for(i=0;i<t.length;i++){ g.fillStyle=i===goldAt?'#A8844E':base; g.fillText(t[i],cx,y); cx+=g.measureText(t[i]).width+sp; } g.fillStyle=base; }
+  function wrap(g,t,max,n){ var ws=t.split(/\s+/),ls=[],l='';
+    ws.forEach(function(w){ var c=l?l+' '+w:w; if(l&&g.measureText(c).width>max){ls.push(l);l=w;} else l=c; }); if(l)ls.push(l);
+    if(ls.length>n){ ls=ls.slice(0,n); ls[n-1]=ls[n-1].replace(/\s*\S*$/,'')+'…'; } return ls; }
+  function makeKeep(cb){ var W=1080,H=1920,PY=380,s=S[scentI],mem=lastMem||s.mem,i=scentI;
+    var note='UNERASED°‎ הוא מותג קונספט של Brand Worlds Studio · hagitantebi.co.il/unerased';
+    var fonts=document.fonts&&document.fonts.load?Promise.all([
+      document.fonts.load('500 68px "Cormorant Garamond"','UNERASED'),document.fonts.load('italic 400 44px "Cormorant Garamond"','One'),
+      document.fonts.load('400 42px "Frank Ruhl Libre"',mem),document.fonts.load('400 21px "Heebo"',note)]).catch(function(){}):Promise.resolve();
+    fonts.then(function(){ plate(i,function(im){
+      var c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d'),f,d=new Date();
+      g.fillStyle='#E4C2B4'; g.fillRect(0,0,W,H);
+      g.save(); g.translate(0,PY); g.scale(W/1024,W/1024); scene(g,im); g.restore();
+      f=g.createLinearGradient(0,PY,0,PY+190); f.addColorStop(0,'#E4C2B4'); f.addColorStop(1,'rgba(228,194,180,0)'); g.fillStyle=f; g.fillRect(0,PY-2,W,194);
+      f=g.createLinearGradient(0,PY+W-150,0,PY+W); f.addColorStop(0,'rgba(221,183,163,0)'); f.addColorStop(1,'#DDB7A3'); g.fillStyle=f; g.fillRect(0,PY+W-150,W,152);
+      g.fillStyle='#DDB7A3'; g.fillRect(0,PY+W,W,H-PY-W);
+      g.textBaseline='alphabetic';
+      g.fillStyle='#3A2A30'; g.font='500 68px "Cormorant Garamond","Frank Ruhl Libre",serif'; spaced(g,'UNERASED',W/2,160,24,7);
+      g.fillStyle='#A8844E'; g.fillRect(W/2-36,196,72,2);
+      g.fillStyle='#7A5A2E'; g.font='500 22px "Cormorant Garamond","Frank Ruhl Libre",serif'; spaced(g,'SIGN YOUR MEMORY',W/2,254,9);
+      g.fillStyle='#3A2A30'; g.textAlign='center'; g.font='italic 400 46px "Cormorant Garamond","Frank Ruhl Libre",serif'; g.fillText(s.n+' '+s.nm,W/2,326);
+      g.fillStyle='#7A5A2E'; g.font='500 21px "Cormorant Garamond","Frank Ruhl Libre",serif';
+      spaced(g,'ONE OF ONE · '+('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear(),W/2,1512,7);
+      g.fillStyle='#3A2A30'; g.direction='rtl'; g.textAlign='center'; g.font='400 42px "Frank Ruhl Libre",serif';
+      var ls=wrap(g,mem,880,4),y=1612+(4-ls.length)*22; ls.forEach(function(l,n){ g.fillText(l,W/2,y+n*58); });
+      g.direction='ltr'; g.fillStyle='#5C3F4A'; g.font='italic 400 30px "Cormorant Garamond","Frank Ruhl Libre",serif';
+      g.fillText('One for the girl you were. One for the woman you are.',W/2,1836);
+      g.direction='rtl'; g.fillStyle='#5C3F4A'; g.font='400 21px "Heebo",sans-serif'; g.fillText(note,W/2,1884);
+      c.toBlob(function(b){ if(b)cb(b,s); },'image/jpeg',.92);
+    }); }); }
+  function openKeep(){
+    if(!kid.box()&&!adult.box()){ keepHint.textContent='קודם חותמים: לפחות חתימה אחת, ואז הבקבוק שלך מוכן.';
+      document.getElementById('padKid').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); return; }
+    makeKeep(function(b,s){ if(keepUrl)URL.revokeObjectURL(keepUrl); keepUrl=URL.createObjectURL(b);
+      keepImg.src=keepUrl; keepImg.alt='בקבוק UNERASED '+s.n+' '+s.nm+' עם החתימה שלך על התווית, ולידו המחק התואם עם השם שלך';
+      keepSave.href=keepUrl; keepFile=null; keepHint.textContent=KEEP_HINT;
+      try{ var fl=new File([b],'unerased-my-bottle.jpg',{type:'image/jpeg'}); if(navigator.canShare&&navigator.canShare({files:[fl]}))keepFile=fl; }catch(e){}
+      keepShare.hidden=!keepFile;
+      if(!keep.open){ if(keep.showModal)keep.showModal(); else keep.setAttribute('open',''); }
+      if(typeof fbq==='function')fbq('trackCustom','UnerasedKeepsake'); if(typeof gtag==='function')gtag('event','keepsake_made',{world:'UNERASED',scent:s.nm}); }); }
+  document.getElementById('keepBtn').addEventListener('click',openKeep);
+  document.getElementById('memKeep').addEventListener('click',openKeep);
+  document.getElementById('keepClose').addEventListener('click',function(){ if(keep.close)keep.close(); else keep.removeAttribute('open'); });
+  keep.addEventListener('click',function(e){ if(e.target===keep&&keep.close)keep.close(); });
+  keepShare.addEventListener('click',function(){ if(keepFile)navigator.share({files:[keepFile],title:'UNERASED° · Sign Your Memory'}).catch(function(){}); });
 
   /* 5 · the memory archive (local only, nothing is sent) */
   var form=document.getElementById('memForm'),notes=document.getElementById('notes');
@@ -804,6 +891,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var m=document.createElement('div'); m.className='memo new'; m.style.setProperty('--c',s.c); m.style.setProperty('--rt',(Math.random()*3-1.5).toFixed(1)+'deg');
     var p=document.createElement('p'); p.textContent=t; var sm=document.createElement('small'); sm.textContent=s.n+' '+s.nm+' · Your drawer';
     m.appendChild(p); m.appendChild(sm); notes.insertBefore(m,notes.firstChild); form.reset();
+    lastMem=t; document.getElementById('memKeep').hidden=false;
   });
 
   /* reveal */
