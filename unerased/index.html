@@ -147,7 +147,6 @@ button{font:inherit;color:inherit}
 @media(max-width:820px){
   .stage{grid-template-columns:1fr;grid-template-rows:58% 42%}
   .frame{order:0}
-  .frame .film{object-position:50% 22%}
   .copy{padding:0 22px}
   .say{justify-content:flex-start;padding-top:22px}
   .say .q{font-size:clamp(28px,7.6vw,40px);margin:10px 0 12px}
@@ -207,6 +206,8 @@ button{font:inherit;color:inherit}
 .tab[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .scent{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,90px);align-items:center;margin-top:30px;padding:clamp(30px,5vw,60px);background:color-mix(in srgb,var(--c) 26%,var(--cream));transition:background .6s ease}
 .scent .objs{display:flex;align-items:flex-end;gap:22px;direction:ltr}
+.scent .clip{display:block;width:clamp(200px,22vw,300px);aspect-ratio:9/16;object-fit:cover;object-position:50% 30%;background:color-mix(in srgb,var(--c) 40%,var(--cream));box-shadow:0 26px 40px -24px rgba(58,42,48,.45)}
+.scent .clip~.er,.scent .clip~.btl{display:none}
 .scent .num{font-family:var(--serif);font-size:clamp(54px,7vw,96px);line-height:1;color:var(--ink);direction:ltr;text-align:right}
 .scent .nm{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3vw,40px);color:var(--ink);direction:ltr;text-align:right;display:block;line-height:1.1}
 .scent .mem{font-family:var(--he-serif);font-size:clamp(20px,2vw,26px);color:var(--plum);margin:16px 0 10px}
@@ -214,7 +215,7 @@ button{font:inherit;color:inherit}
 .scent p{font-size:16px;color:#4A3A40;max-width:520px;margin-top:10px}
 @media (prefers-reduced-motion:no-preference){.scent.swap .objs{animation:pop .55s cubic-bezier(.2,.8,.2,1)}}
 @keyframes pop{0%{transform:translateY(10px);opacity:.3}100%{transform:none;opacity:1}}
-@media(max-width:760px){.scent{grid-template-columns:1fr}.scent .objs{justify-content:center}.tabs{justify-content:center}}
+@media(max-width:760px){.scent{grid-template-columns:1fr}.scent .objs{justify-content:center}.tabs{justify-content:center}.scent .clip{width:min(70vw,260px)}}
 
 /* ---------- 4 · RECOLLECT · the drawer ---------- */
 .club{background:var(--cream)}
@@ -473,6 +474,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
     <div class="scent" id="scent" role="tabpanel" aria-live="polite" style="--c:var(--c1)">
       <div class="objs" aria-hidden="true">
+        <video class="clip" id="scClip" muted loop playsinline preload="none" poster="assets/scents/01.jpg" src="assets/scents/01.mp4"></video>
         <div class="er" id="scEr"><span class="r"></span><span class="s"><b>UNERASED</b><i>01</i></span></div>
         <div class="btl" id="scBtl"><div class="cap"></div><div class="neck"></div><div class="glass"><div class="slv"><div class="p"><span class="w">UNERASED</span><hr><span class="n">01</span></div><div class="k"></div></div></div></div>
       </div>
@@ -700,10 +702,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var v=acts.querySelector('.film'),fr=acts.querySelector('.frame');
     if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var target=0,shown=-1,ready=false,raf=0;
+    /* the frame is wider than the film: keep the classroom centred, her face in view while she appears, the bottle centred at the end */
+    var K=[[0,50],[4.5,50],[6.5,8],[14.6,8],[15.6,52],[99,52]];
+    function posY(t){ for(var i=1;i<K.length;i++){ if(t<=K[i][0]){ var a=K[i-1],b=K[i],f=(t-a[0])/(b[0]-a[0]); return a[1]+(b[1]-a[1])*f; } } return 52; }
     function want(){ var r=acts.getBoundingClientRect(),span=acts.offsetHeight-innerHeight; if(span<=0)return 0;
       return Math.min(1,Math.max(0,-r.top/span))*(v.duration-.05); }
     function tick(){ raf=0; if(!ready)return; target=want();
-      if(Math.abs(target-shown)>.02&&!v.seeking){ shown+= (target-shown)*.35; if(Math.abs(target-shown)<.04)shown=target; v.currentTime=shown; }
+      if(Math.abs(target-shown)>.02&&!v.seeking){ shown+= (target-shown)*.35; if(Math.abs(target-shown)<.04)shown=target; v.currentTime=shown; v.style.objectPosition='50% '+posY(shown).toFixed(1)+'%'; }
       if(Math.abs(target-shown)>.02)raf=requestAnimationFrame(tick); }
     function go(){ if(!raf)raf=requestAnimationFrame(tick); }
     v.addEventListener('loadedmetadata',function(){ ready=true; fr.classList.add('has-film'); shown=0; go(); });
@@ -723,7 +728,11 @@ document.addEventListener('DOMContentLoaded', function () {
     {n:'04',nm:'Grape',c:'var(--c4)',mem:'הסגול מהקלסר של ניירות המכתבים.',notes:'Dark grape · Violet · Iris · Suede',t:'ענב כהה, סיגלית ואיריס, על בסיס של זמש. הסוד שהיה מתחת למכסה של הקלמר.'},
     {n:'05',nm:'Vanilla',c:'var(--c5)',mem:'האחרון שנשאר באוסף. לא נגעת בו אף פעם.',notes:'Bourbon vanilla · Tonka · Sandalwood',t:'וניל בורבון, טונקה ואלגום. הריח של עוגה במבחן, בגרסה שיוצאת איתה לערב.'}
   ];
-  var tabs=document.querySelectorAll('.tab'),sc=document.getElementById('scent');
+  var tabs=document.querySelectorAll('.tab'),sc=document.getElementById('scent'),clipOn=false;
+  /* each scent's loop plays only while the panel is on screen, never under reduced motion */
+  (function(){ var cl=document.getElementById('scClip'); if(!cl||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    new IntersectionObserver(function(es){ es.forEach(function(e){ clipOn=e.isIntersecting; if(clipOn){var pp=cl.play(); if(pp&&pp.catch)pp.catch(function(){});} else cl.pause(); }); },{threshold:.2}).observe(document.getElementById('scent'));
+    cl.addEventListener('canplay',function(){ if(clipOn&&cl.paused){var pp=cl.play(); if(pp&&pp.catch)pp.catch(function(){});} }); })();
   function show(i){ var s=S[i];
     tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false')});
     sc.style.setProperty('--c',s.c);
@@ -735,6 +744,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('scMem').textContent=s.mem;
     document.getElementById('scNotes').textContent=s.notes;
     document.getElementById('scTxt').textContent=s.t;
+    var cl=document.getElementById('scClip'); if(cl){ cl.poster='assets/scents/'+s.n+'.jpg'; cl.src='assets/scents/'+s.n+'.mp4'; if(clipOn){var pp=cl.play(); if(pp&&pp.catch)pp.catch(function(){});} }
     sc.classList.remove('swap'); void sc.offsetWidth; sc.classList.add('swap');
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i)})});
