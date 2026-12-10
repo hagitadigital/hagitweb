@@ -117,6 +117,14 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     now = datetime.now(IL)
+    # A shallow clone (the default in cloud sessions) has no history behind its boundary commit, so every
+    # older page would get that commit's date as lastmod. Fetch the full history, or refuse to write.
+    if git('rev-parse', '--is-shallow-repository').strip() == 'true':
+        print('shallow clone: fetching full history…')
+        git('fetch', '--unshallow', '--quiet')
+        if git('rev-parse', '--is-shallow-repository').strip() == 'true':
+            sys.exit('STOP: this clone is shallow and could not be deepened. lastmod dates would be wrong; '
+                     'sitemap.xml was not written. Run `git fetch --unshallow` or rebuild from a full clone.')
     ignored = load_ignored()
     sm_path = os.path.join(ROOT, 'sitemap.xml')
     committed_xml = git('show', 'HEAD:sitemap.xml')
