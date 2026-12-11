@@ -1,4 +1,4 @@
-D=/home/user/hagitweb/campaign-drop/2026-12-sites-carousels; R=/tmp/claude-0/s/365577267062/scratchpad
+D=${D:-campaign-drop/2026-12-sites-carousels}; R=${R:-/tmp/rec}  # R: rec/<id>/ frames from rec.js + the m*.png masks
 hero(){
  ffmpeg -v error -y -loop 1 -framerate 30 -i $D/a-hero-lab/a-0$1.png -f concat -safe 0 -i $R/rec/$2/list.txt -loop 1 -i $R/m470.png -f lavfi -i anullsrc=r=44100:cl=stereo \
  -filter_complex "[1:v]fps=30,crop=500:1040:100:100,scale=470:978,format=rgba[v];[2:v]format=gray[m];[v][m]alphamerge[vm];[0:v][vm]overlay=70:170:eof_action=repeat,format=yuv420p[o]" \
