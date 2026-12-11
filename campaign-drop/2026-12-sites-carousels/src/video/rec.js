@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');const fs=require('fs');
+const [,,id,secs,outdir]=process.argv;
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1440,height:1300},deviceScaleFactor:2});
+const p=await ctx.newPage();
+await p.goto('http://localhost:8765/websites/hero-lab/',{waitUntil:'networkidle'});
+await p.addStyleTag({content:'#'+id+' figure.ph{position:fixed!important;left:100px!important;top:100px!important;z-index:9999;margin:0!important;width:500px!important;border-radius:80px!important;padding:18px!important;box-shadow:none!important}#'+id+' .ph .scr{border-radius:64px!important}'});
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
+const cdp=await ctx.newCDPSession(p);
+fs.mkdirSync(outdir,{recursive:true});
+const frames=[];
+cdp.on('Page.screencastFrame',async f=>{frames.push({t:f.metadata.timestamp,d:f.data});cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});});
+// place the phone at a fixed spot, then start
+await p.evaluate(id=>{const ch=document.getElementById(id);ch.classList.remove('boom');document.querySelector('#'+id+' .shots').scrollIntoView({block:'center'});setTimeout(()=>ch.classList.add('boom'),1100);},id);
+const box=await p.locator('#'+id+' figure.ph').first().boundingBox();
+await cdp.send('Page.startScreencast',{format:'jpeg',quality:95,everyNthFrame:1,maxWidth:2880,maxHeight:1800});
+await p.waitForTimeout(+secs*1000+300);
+await cdp.send('Page.stopScreencast');
+const t0=frames[0].t;
+let list='';
+frames.forEach((f,i)=>{const fn=`${outdir}/f${String(i).padStart(5,'0')}.jpg`;fs.writeFileSync(fn,Buffer.from(f.d,'base64'));
+  const dur=(i+1<frames.length?frames[i+1].t:f.t+0.033)-f.t; list+=`file '${fn}'\nduration ${dur.toFixed(4)}\n`;});
+fs.writeFileSync(outdir+'/list.txt',list);
+fs.writeFileSync(outdir+'/box.json',JSON.stringify(box));
+console.log(id,frames.length,'frames over',(frames.at(-1).t-t0).toFixed(2),'s',JSON.stringify(box));
+await b.close();})();
