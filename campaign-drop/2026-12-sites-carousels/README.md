@@ -5,7 +5,7 @@ Two organic carousels for websites and landing pages. Captions live in brandos, 
 - `a-hero-lab/` · 8 slides. Hook: "אתם רואים אתר. אני רואה עשרות החלטות". Phone heroes from `/websites/hero-lab/`
   (No.02 מאזן, No.03 תור., No.01 סנפיר, No.05 ירוק בבית, No.06 טרי.), CTA to the Hero Lab page.
 - `b-sites/` · 7 slides. Hook: "אתם משקיעים בלמשוך אנשים לאתר. מה קורה כשהם כבר מגיעים אליו?".
-  Mirrors `/sites/`: 5 seconds, the patisserie before/after, three decisions, three tracks with prices, CTA with Hagit.
+  Mirrors `/sites/`: 5 seconds, the patisserie before/after, three decisions, three tracks (no prices), CTA with Hagit.
   The 12.12 offer is left out on purpose.
 
 Render: serve the repo root (`python3 -m http.server 8765`), then for each `src/*.html` screenshot every `.slide`

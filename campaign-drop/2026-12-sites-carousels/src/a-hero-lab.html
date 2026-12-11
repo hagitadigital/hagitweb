@@ -34,6 +34,7 @@
 .hero .cols i{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #0002}
 .hero .cols .k3{font-weight:600;color:var(--ink)}
 .hero .cols .k3 i{width:44px;height:44px;box-shadow:0 0 0 4px var(--cream),0 0 0 6px var(--ink)}
+.hero .cols .x{font-size:22px;color:var(--muted);padding-top:6px;border-top:1px dashed var(--line)}
 .hero .why{font:300 28px/1.45 var(--body);color:var(--text)}
 .hero .why b{font-weight:500;color:var(--ink)}
 .hero .concept{position:absolute;left:70px;width:470px;top:1172px;text-align:center;font:400 19px var(--body);color:var(--muted)}
@@ -101,7 +102,8 @@
 const H=[
  {id:'h02',no:'No.02',name:'מאזן',promise:'הדוח השנתי שלך, מוגש תוך 72 שעות.',
   c:[['#1E1E1C','פחם'],['#D8CBB3','נייר חם'],['#2F6BFF','כחול חשמלי']],
-  why:'עצמאית לא קונה רואה חשבון. היא קונה את הרגע שהדוח מאחוריה. <b>אז ההירו הוא שעון שסופר לאחור.</b>'},
+  x:['#C8F25C','ליים · תוספת הסטודיו, רק למה שהושלם'],
+  why:'הכחול אומר "בטיפול". הליים שמור למה שנגמר: "72 שעות", השעון בסוף, התג "הוגש". <b>העין מבדילה מיד בין השניים.</b>'},
  {id:'h03',no:'No.03',name:'תור.',promise:'תור למספרה בשתי לחיצות.',
   c:[['#0F1B3D','כחול לילה'],['#FFFFFF','לבן'],['#FF3D8B','ורוד ניאון']],
   why:'אף אחד לא רוצה עוד אפליקציה. רוצים תור. <b>אז ההירו מראה את שתי הלחיצות עצמן.</b>'},
@@ -130,6 +132,7 @@ document.getElementById('heroes').outerHTML=H.map((h,i)=>`
       <span><i style="background:${h.c[0][0]}"></i>${h.c[0][1]}</span>
       <span><i style="background:${h.c[1][0]}"></i>${h.c[1][1]}</span>
       <span class="k3"><i style="background:${h.c[2][0]}"></i>${h.c[2][1]}</span>
+      ${h.x?`<span class="x"><i style="background:${h.x[0]}"></i>${h.x[1]}</span>`:''}
     </div>
     <div class="lbl">ההחלטה</div>
     <p class="why">${h.why}</p>
