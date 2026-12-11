@@ -1,0 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap");
+:root{
+  --cream:#FAF8F3; --beige:#F5F1E8; --sand:#E9E1D2; --ink:#2A201A; --text:#4F372C; --muted:#7A6349;
+  --copper:#C4765A; --copper-deep:#8A4A2F; --line:#DDD3C2;
+  --latin:"Cormorant Garamond","Frank Ruhl Libre",serif; --display:"Frank Ruhl Libre",serif; --body:"Heebo",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:var(--body);color:var(--text)}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--cream);direction:rtl;margin:0 0 40px}
+.pad{position:absolute;inset:0;padding:96px 92px 110px}
+
+/* top bar + footer, same on every slide */
+.top{position:absolute;top:56px;inset-inline:92px;display:flex;justify-content:space-between;align-items:baseline;font:400 22px var(--body);color:var(--muted)}
+.top .eye{color:var(--copper-deep);letter-spacing:.02em}
+.top .eye i{font:italic 500 26px var(--latin);letter-spacing:.08em;margin-inline-end:10px;color:var(--copper)}
+.top .n{font:500 26px var(--latin);direction:ltr;letter-spacing:.1em}
+.foot{position:absolute;bottom:50px;inset-inline:92px;display:flex;justify-content:space-between;align-items:center;font:400 21px var(--body);color:var(--muted)}
+.foot .brand{font:500 30px var(--latin);color:var(--ink);direction:ltr;letter-spacing:.04em}
+.foot .swipe{display:flex;align-items:center;gap:12px;color:var(--copper-deep);font-weight:500}
+.foot .swipe b{font:400 34px var(--body);line-height:1}
+
+h1,h2{font-family:var(--display);color:var(--ink);font-weight:500;letter-spacing:-.01em}
+h1{font-size:88px;line-height:1.08}
+h2{font-size:70px;line-height:1.1}
+h1 em,h2 em{font-style:normal;color:var(--copper-deep)}
+.lead{font:300 34px/1.5 var(--body);color:var(--text)}
+.small{font:400 22px/1.5 var(--body);color:var(--muted)}
+.btn{display:inline-block;padding:26px 46px;background:var(--ink);color:var(--cream);font:500 32px var(--body)}
+.rule{height:1px;background:var(--line)}

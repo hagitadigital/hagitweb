@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>Carousel B · Sites</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* the patisserie mock, from /sites/ */
+.mock{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 60px 110px -60px #2a201aa0,0 0 0 1px var(--line)}
+.mock .bar{height:44px;background:var(--beige);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;padding-inline:18px;direction:ltr}
+.mock .bar i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.mock .bar span{margin-left:14px;font:400 18px var(--body);color:var(--muted)}
+.snav{display:flex;align-items:center;gap:26px;padding:18px 30px;font:400 20px var(--body);color:var(--muted);border-bottom:1px solid var(--line);background:#FBF8F2}
+.snav b{font:500 22px var(--latin);letter-spacing:.3em;color:var(--ink);margin-inline-end:auto;direction:ltr}
+.shot{position:relative;aspect-ratio:16/8.2;overflow:hidden;background:var(--sand)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.site .t{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:34px 34px 40px;background:#FBF8F2}
+.site h4{font:500 36px/1.22 var(--display);color:var(--ink)}
+.site .t p{font:400 23px/1.5 var(--body);color:var(--muted)}
+.site .go{display:inline-block;padding:14px 30px;background:var(--ink);color:var(--cream);font:500 21px var(--body);margin-top:4px}
+.tag{padding:5px 16px;border-radius:99px;background:var(--copper-deep);color:#fff;font:500 18px var(--body);margin-bottom:-8px}
+.q{position:absolute;padding:12px 24px;border-radius:99px;background:#fff;border:2px dashed var(--copper);font:500 24px var(--body);color:var(--copper-deep);box-shadow:0 16px 36px -18px #2a201a90;white-space:nowrap}
+.q.a1{top:11%;right:6%}.q.a2{top:43%;left:6%}.q.a3{bottom:11%;right:24%}
+.cap{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.cap b{font:500 44px var(--display);color:var(--ink)}
+.cap span{font:400 27px var(--body);color:var(--muted)}
+.cap.ok b{color:var(--copper-deep)}
+
+/* 1 · hook */
+.hook h1{font-size:80px}
+.hook .lead{margin-top:22px}
+.hook .mock{position:absolute;top:455px;left:92px;right:92px}
+.hook .mock .t{padding:26px 34px 30px}
+.hook .mock h4{font-size:32px}
+
+/* 2 · five seconds */
+.five .big{display:flex;align-items:flex-end;gap:30px;margin-top:110px}
+.five .big b{font:500 300px/.8 var(--latin);color:var(--copper);direction:ltr}
+.five .big span{font:500 54px/1.2 var(--display);color:var(--ink);padding-bottom:10px}
+.five ol{list-style:none;margin-top:80px}
+.five li{display:grid;grid-template-columns:100px 1fr;align-items:baseline;padding:34px 0;border-top:1px solid var(--line);font:500 46px var(--display);color:var(--ink)}
+.five li:last-child{border-bottom:1px solid var(--line)}
+.five li i{font:500 56px var(--latin);color:var(--copper);font-style:normal;direction:ltr;text-align:right}
+
+/* 3–4 · before / after */
+.pair .pad{padding-top:140px}
+.pair h2{font-size:62px;margin-bottom:40px}
+.pair .note{position:absolute;bottom:130px;inset-inline:92px;font:300 30px/1.45 var(--body);color:var(--text)}
+
+/* 5 · three decisions */
+.cases h2{margin-top:120px;margin-bottom:50px}
+.case{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case img{width:300px;height:188px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.case .k{font:400 21px var(--body);color:var(--copper-deep)}
+.case b{display:block;font:500 40px var(--display);color:var(--ink);margin:4px 0 8px}
+.case p{font:300 25px/1.45 var(--body);color:var(--text)}
+.cases .small{margin-top:26px}
+
+/* 6 · three tracks */
+.tracks h2{margin-top:120px;margin-bottom:50px}
+.tr{display:grid;grid-template-columns:1fr auto;gap:6px 30px;padding:36px 0;border-top:1px solid var(--line)}
+.tr:last-of-type{border-bottom:1px solid var(--line)}
+.tr h3{font:500 48px var(--display);color:var(--ink)}
+.tr p{grid-column:1;font:300 27px/1.45 var(--body)}
+.tr .pr{grid-row:1/3;grid-column:2;text-align:left;align-self:center}
+.tr .pr small{display:block;font:400 20px var(--body);color:var(--muted)}
+.tr .pr b{font:500 58px var(--latin);color:var(--copper-deep);direction:ltr;display:inline-block}
+.tracks .small{margin-top:26px}
+
+/* 7 · CTA with Hagit */
+.cta .photo{background:var(--cream);position:absolute;left:0;top:0;bottom:0;width:470px;overflow:hidden}
+.cta .photo img{width:100%;height:100%;object-fit:cover;object-position:46% 30%}
+.cta .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,var(--cream) 0,transparent 22%)}
+.cta .col{position:absolute;right:92px;top:200px;width:480px}
+.cta h2{font-size:66px}
+.cta .lead{margin-top:30px;font-size:30px}
+.cta ul{list-style:none;margin-top:30px}
+.cta li{font:400 28px/1.4 var(--body);color:var(--ink);padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px}
+.cta li:last-child{border-bottom:1px solid var(--line)}
+.cta li i{font:500 30px var(--latin);font-style:normal;color:var(--copper);direction:ltr}
+.cta .btn{margin-top:44px;font-size:29px;padding:24px 36px}
+.cta .url{font:500 25px var(--body);color:var(--copper-deep);direction:ltr;display:inline-block;margin-top:20px}
+.cta .sig{position:absolute;right:92px;bottom:120px;width:480px;font:400 23px/1.45 var(--body);color:var(--muted)}
+.cta .sig b{display:block;font:500 34px var(--display);color:var(--ink)}
+.cta .foot{left:auto;width:480px}
+</style></head>
+<body>
+
+<!-- 1 · HOOK (frame 0 = thumbnail: hook + proof) -->
+<section class="slide hook">
+  <div class="top"><span class="eye"><i>Sites</i>אתרים ועמודי נחיתה</span><span class="n">1/7</span></div>
+  <div class="pad" style="padding-top:150px">
+    <h1>אתם משקיעים בלמשוך<br>אנשים לאתר.</h1>
+    <p class="lead" style="font:500 50px/1.25 var(--display);color:var(--copper-deep)">מה קורה כשהם כבר מגיעים אליו?</p>
+  </div>
+  <div class="mock site">
+    <div class="bar"><i></i><i></i><i></i><span>patisserie · home</span></div>
+    <div class="snav"><b>PÂTISSERIE</b><span>בית</span><span>אודות</span><span>הקולקציה</span><span>צרו קשר</span></div>
+    <div class="shot"><img src="assets/cake.webp" alt=""><span class="q a1">מה בעצם מוכרים כאן?</span><span class="q a2">למה דווקא הם?</span><span class="q a3">ואיך מזמינים?</span></div>
+    <div class="t"><h4>ברוכים הבאים לעולם של מתוק</h4></div>
+  </div>
+  <div class="foot"><span class="brand">Hagit Antebi</span><span class="swipe">גללו <b>←</b></span></div>
+</section>
+
+<!-- 2 · FIVE SECONDS -->
+<section class="slide five">
+  <div class="top"><span class="eye"><i>Five seconds</i>חמש שניות</span><span class="n">2/7</span></div>
+  <div class="pad">
+    <div class="big"><b>5</b><span>שניות. זה מה שיש<br>לאתר כדי לענות על שלוש שאלות.</span></div>
+    <ol>
+      <li><i>01</i>מה העסק מציע</li>
+      <li><i>02</i>למה כדאי לבחור דווקא בו</li>
+      <li><i>03</i>מה הצעד הבא</li>
+    </ol>
+    <p class="lead" style="margin-top:50px">לא ענה? הם חוזרים לגוגל. בלי להשאיר פנייה, ובלי שתדעו שהיו.</p>
+  </div>
+  <div class="foot"><span class="brand">Hagit Antebi</span><span class="swipe">דוגמה <b>←</b></span></div>
+</section>
+
+<!-- 3 · ONLY PRETTY -->
+<section class="slide pair">
+  <div class="top"><span class="eye"><i>Beautiful</i>וזה לא מספיק</span><span class="n">3/7</span></div>
+  <div class="pad">
+    <h2>יפה זה חשוב.<br><em>אבל יפה לא מספיק.</em></h2>
+    <div class="cap"><b>רק יפה</b><span>נראה טוב. לא אומר כלום.</span></div>
+    <div class="mock site">
+      <div class="snav"><b>PÂTISSERIE</b><span>בית</span><span>אודות</span><span>הקולקציה</span><span>צרו קשר</span></div>
+      <div class="shot"><img src="assets/cake.webp" alt=""><span class="q a1">מה בעצם מוכרים כאן?</span><span class="q a2">למה דווקא הם?</span><span class="q a3">ואיך מזמינים?</span></div>
+      <div class="t"><h4>ברוכים הבאים לעולם של מתוק</h4><p>קינוחים שנעשים באהבה, מחומרי הגלם הטובים ביותר.</p><span class="go">גלו עוד</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Hagit Antebi</span><span class="swipe">אותו עמוד, מילים אחרות <b>←</b></span></div>
+</section>
+
+<!-- 4 · PRETTY AND CLEAR -->
+<section class="slide pair">
+  <div class="top"><span class="eye"><i>Clear</i>יפה, וברור</span><span class="n">4/7</span></div>
+  <div class="pad">
+    <h2>אותה תמונה. אותו עיצוב.<br><em>רק המילים השתנו.</em></h2>
+    <div class="cap ok"><b>יפה, וברור</b><span>שלוש תשובות בחמש שניות.</span></div>
+    <div class="mock site">
+      <div class="snav"><b>PÂTISSERIE</b><span>עוגות</span><span>מחירון</span><span>משלוחים</span><span>הזמנה</span></div>
+      <div class="shot" style="aspect-ratio:16/5.2"><img src="assets/cake.webp" alt=""></div>
+      <div class="t"><span class="tag">מה מציעים</span><h4>עוגות שכבות בהזמנה אישית, עם משלוח בתל אביב והמרכז</h4><span class="tag">למה לבחור</span><p>כל עוגה נאפית ביום המשלוח, והפירות נבחרים באותו בוקר.</p><span class="tag">הצעד הבא</span><span class="go">להזמין עוגה לתאריך שלכם</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">Hagit Antebi</span><span class="swipe">ומאחורי זה החלטה <b>←</b></span></div>
+</section>
+
+<!-- 5 · THREE DECISIONS -->
+<section class="slide cases">
+  <div class="top"><span class="eye"><i>Selected</i>שלוש דוגמאות</span><span class="n">5/7</span></div>
+  <div class="pad">
+    <h2>לא גלריה.<br><em>ההחלטה שמאחורי כל עמוד.</em></h2>
+    <div class="case"><img src="assets/oreva.jpg" alt=""><div><span class="k">עמוד נחיתה · קוסמטיקאית</span><b dir="ltr" style="text-align:right">ORÉVA° Skin Studio</b><p>לקוחה בוחרת קוסמטיקאית לפי הידיים שלה, לא לפי הבקבוק. אז היא מופיעה לפני המוצר.</p></div></div>
+    <div class="case"><img src="assets/mirvach.jpg" alt=""><div><span class="k">עמוד נחיתה · מטפלת רגשית</span><b>מרווח</b><p>מי שמחפשת טיפול צריכה קודם להרגיש שיש לה איפה להניח את מה שהיא מחזיקה.</p></div></div>
+    <div class="case"><img src="assets/rue.jpg" alt=""><div><span class="k">אתר תדמית · התחדשות עירונית</span><b dir="ltr" style="text-align:right">RUE°</b><p>בהתחדשות עירונית הכול משתנה חוץ מהכתובת. לכן הכתובת היא הנכס, לא ההדמיה.</p></div></div>
+    <p class="small">עולמות קונספט שבניתי בסטודיו. כל אחד חי באתר.</p>
+  </div>
+  <div class="foot"><span class="brand">Hagit Antebi</span><span class="swipe">מה נבנה יחד <b>←</b></span></div>
+</section>
+
+<!-- 6 · THREE TRACKS -->
+<section class="slide tracks">
+  <div class="top"><span class="eye"><i>Three things</i>מה נבנה יחד</span><span class="n">6/7</span></div>
+  <div class="pad">
+    <h2>שלושה דברים.<br><em>ואת שלושתם אני עושה לעומק.</em></h2>
+    <div class="tr"><h3>עמוד נחיתה</h3><p>עמוד אחד, מטרה אחת, מסר ברור.</p><div class="pr"><small>החל מ-</small><b>₪3,200</b></div></div>
+    <div class="tr"><h3>אתר תדמית</h3><p>נוכחות דיגיטלית שלמה שמשקפת את העסק.</p><div class="pr"><small>החל מ-</small><b>₪6,500</b></div></div>
+    <div class="tr"><h3>שדרוג אתר קיים</h3><p>האתר נשאר. המסר, הסדר והמראה מתחדדים.</p><div class="pr"><small>החל מ-</small><b>₪1,900</b></div></div>
+    <p class="small">בכל פרויקט: מסרים ומבנה לפני שמעצבים, עיצוב אישי ולא תבנית, ועבודה מולי ישירות. המחיר הסופי נסגר בהצעה כתובה לפני שמתחילים.</p>
+  </div>
+  <div class="foot"><span class="brand">Hagit Antebi</span><span class="swipe">ואיך מתחילים <b>←</b></span></div>
+</section>
+
+<!-- 7 · CTA -->
+<section class="slide cta">
+  <div class="photo"><img src="assets/hagit.webp" alt="חגית אנטבי"></div>
+  <div class="top" style="left:auto;width:480px"><span class="eye"><i>Sites</i>אתרים ועמודי נחיתה</span><span class="n">7/7</span></div>
+  <div class="col">
+    <h2>שלחו לי את<br><em>האתר שלכם.</em></h2>
+    <p class="lead">אחזור אליכם עם 3 נקודות לשיפור:</p>
+    <ul><li><i>01</i>מה ברור בו</li><li><i>02</i>מה חסר</li><li><i>03</i>מה הייתי משנה קודם</li></ul>
+    <span class="btn">לקבל 3 נקודות על האתר שלי</span><br>
+    <span class="url">hagitantebi.co.il/sites</span>
+  </div>
+  <div class="sig"><b>חגית אנטבי</b>Brand Worlds Studio · שמרו את הפוסט לפני שאתם מחדשים את האתר</div>
+</section>
+</body></html>
