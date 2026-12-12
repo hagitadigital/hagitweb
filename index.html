@@ -2139,6 +2139,13 @@ document.addEventListener('DOMContentLoaded', function () {
     .hx__fade { position: absolute; inset: 0;
                 background: linear-gradient(to bottom, rgba(250,248,243,0.95) 0%, rgba(250,248,243,0.6) 9%, rgba(250,248,243,0) 20%),
                             linear-gradient(to left, var(--color-cream) 0%, var(--color-cream) 40%, rgba(250,248,243,0.82) 52%, rgba(250,248,243,0) 70%); }
+    @media (min-width: 1201px) {
+        /* tie the fade to where the copy starts, so no picture ghosts behind it on wide screens */
+        .hx { --hx-solid: calc(max(0px, (100vw - 1440px) / 2) + clamp(24px, 6.5vw, 96px) + 600px); }
+        .hx__fade { background:
+            linear-gradient(to bottom, rgba(250,248,243,0.95) 0%, rgba(250,248,243,0.6) 9%, rgba(250,248,243,0) 20%),
+            linear-gradient(to left, var(--color-cream) 0, var(--color-cream) var(--hx-solid), rgba(250,248,243,0) calc(var(--hx-solid) + 240px)); }
+    }
     @media (prefers-reduced-motion: no-preference) {
         .hx__col:nth-child(odd)  { animation: hxDrift 38s ease-in-out infinite alternate; }
         .hx__col:nth-child(even) { animation: hxDrift 44s ease-in-out infinite alternate-reverse; }
@@ -2167,14 +2174,14 @@ document.addEventListener('DOMContentLoaded', function () {
     .hx__audience { font-family: var(--font-body-he); font-size: 0.95rem; color: var(--color-taupe-text); }
     @media (max-width: 900px) {
         .hx { display: block; min-height: 0; padding: 72px 0 48px; }
-        .hx__visual { position: relative; inset: auto; height: clamp(220px, 58vw, 320px); }
+        .hx__visual { position: relative; inset: auto; height: clamp(196px, 52vw, 300px); }
         .hx__mosaic { left: -18vw; top: -45%; width: 136vw; gap: 12px; }
         .hx__col { gap: 12px; }
         .hx__col:nth-child(4) { display: none; }
         .hx__col img { border-radius: 10px; }
         .hx__fade { background: linear-gradient(to bottom, rgba(250,248,243,0) 55%, var(--color-cream) 100%); }
         .hx__inner { padding: 0 24px; }
-        .hx__content { gap: 16px; width: 100%; }
+        .hx__content { gap: 12px; width: 100%; padding-bottom: 72px; }
         .hx__title { font-size: clamp(2.1rem, 9.4vw, 2.7rem); }
         .hx__tags { gap: 6px; }
         .hx__tags li { padding: 4px 12px; }
