@@ -1845,6 +1845,8 @@ body::before {
 .ring__all:hover { color: var(--gold); border-color: var(--gold); }
 @media (max-width: 720px) {
   .ring { height: 200vh; }
+  /* the ring is narrower than a phone is tall: a shorter stage keeps it right under the masthead */
+  .ring__stage { height: min(100svh, 150vw); }
   .ring__corner--tl { top: 3.4rem; left: 1rem; }
   .ring__corner--tr { top: 3.4rem; right: 1rem; }
   .ring__corner--bl { left: 1rem; right: 1rem; bottom: 4.6rem; text-align: center; font-size: 0.78rem; }
