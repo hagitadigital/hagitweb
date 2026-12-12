@@ -1,0 +1,15 @@
+# UNERASED° · "מה היה המחק שלא הסכמת להחליף?" · render notes
+
+- `UNERASED-screens-9x16.mp4` (1080×1920, 30fps, 19.2s) and `UNERASED-screens-4x5.mp4` (frame45.sh).
+- Same engine as CHASEN° version C (`campaign-drop/2026-12-chasen/reel/src/gen_c.py`): `src/gen.py` → `src/reel.html`.
+  Rebuild: `cd src && python3 gen.py && node render.js reel.html 19.2 silent.mp4`, then mux the audio.
+- Scenes: 0–2.8 hook over the sketched desk (hero film frames 0–67), a pencil underline draws and is rubbed out ·
+  2.8–5.4 the sketch gets its colour back (film frames 204–348) + "גדלנו. / הזיכרונות שלנו לא." · 5.4–9.9 the live site
+  on a phone (Duo, then the Collection tabs 01→05; frame-by-frame Playwright capture at 390×844, DPR 540/390) ·
+  9.9–13.6 ring of six touchpoints · 13.6–15.4 five scents (bottle + colour steps) · 15.4 promise card · 16.6 studio outro.
+- Little Hagit + copper line and ball: S2 balance on the ball and portal into the phone, S3 sitting on the phone,
+  S4 leap along the band line, outro on the window corner. Cut-outs in `src/a/me/` are gitignored (her own photos).
+- Labels: "עולם קונספט · Brand Worlds Studio" on frame 0, "UNERASED° · עולם קונספט 19" on the outro (gallery No. 19).
+- Audio: a synthesized eraser-on-paper sound for the first second (the Epidemic Sound file could not be downloaded:
+  pdn.epidemicsound.com is not allowed in this environment), then the SITES-HAGIT 120 BPM music from 1.0s
+  (`campaign-drop/2026-11-hagit-worlds/src/music.mp3`, branch ccr-819d20a7-ck4c3h), fade out 18.0–19.2.
