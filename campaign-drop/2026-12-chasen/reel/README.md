@@ -18,3 +18,6 @@
 - Audio: whisk sound from the opener (audioB) full for 1.3s, then down to 30%; the SITES-HAGIT 120 BPM music (`campaign-drop/2026-11-hagit-worlds/src/music.mp3`, branch ccr-819d20a7-ck4c3h) enters at 1.0s, fade out 18.0–19.2.
 - Labels "עולם קונספט · Brand Worlds Studio" on the opener and "CHASEN° · עולם קונספט 22" on the outro.
 - Rebuild: `cd src && python3 gen_c.py && node render.js reel_c.html 19.2 silent.mp4`, then mux audio.
+
+## Virality, version C (2026-12-12)
+- Overall 47, hook 33, brain engagement 39 (B: 59 / 49 / 55). Same opening picture as B; the difference is the music under the opener, the overlays, or run-to-run variance.

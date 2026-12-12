@@ -13,3 +13,7 @@
 - Audio: a synthesized eraser-on-paper sound for the first second (the Epidemic Sound file could not be downloaded:
   pdn.epidemicsound.com is not allowed in this environment), then the SITES-HAGIT 120 BPM music from 1.0s
   (`campaign-drop/2026-11-hagit-worlds/src/music.mp3`, branch ccr-819d20a7-ck4c3h), fade out 18.0–19.2.
+
+## Virality Predictor (Higgsfield, 2026-12-12, first 15.9s, no credits charged)
+- UNERASED: overall 43, hook 26, brain engagement 33. Curve starts low (0.27 at 0s: pale sketch on cream) and climbs with colour, peak at 12–14s (the colour steps).
+- Same run, CHASEN° C: overall 47, hook 33 (B scored 59 / hook 49 on 2026-12-07 with the same first 2.75s of picture).
