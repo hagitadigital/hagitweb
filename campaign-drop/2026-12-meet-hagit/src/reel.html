@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Meet Hagit · draft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
+<style>
+:root{--cream:#FAF8F3;--ink:#6B563F;--copper:#C4765A;--D:24s}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Heebo,sans-serif;color:var(--ink)}
+.film{position:absolute;inset:0;overflow:hidden}
+.film *{animation-duration:var(--D);animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.abs{position:absolute}
+.full{position:absolute;inset:0}
+.cover{width:100%;height:100%;object-fit:cover;display:block}
+/* paper grain on the cream rooms */
+.paper{background:
+  radial-gradient(circle at 20% 15%,rgba(196,118,90,.06),transparent 40%),
+  radial-gradient(circle at 85% 80%,rgba(107,86,63,.06),transparent 45%),var(--cream)}
+/* a room is a sheet that slides up with a torn top edge */
+.sheet{position:absolute;left:-20px;right:-20px;top:-40px;bottom:-20px;overflow:hidden;
+  clip-path:polygon(0% 2.2%,4% 1.4%,8% 2.4%,13% 1.1%,18% 2%,23% 0.9%,29% 2.1%,34% 1.2%,40% 2.3%,46% 1%,51% 1.9%,57% 0.8%,62% 2.2%,68% 1.3%,73% 2.1%,79% 0.9%,84% 1.9%,90% 1.1%,95% 2.3%,100% 1.4%,100% 100%,0% 100%)}
+.sheet .bgwrap{position:absolute;left:20px;right:20px;top:40px;bottom:20px}
+.sheet::after{content:"";position:absolute;left:0;right:0;top:0;height:60px;
+  background:linear-gradient(#fff 0 55%,transparent);opacity:.9;pointer-events:none}
+/* the paper cut-out of Hagit */
+.cut{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(60,40,25,.28)) drop-shadow(0 4px 5px rgba(60,40,25,.18))}
+.cut img{display:block;width:100%;height:auto}
+/* labels: white paper tape */
+.tape{position:absolute;right:70px;left:70px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.tape span{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:66px;line-height:1.08;
+  padding:16px 34px 20px;box-shadow:0 10px 24px rgba(60,40,25,.16);
+  clip-path:polygon(1% 4%,6% 0,15% 5%,26% 1%,38% 4%,51% 0,63% 5%,76% 1%,88% 4%,99% 0,100% 50%,98% 96%,90% 100%,78% 95%,65% 100%,52% 96%,39% 100%,27% 95%,14% 100%,3% 96%,0 50%)}
+.tape span.small{font-size:46px;font-weight:500;padding:12px 28px 14px}
+.world{position:absolute;left:56px;bottom:110px;text-align:left;direction:ltr;background:#fff;padding:22px 36px 26px;box-shadow:0 14px 30px rgba(60,40,25,.22);rotate:-2deg}
+.world b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:104px;line-height:.9;letter-spacing:.02em}
+.world i{display:block;font-family:Heebo;font-style:normal;font-weight:400;font-size:38px;margin-top:10px;direction:rtl;text-align:left}
+.no{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:40px;display:block;margin-bottom:6px;opacity:.85}
+.studio{position:absolute;top:96px;left:0;right:0;text-align:center;direction:ltr;font-family:'Cormorant Garamond',serif;font-size:40px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.strike{position:absolute;height:8px;background:var(--copper);border-radius:4px;transform-origin:100% 50%}
+.frame{position:absolute;border:4px dashed rgba(107,86,63,.55);background:rgba(255,255,255,.55)}
+.frame::before,.frame::after{content:"";position:absolute;width:60px;height:60px;border-color:var(--copper);border-style:solid}
+.frame::before{top:-18px;right:-18px;border-width:6px 6px 0 0}
+.frame::after{bottom:-18px;left:-18px;border-width:0 0 6px 6px}
+.line{position:absolute;height:3px;background:var(--copper);transform-origin:100% 50%}
+.ball{position:absolute;width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F0C3A8,#C4765A 55%,#8E4B33)}
+.fan{position:absolute;inset:0;display:flex}
+.fan div{flex:1}
+.card{position:absolute;background:#fff;padding:18px 18px 70px;box-shadow:0 20px 40px rgba(60,40,25,.25)}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<div class="film" id="film">
+
+  <!-- 1 · intro (cream) -->
+  <div class="full paper" id="intro"></div>
+  <div class="studio" id="studio">Brand Worlds Studio</div>
+
+  <!-- 2 · ORÉVA -->
+  <div class="sheet" id="sh-oreva"><div class="bgwrap" id="oreva-bg" style="background:#f3e3d8"></div></div>
+  <!-- 3 · UNERASED -->
+  <div class="sheet" id="sh-unerased"><div class="bgwrap"><img class="cover" id="kb-unerased" src="assets/unerased-erasers.webp" alt=""></div></div>
+  <!-- 4 · PANCAKERIE -->
+  <div class="sheet" id="sh-pancakerie"><div class="bgwrap">
+    <div class="fan"><div style="background:#A5A57F"></div><div style="background:#D39483"></div><div style="background:#523726"></div><div style="background:#EEC376"></div></div>
+    <div class="card" id="pk-card" style="left:60px;width:520px;top:430px;height:420px;transform:rotate(-4deg)"><img src="assets/pancakerie-storefront.webp" alt=""></div>
+  </div></div>
+  <!-- 5 · PLIÉ -->
+  <div class="sheet" id="sh-plie"><div class="bgwrap"><img class="cover" id="kb-plie" src="assets/plie-slope.webp" alt="" style="object-position:50% 50%"></div></div>
+  <!-- 6 · the next room (cream) -->
+  <div class="sheet" id="sh-next"><div class="bgwrap paper"></div></div>
+  <div class="frame" id="frame" style="left:120px;width:500px;top:560px;height:760px"></div>
+
+  <!-- cut-outs -->
+  <div class="cut" id="c00" style="width:560px;left:260px;bottom:150px"><img src="cut/00.png" alt=""></div>
+  <div class="cut" id="c03" style="width:700px;left:150px;bottom:120px"><img src="cut/03.png" alt=""></div>
+  <div class="cut" id="c04" style="width:600px;right:110px;bottom:150px"><img src="cut/04.png" alt=""></div>
+  <div class="cut" id="c06" style="width:640px;right:100px;bottom:150px"><img src="cut/06.png" alt=""></div>
+  <div class="cut" id="c09" style="width:450px;right:140px;bottom:130px"><img src="cut/09.png" alt=""></div>
+  <div class="cut" id="c11" style="width:620px;left:0;top:0"><img src="cut/11.png" alt=""></div>
+  <div class="cut" id="c03b" style="width:560px;right:20px;bottom:240px"><img src="cut/03.png" alt="" style="transform:scaleX(-1)"></div>
+
+  <!-- words -->
+  <div class="tape" id="t1" style="top:250px"><span>זאת חגית.</span></div>
+  <div class="tape" id="t2" style="top:250px"><span id="t2a">היא לא מעצבת לוגו.</span></div>
+  <div class="tape" id="t3" style="top:400px"><span>היא בונה עולמות.</span></div>
+
+  <div class="tape" id="t-oreva" style="top:200px"><span>פעם עולם של עור וידיים.</span></div>
+  <div class="world" id="w-oreva" style="color:#7a4a35"><span class="no">World No. 24</span><b>ORÉVA°</b><i>קודם הידיים. אחר כך הבקבוק.</i></div>
+
+  <div class="tape" id="t-unerased" style="top:200px"><span>פעם עולם של</span><span>זיכרונות ילדות.</span></div>
+  <div class="world" id="w-unerased" style="color:#6d4a55"><span class="no">World No. 20</span><b>UNERASED°</b><i dir="ltr" style="direction:ltr">We grew up. Our memories didn't.</i></div>
+
+  <div class="tape" id="t-pancakerie" style="top:200px"><span>פעם עולם שכולו פנקייק.</span></div>
+  <div class="world" id="w-pancakerie" style="color:#523726"><span class="no">World No. 26</span><b>PANCAKERIE°</b><i>טעם שרואים לפני שטועמים.</i></div>
+
+  <div class="tape" id="t-plie" style="top:200px"><span>ופעם היא פשוט</span><span>יוצאת לגלוש.</span></div>
+  <div class="world" id="w-plie" style="color:#5b6472;bottom:110px"><span class="no">World No. 29</span><b>PLIÉ°</b><i dir="ltr" style="direction:ltr">No two alike.</i></div>
+
+  <div class="tape" id="t-next" style="top:200px"><span>החדר הבא?</span><span>אולי שלך.</span></div>
+
+  <!-- outro -->
+  <div class="full paper" id="outro"></div>
+  <div class="abs" id="o1" style="left:0;right:0;top:640px;text-align:center">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:58px;letter-spacing:.2em;text-transform:uppercase;direction:ltr">Brand Worlds Studio</div>
+    <div style="font-size:44px;font-weight:300;margin-top:26px">עולמות מותג שאפשר להיכנס אליהם</div>
+  </div>
+  <div class="line" id="oline" style="top:900px;right:190px;width:700px"></div>
+  <div class="ball" id="oball" style="top:879px;right:168px"></div>
+  <div class="abs" id="o2" style="left:0;right:0;top:990px;text-align:center">
+    <div style="font-size:52px;font-weight:700">אבחון פער המותג</div>
+    <div style="font-size:40px;font-weight:400;margin-top:14px">30 דק׳ · בלי עלות</div>
+    <div style="font-size:34px;font-weight:300;margin-top:40px;color:var(--copper)">קישור בביו</div>
+  </div>
+</div>
+
+<script>
+/* Tracks in seconds → @keyframes. Every animation spans the whole film (D), so render.js can scrub it. */
+const D = 24, css = [];
+let n = 0;
+const P = t => (Math.max(0, Math.min(D, t)) / D * 100).toFixed(3) + '%';
+function track(sel, keys){            // keys: [[t, 'css decls'], ...] sorted; holds before first and after last
+  const el = typeof sel === 'string' ? document.querySelector(sel) : sel, k = 'k' + (n++);
+  let body = `0%{${keys[0][1]}}`;
+  keys.forEach(([t, d]) => body += `${P(t)}{${d}}`);
+  body += `100%{${keys[keys.length - 1][1]}}`;
+  css.push(`@keyframes ${k}{${body}}`);
+  el.style.animationName = k;
+}
+const O0 = 'opacity:0', O1 = 'opacity:1';
+function show(sel, a, b, f = .3){     // fade in at a, out at b
+  const k = [];
+  if (a > 0) k.push([a - f, O0], [a, O1]); else k.push([0, O1]);
+  if (b < D) k.push([b, O1], [b + f, O0]);
+  track(sel, k);
+}
+function pop(sel, a, b, base = ''){   // a paper cut-out pops in, then drops away
+  track(sel, [
+    [Math.max(0, a - .01), `opacity:${a <= 0 ? 1 : 0};transform:${base} ${a <= 0 ? 'scale(1)' : 'scale(.55) rotate(-8deg)'}`],
+    [a + .18, `opacity:1;transform:${base} scale(1.06) rotate(2deg)`],
+    [a + .32, `opacity:1;transform:${base} scale(1) rotate(0deg)`],
+    [b - .2, `opacity:1;transform:${base} scale(1) rotate(0deg)`],
+    [b, `opacity:0;transform:${base} scale(.9) rotate(4deg)`]
+  ]);
+}
+function sheet(sel, a, b){            // a room slides up from the bottom with its torn edge
+  track(sel, [[a - .02, 'transform:translateY(105%) rotate(2deg)'], [a + .45, 'transform:translateY(0) rotate(0deg)'],
+              [b, 'transform:translateY(0)'], [b + .01, 'transform:translateY(-120%)']]);
+}
+function tape(sel, a, b){
+  const el = document.querySelector(sel);
+  [...el.children].forEach((s, i) => {
+    const t = a + i * .35;
+    track(s, [[t - .01, 'opacity:0;transform:translateX(-40px) rotate(-3deg)'], [t + .25, 'opacity:1;transform:translateX(0) rotate(-1.2deg)'],
+              [b - .15, 'opacity:1;transform:rotate(-1.2deg)'], [b, 'opacity:0;transform:rotate(-1.2deg)']]);
+  });
+}
+
+/* 1 · intro 0–2.8 · frame 0 is the thumbnail: Hagit + "זאת חגית." already on screen */
+show('#studio', 0, 5.4);
+pop('#c00', 0, 2.8);
+track('#t1 span', [[0, 'opacity:1;transform:rotate(-1.2deg)'], [2.6, 'opacity:1;transform:rotate(-1.2deg)'], [2.8, 'opacity:0']]);
+/* 2 · 2.8–5.2 */
+pop('#c03', 2.8, 5.6);
+tape('#t2', 2.85, 5.5);
+tape('#t3', 4.0, 5.5);
+
+/* rooms */
+const R = [['oreva', 5.4, 8.8, '#c04'], ['unerased', 8.8, 12.2, '#c06'], ['pancakerie', 12.2, 15.6, '#c09'], ['plie', 15.6, 19.6, null]];
+R.forEach(([w, a, b, c]) => {
+  sheet('#sh-' + w, a, b + .45);
+  if (c) pop(c, a + .45, b + .3);
+  tape('#t-' + w, a + .55, b + .3);
+  track('#w-' + w, [[a + .8, 'opacity:0;transform:translateY(30px)'], [a + 1.3, 'opacity:1;transform:none'], [b + .1, 'opacity:1'], [b + .3, 'opacity:0']]);
+});
+/* ORÉVA bloom sequence plays under her */
+(function(){
+  const wrap = document.getElementById('oreva-bg'), a = 5.4, step = .065;
+  for (let f = 1; f <= 48; f += 1) {
+    const im = document.createElement('img'); im.className = 'cover'; im.src = `assets/oreva/f${String(f).padStart(2, '0')}.webp`;
+    im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%';
+    wrap.appendChild(im);
+    const t = a + (f - 1) * step;
+    track(im, f === 1 ? [[0, O1]] : [[t - .001, O0], [t, O1]]);
+  }
+})();
+track('#kb-unerased', [[8.8, 'transform:scale(1.12)'], [12.6, 'transform:scale(1.0)']]);
+track('#pk-card', [[12.6, 'transform:translateY(-60px) rotate(-10deg);opacity:0'], [13.1, 'transform:rotate(-4deg);opacity:1']]);
+track('#kb-plie', [[15.6, 'transform:scale(1.18)'], [20.0, 'transform:scale(1.04)']]);
+/* PLIÉ: she skis down the paper slope, from the top of the run to the bottom right */
+track('#c11', [
+  [15.9, 'opacity:0;transform:translate(260px,520px) scale(.42) rotate(-6deg)'],
+  [16.1, 'opacity:1;transform:translate(260px,520px) scale(.42) rotate(-6deg)'],
+  [17.3, 'opacity:1;transform:translate(110px,800px) scale(.6) rotate(5deg)'],
+  [18.5, 'opacity:1;transform:translate(330px,1000px) scale(.8) rotate(-3deg)'],
+  [19.4, 'opacity:1;transform:translate(400px,1060px) scale(.88) rotate(0deg)'],
+  [19.8, 'opacity:0;transform:translate(430px,1080px) scale(.88) rotate(0deg)']
+]);
+
+/* 6 · the next room 19.6–22.2 */
+sheet('#sh-next', 19.6, 22.2);
+track('#frame', [[20.0, 'opacity:0;transform:scale(.8)'], [20.4, 'opacity:1;transform:scale(1)'], [22.0, 'opacity:1'], [22.25, 'opacity:0']]);
+pop('#c03b', 20.1, 22.25);
+tape('#t-next', 20.25, 22.2);
+
+/* outro 22.1–24 */
+show('#outro', 22.15, D, .3);
+show('#o1', 22.35, D, .35);
+track('#oline', [[22.5, 'opacity:0;transform:scaleX(0)'], [22.55, 'opacity:1;transform:scaleX(0)'], [23.2, 'opacity:1;transform:scaleX(1)']]);
+track('#oball', [[22.5, 'opacity:0;transform:translateX(0)'], [22.55, 'opacity:1;transform:translateX(0)'], [23.2, 'opacity:1;transform:translateX(-700px)']]);
+show('#o2', 22.8, D, .35);
+
+/* everything not animated stays hidden by default? no: set static hidden for words/outro before their tracks */
+const s = document.createElement('style'); s.textContent = css.join('\n'); document.head.appendChild(s);
+</script>
+</body>
+</html>
