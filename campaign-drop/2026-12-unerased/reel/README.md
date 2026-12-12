@@ -23,3 +23,4 @@
 - Frame 0 is the film's half-sketch / half-colour moment (frames 270–300, slow push-in): her face and the pink eraser on top,
   the hook on a cream band at the bottom in dark ink with "המחק" in rose, labels under it.
 - S2 now goes back to the desk: the eraser moves and the satin ribbon sweeps the sketch (film frames 40–156). The rest is as in A.
+- Virality, B: overall 44, hook 27 (A: 43 / 26). Test copy of B with the eraser sound only (no music): 43, hook 22. So the music is not what holds the score down; the model rates this soft, pale, low-contrast palette lower than CHASEN°'s dark, copper-lit picture.
