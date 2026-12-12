@@ -172,7 +172,7 @@ S_BG, S_INK = '#FAF8F3', '#6B563F'
 # studio outro, behind the shrinking world
 html.append('<section class="scene" style="%s;background:%s">' % (show(SH, D, .25), S_BG))
 html.append('''<div style="position:absolute;top:96px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;%s">
-  <div style="font-size:28px;font-weight:500;letter-spacing:.06em;color:%s" dir="rtl"><span dir="ltr">CHASEN°</span> · עולם קונספט 19</div>
+  <div style="font-size:28px;font-weight:500;letter-spacing:.06em;color:%s" dir="rtl"><span dir="ltr">CHASEN°</span> · עולם קונספט 22</div>
   <div style="font-size:64px;font-weight:600;line-height:1.2;color:%s;%s" dir="rtl">עוד לפני הלוגו,<br>כבר ידעת <span style="color:%s">מי זה</span>.</div>
 </div>''' % (HE, COPPER, S_INK, rise(SH + .35, .5, 24), COPPER))
 html.append('''<div style="position:absolute;top:1440px;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;%s;%s">
@@ -195,7 +195,7 @@ html.append('''<div style="position:absolute;top:600px;left:60px;right:60px;text
   <div class="sweep" style="font-size:150px;font-weight:600;line-height:1.15;%s">מרכיבים.</div>
 </div>''' % (HE, CREAM, rise(A6 + .2, .5), rise(A6 + .55, .5)))
 html.append('<div style="position:absolute;top:1240px;left:0;right:0;text-align:center;%s;font-size:120px;color:%s;%s" dir="ltr">Chasen°</div>' % (CO, CREAM, rise(A6 + .8, .5)))
-html.append('<div style="position:absolute;top:1420px;left:0;right:0;text-align:center;font-family:\'Cormorant Garamond\',serif;font-size:26px;letter-spacing:.24em;color:rgba(244,231,213,.7);%s" dir="ltr">BRAND WORLDS STUDIO · WORLD N°19</div>' % rise(A6 + 1.0, .5, 16))
+html.append('<div style="position:absolute;top:1420px;left:0;right:0;text-align:center;font-family:\'Cormorant Garamond\',serif;font-size:26px;letter-spacing:.24em;color:rgba(244,231,213,.7);%s" dir="ltr">BRAND WORLDS STUDIO · WORLD N°22</div>' % rise(A6 + 1.0, .5, 16))
 html.append('</div></section>')
 
 # ── ME · the little Hagit + her copper line and ball, over the scenes (absolute times) ──

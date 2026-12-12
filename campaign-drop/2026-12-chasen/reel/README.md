@@ -16,5 +16,5 @@
 - 5.85–9.7 she drops onto the phone and sits on its top edge. 13.6–15.4 a line along the ink band; she leaps across the flavours with the ball. Outro: the ball rolls along the window top and she sits on its corner, waving.
 - Cut-outs: rembg `u2net_human_seg` (alpha matting) from her own studio photos, in `src/a/me/` — gitignored, never committed. Without them the overlay renders empty.
 - Audio: whisk sound from the opener (audioB) full for 1.3s, then down to 30%; the SITES-HAGIT 120 BPM music (`campaign-drop/2026-11-hagit-worlds/src/music.mp3`, branch ccr-819d20a7-ck4c3h) enters at 1.0s, fade out 18.0–19.2.
-- Labels "עולם קונספט · Brand Worlds Studio" on the opener and "CHASEN° · עולם קונספט 19" on the outro.
+- Labels "עולם קונספט · Brand Worlds Studio" on the opener and "CHASEN° · עולם קונספט 22" on the outro.
 - Rebuild: `cd src && python3 gen_c.py && node render.js reel_c.html 19.2 silent.mp4`, then mux audio.
