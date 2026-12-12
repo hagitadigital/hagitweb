@@ -255,7 +255,6 @@
     </script>
 
     <!-- Fonts -->
-    <link rel="preload" as="image" href="hero-bg.png" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Heebo:wght@300;400;500;600&family=Frank+Ruhl+Libre:wght@400;500;600&display=swap" rel="stylesheet">
@@ -2120,55 +2119,148 @@ document.addEventListener('DOMContentLoaded', function () {
         .hero__cube--b { opacity: 0.12; }
     }
     @media (max-width: 720px) { .hero__cube--b { display: none; } }
+
+    /* ============================================================
+       HERO (Dec 2026) — mosaic of real brand worlds on the light ground,
+       copy on the right. Replaces the cube hero.
+       ============================================================ */
+    .hx { display: flex; align-items: center; justify-content: flex-start; min-height: 100vh; min-height: 100svh;
+          padding: clamp(120px, 15vh, 170px) 0 clamp(60px, 9vh, 100px); background: var(--color-cream); }
+    .hx__visual { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .hx__mosaic { position: absolute; left: -8vw; top: -22%; width: min(82vw, 1180px); display: flex; gap: 20px;
+                  transform: rotate(-9deg); direction: ltr; }
+    .hx__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+    .hx__col:nth-child(1) { margin-top: 40px; }
+    .hx__col:nth-child(2) { margin-top: -60px; }
+    .hx__col:nth-child(3) { margin-top: 20px; }
+    .hx__col:nth-child(4) { margin-top: -30px; }
+    .hx__col img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover;
+                   border-radius: 14px; background: var(--color-warm-beige); box-shadow: 0 14px 30px rgba(79, 55, 44, 0.14); }
+    .hx__fade { position: absolute; inset: 0;
+                background: linear-gradient(to bottom, rgba(250,248,243,0.95) 0%, rgba(250,248,243,0.6) 9%, rgba(250,248,243,0) 20%),
+                            linear-gradient(to left, var(--color-cream) 0%, var(--color-cream) 40%, rgba(250,248,243,0.82) 52%, rgba(250,248,243,0) 70%); }
+    @media (prefers-reduced-motion: no-preference) {
+        .hx__col:nth-child(odd)  { animation: hxDrift 38s ease-in-out infinite alternate; }
+        .hx__col:nth-child(even) { animation: hxDrift 44s ease-in-out infinite alternate-reverse; }
+        @keyframes hxDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -60px, 0); } }
+    }
+    .hx__inner { position: relative; z-index: 1; width: 100%; max-width: 1440px; margin: 0 auto;
+                 padding: 0 clamp(24px, 6.5vw, 96px); display: flex; justify-content: flex-start; }
+    .hx__content { width: min(600px, 100%); display: flex; flex-direction: column; align-items: flex-start; gap: 26px;
+                   text-align: right; opacity: 0; animation: fadeInUp 0.8s var(--transition-smooth) 0.2s forwards; }
+    .hx__eyebrow { font-family: var(--font-body-en); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.26em;
+                   color: var(--color-copper-text); }
+    .hx__title { font-family: var(--font-body-he); font-size: clamp(2.4rem, 4.6vw, 4.15rem); font-weight: 500;
+                 line-height: 1.12; letter-spacing: 0; color: var(--color-text-deep); }
+    .hx__title span { color: var(--color-copper); }
+    .hx__rule { display: block; width: 72px; height: 1px; background: var(--color-light-taupe); }
+    .hx__what { display: flex; flex-direction: column; gap: 14px; }
+    .hx__lead { font-family: var(--font-body-he); font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500;
+                line-height: 1.45; color: var(--color-text-deep); }
+    .hx__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .hx__tags li { font-family: var(--font-body-he); font-size: clamp(0.95rem, 1.15vw, 1.07rem); color: var(--color-chocolate-text);
+                   background: var(--color-warm-beige); border: 1px solid var(--color-light-taupe); border-radius: 999px; padding: 6px 16px; }
+    .hx__run { font-family: var(--font-body-he); font-size: clamp(1.02rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--color-chocolate-text); }
+    .hx__run strong { color: var(--color-copper-text); font-weight: 600; }
+    .hx__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 6px; }
+    .hx__cta .hero__cta-row { justify-content: flex-start; }
+    .hx__audience { font-family: var(--font-body-he); font-size: 0.95rem; color: var(--color-taupe-text); }
+    @media (max-width: 900px) {
+        .hx { display: block; min-height: 0; padding: 72px 0 48px; }
+        .hx__visual { position: relative; inset: auto; height: clamp(220px, 58vw, 320px); }
+        .hx__mosaic { left: -18vw; top: -45%; width: 136vw; gap: 12px; }
+        .hx__col { gap: 12px; }
+        .hx__col:nth-child(4) { display: none; }
+        .hx__col img { border-radius: 10px; }
+        .hx__fade { background: linear-gradient(to bottom, rgba(250,248,243,0) 55%, var(--color-cream) 100%); }
+        .hx__inner { padding: 0 24px; }
+        .hx__content { gap: 16px; width: 100%; }
+        .hx__title { font-size: clamp(2.1rem, 9.4vw, 2.7rem); }
+        .hx__tags { gap: 6px; }
+        .hx__tags li { padding: 4px 12px; }
+        .hx__cta { align-items: stretch; width: 100%; }
+        .hx__cta .hero__cta-note { text-align: center; }
+    }
+    @media (max-width: 480px) {
+        .hx__cta .hero__cta-row { max-width: none; }
+    }
     </style>
 
-    <section class="hero">
-        <img src="hero-bg.png" alt="" class="hero__bg-image" width="2000" height="1154" fetchpriority="high" decoding="async">
-        <div class="hero__bg-element hero__bg-element--1"></div>
-        <div class="hero__bg-element hero__bg-element--2"></div>
-        <div class="hero__bg-element hero__bg-element--3"></div>
-        <div class="hero__cube hero__cube--a" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path class="cube-line" d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z M50 6 L50 50 M50 50 L88 72 M50 50 L12 72"/></svg></div>
-        <div class="hero__cube hero__cube--b" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path class="cube-line" d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z M50 6 L50 50 M50 50 L88 72 M50 50 L12 72"/></svg></div>
-        <div class="hero__cube hero__cube--c" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path class="cube-line" d="M50 6 L88 28 L88 72 L50 94 L12 72 L12 28 Z M50 6 L50 50 M50 50 L88 72 M50 50 L12 72"/></svg></div>
-
-        <div class="hero__content">
-            <p class="hero__eyebrow">חגית אנטבי &middot; אסטרטגית מותג ומייסדת Brand Worlds Studio</p>
-
-            <h1 class="hero__title">
-                <span class="hero__word" dir="ltr">
-                    <span class="hero__word-base">Brand Worlds</span>
-                    <span class="hero__word-lit" aria-hidden="true">Brand Worlds</span>
-                </span>
-                <span class="hero__title-he">מותג שנבחר — לא מותג שמשווים.</span>
-                <span class="hero__title-desc">בונה עולמות מותג שלמים — ומפעילה אותם ב-AI עם <strong>BrandOS</strong>, מערכת ההפעלה למותגים.</span>
-            </h1>
-
-            <span class="hero__divider" aria-hidden="true"></span>
-
-            <p class="hero__tagline" dir="ltr">
-                <em>Built to Strategy.</em>
-                <span class="hero__tagline-dot">&middot;</span>
-                <em>Run by AI.</em>
-            </p>
-
-            <p class="hero__subtitle--he">
-                מותג שמוקם פעם אחת — ומופעל יום-יום בבינה מלאכותית,<br>
-                על ידי המערכת שמכירה אותו לעומק.<br>
-                <span class="hero__audience-he">לבעלות מותגי מוצר, קליניקות ועסקי בוטיק — שכבר השקיעו במיתוג, ועדיין נשאלות &#8220;כמה זה עולה אצלך?&#8221;</span>
-            </p>
-
-            <div class="hero__cta-block">
-                <div class="hero__cta-row">
-                    <a href="https://wa.me/972528351676?text=היי%20חגית%2C%20אשמח%20לאבחון%20פער%20המותג" target="_blank" rel="noopener" class="hero__cta hero__cta--primary">לאבחון פער המותג</a>
-                    <a href="#live-worlds" class="hero__cta">
-                        ראו עולמות חיים
-                        <svg class="hero__cta-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
-                    </a>
+    <section class="hero hx" aria-labelledby="hx-title">
+        <div class="hx__visual" aria-hidden="true">
+            <div class="hx__mosaic">
+                <div class="hx__col">
+                    <img src="images/home-worlds/velune.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
+                    <img src="images/home-worlds/pardon-me.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
+                    <img src="images/home-worlds/pancakerie.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
+                    <img src="images/home-worlds/unerased-card.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/oreva.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/arco.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/miel.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
+                    <img src="images/home-worlds/sonair.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
                 </div>
-                <p class="hero__cta-note">שיחת אבחון בוואטסאפ · 30 דקות · בלי עלות</p>
-                <span class="hero__scroll-label" dir="ltr">Scroll &darr;</span>
+                <div class="hx__col">
+                    <img src="images/home-worlds/miel.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
+                    <img src="images/home-worlds/sonair.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
+                    <img src="images/home-worlds/petale-card.webp" alt="" width="1200" height="630" decoding="async" fetchpriority="high">
+                    <img src="images/home-worlds/encore.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/one-of-one.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/plie.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/pancakerie.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
+                    <img src="images/home-worlds/pardon-me.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
+                </div>
+                <div class="hx__col">
+                    <img src="images/home-worlds/pancakerie.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/oreva.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/sonair.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/miel.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/velune.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/petale-card.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/unerased-card.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
+                    <img src="images/home-worlds/encore.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
+                </div>
+                <div class="hx__col">
+                    <img src="images/home-worlds/unerased-card.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/encore.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/one-of-one.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/pardon-me.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/petale-card.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/plie.webp" alt="" width="1200" height="630" decoding="async">
+                    <img src="images/home-worlds/oreva.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
+                    <img src="images/home-worlds/arco.webp" alt="" width="1200" height="630" decoding="async" loading="lazy">
+                </div>
+            </div>
+            <div class="hx__fade"></div>
+        </div>
+
+        <div class="hx__inner">
+            <div class="hx__content">
+                <p class="hx__eyebrow" dir="ltr">BRAND WORLDS STUDIO</p>
+                <h1 class="hx__title" id="hx-title">מותג שנבחר.<br><span>לא מותג שמשווים.</span></h1>
+                <span class="hx__rule" aria-hidden="true"></span>
+                <div class="hx__what">
+                    <p class="hx__lead">בונה עולמות מותג שלמים:</p>
+                    <ul class="hx__tags">
+                        <li>אסטרטגיה</li>
+                        <li>מיתוג</li>
+                        <li>אתר</li>
+                        <li>סרטונים ותוכן</li>
+                    </ul>
+                    <p class="hx__run">ומפעילה אותם ב-AI עם <strong>BrandOS</strong>, מערכת ההפעלה למותגים.</p>
+                </div>
+                <div class="hx__cta">
+                    <div class="hero__cta-row">
+                        <a href="https://wa.me/972528351676?text=היי%20חגית%2C%20אשמח%20לאבחון%20פער%20המותג" target="_blank" rel="noopener" class="hero__cta hero__cta--primary">לאבחון פער המותג</a>
+                        <a href="#live-worlds" class="hero__cta">
+                            ראו עולמות חיים
+                            <svg class="hero__cta-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="hero__cta-note">שיחת אבחון בוואטסאפ · 30 דקות · בלי עלות</p>
+                </div>
+                <p class="hx__audience">לבעלות מותגי מוצר, קליניקות ועסקי בוטיק.</p>
             </div>
         </div>
     </section>
