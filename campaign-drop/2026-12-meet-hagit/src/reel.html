@@ -5,7 +5,7 @@
 <title>Meet Hagit · draft</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
 <style>
-:root{--cream:#FAF8F3;--ink:#6B563F;--copper:#C4765A;--D:24s}
+:root{--cream:#FAF8F3;--ink:#6B563F;--copper:#C4765A;--D:25s}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Heebo,sans-serif;color:var(--ink)}
 .film{position:absolute;inset:0;overflow:hidden}
@@ -37,6 +37,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 .world i{display:block;font-family:Heebo;font-style:normal;font-weight:400;font-size:38px;margin-top:10px;direction:rtl;text-align:left}
 .no{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:40px;display:block;margin-bottom:6px;opacity:.85}
 .studio{position:absolute;top:96px;left:0;right:0;text-align:center;direction:ltr;font-family:'Cormorant Garamond',serif;font-size:40px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.words span{position:absolute;background:var(--copper);color:#fff;font-weight:700;font-size:50px;padding:10px 26px 14px;border-radius:6px;box-shadow:0 10px 22px rgba(60,40,25,.22)}
 .strike{position:absolute;height:8px;background:var(--copper);border-radius:4px;transform-origin:100% 50%}
 .frame{position:absolute;border:4px dashed rgba(107,86,63,.55);background:rgba(255,255,255,.55)}
 .frame::before,.frame::after{content:"";position:absolute;width:60px;height:60px;border-color:var(--copper);border-style:solid}
@@ -74,20 +75,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <div class="frame" id="frame" style="left:120px;width:500px;top:560px;height:760px"></div>
 
   <!-- cut-outs -->
-  <div class="cut" id="c00" style="width:560px;left:260px;bottom:150px"><img src="cut/00.png" alt=""></div>
-  <div class="cut" id="c03" style="width:700px;left:150px;bottom:120px"><img src="cut/03.png" alt=""></div>
-  <div class="cut" id="c04" style="width:600px;right:110px;bottom:150px"><img src="cut/04.png" alt=""></div>
-  <div class="cut" id="c06" style="width:640px;right:100px;bottom:150px"><img src="cut/06.png" alt=""></div>
-  <div class="cut" id="c09" style="width:450px;right:140px;bottom:130px"><img src="cut/09.png" alt=""></div>
+  <div class="cut" id="c00" style="width:470px;left:305px;bottom:170px"><img src="cut/00.png" alt=""></div>
+  <div class="cut" id="c03" style="width:600px;left:200px;bottom:130px"><img src="cut/03.png" alt=""></div>
+  <div class="cut" id="c04" style="width:510px;right:120px;bottom:170px"><img src="cut/04.png" alt=""></div>
+  <div class="cut" id="c06" style="width:550px;right:110px;bottom:170px"><img src="cut/06.png" alt=""></div>
+  <div class="cut" id="c09" style="width:390px;right:150px;bottom:150px"><img src="cut/09.png" alt=""></div>
   <div class="cut" id="c11" style="width:620px;left:0;top:0"><img src="cut/11.png" alt=""></div>
-  <div class="cut" id="c03b" style="width:560px;right:20px;bottom:240px"><img src="cut/03.png" alt="" style="transform:scaleX(-1)"></div>
+  <div class="cut" id="c03b" style="width:480px;right:40px;bottom:260px"><img src="cut/03.png" alt="" style="transform:scaleX(-1)"></div>
 
   <!-- words -->
   <div class="tape" id="t1" style="top:250px"><span>זאת חגית.</span></div>
-  <div class="tape" id="t2" style="top:250px"><span id="t2a">היא לא מעצבת לוגו.</span></div>
-  <div class="tape" id="t3" style="top:400px"><span>היא בונה עולמות.</span></div>
+  <div class="tape" id="t2" style="top:250px"><span id="t2a">היא לא רק מעצבת לוגו.</span></div>
+  <div class="words" id="words"><span style="right:90px;top:430px;rotate:-4deg">אסטרטגיה</span><span style="left:110px;top:455px;rotate:3deg">מיתוג</span><span style="right:150px;top:580px;rotate:2deg">אתרים</span><span style="left:70px;top:610px;rotate:-3deg">סרטונים</span><span style="left:450px;top:525px;rotate:-1deg">תוכן</span></div>
+  <div class="tape" id="t3" style="top:250px"><span>היא בונה עולמות.</span></div>
 
-  <div class="tape" id="t-oreva" style="top:200px"><span>פעם עולם של עור וידיים.</span></div>
+  <div class="tape" id="t-oreva" style="top:200px"><span>פעם עולם של</span><span>ביוטי וקוסמטיקה.</span></div>
   <div class="world" id="w-oreva" style="color:#7a4a35"><span class="no">World No. 24</span><b>ORÉVA°</b><i>קודם הידיים. אחר כך הבקבוק.</i></div>
 
   <div class="tape" id="t-unerased" style="top:200px"><span>פעם עולם של</span><span>זיכרונות ילדות.</span></div>
@@ -118,13 +120,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <script>
 /* Tracks in seconds → @keyframes. Every animation spans the whole film (D), so render.js can scrub it. */
-const D = 24, css = [];
+const D = 25, css = [];
+const SH = 1.0;                           /* scene 2 got longer: everything from 5.0s on moves by SH */
+const S = t => t >= 5.0 ? t + SH : t;
 let n = 0;
 const P = t => (Math.max(0, Math.min(D, t)) / D * 100).toFixed(3) + '%';
 function track(sel, keys){            // keys: [[t, 'css decls'], ...] sorted; holds before first and after last
   const el = typeof sel === 'string' ? document.querySelector(sel) : sel, k = 'k' + (n++);
   let body = `0%{${keys[0][1]}}`;
-  keys.forEach(([t, d]) => body += `${P(t)}{${d}}`);
+  keys.forEach(([t, d]) => body += `${P(S(t))}{${d}}`);
   body += `100%{${keys[keys.length - 1][1]}}`;
   css.push(`@keyframes ${k}{${body}}`);
   el.style.animationName = k;
@@ -164,8 +168,12 @@ pop('#c00', 0, 2.8);
 track('#t1 span', [[0, 'opacity:1;transform:rotate(-1.2deg)'], [2.6, 'opacity:1;transform:rotate(-1.2deg)'], [2.8, 'opacity:0']]);
 /* 2 · 2.8–5.2 */
 pop('#c03', 2.8, 5.6);
-tape('#t2', 2.85, 5.5);
-tape('#t3', 4.0, 5.5);
+tape('#t2', 2.85, 4.85);
+[...document.querySelectorAll('#words span')].forEach((w, i) => {
+  const t = 3.45 + i * .26;
+  track(w, [[t - .01, 'opacity:0;transform:scale(.4)'], [t + .16, 'opacity:1;transform:scale(1.12)'], [t + .28, 'opacity:1;transform:scale(1)'], [5.35, 'opacity:1;transform:scale(1)'], [5.55, 'opacity:0;transform:scale(.9)']]);
+});
+tape('#t3', 4.95, 5.5);
 
 /* rooms */
 const R = [['oreva', 5.4, 8.8, '#c04'], ['unerased', 8.8, 12.2, '#c06'], ['pancakerie', 12.2, 15.6, '#c09'], ['plie', 15.6, 19.6, null]];
