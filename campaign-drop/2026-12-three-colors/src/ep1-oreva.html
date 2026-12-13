@@ -100,13 +100,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <!-- her -->
   <div class="cut" id="cO" style="width:360px;left:40px;bottom:60px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
   <div class="cut" id="cA" style="width:470px;left:-10px;bottom:40px"><img src="cut/03.png" alt=""></div>
-  <div class="cut" id="cB" style="width:380px;left:30px;bottom:60px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
+  <div class="cut" id="cB" style="width:400px;left:30px;bottom:60px"><img src="cut/e2.png" alt=""></div>
   <div class="cut" id="cC" style="width:470px;left:-10px;bottom:40px"><img src="cut/03.png" alt=""></div>
 
   <!-- words -->
   <div class="tape" id="tHook" style="top:110px"><span>בעמוד נחיתה טוב יש צבע אחד</span><span>שאומר לעין: לכאן.</span></div>
   <div class="tape" id="tRule" style="top:120px"><span class="big">60 · 30 · 10</span></div>
-  <div class="tape" id="tWrong" style="top:110px"><span>כשהכול צועק,</span><span>הכפתור נעלם.</span></div>
+  <div class="tape" id="tWrong" style="top:110px"><span>כשהכול צועק,</span><span>שום דבר לא נשמע.</span></div>
   <div class="tape" id="tRight" style="top:110px"><span>כשהנחושת שמורה להדגשות,</span><span>יודעים איפה ללחוץ.</span></div>
   <div class="tape" id="tEnd" style="top:110px"><span class="big">60 · 30 · 10</span><span>שמרו לעמוד הבא שלכם.</span></div>
 
@@ -210,6 +210,12 @@ document.querySelectorAll('.cut').forEach((c, ci) => {
     track(im, k);
   });
 });
+/* while everything shouts she shakes a little faster (overrides the calm jitter for this take) */
+(function(){
+  const im = document.querySelector('#cB img'), k = [[0, 'rotate:0deg;translate:0 0']], J = [['-2deg','-4px 0'], ['1.8deg','4px -2px'], ['-1.2deg','-2px 2px'], ['2deg','3px 0']];
+  for (let t = 9.1, j = 0; t < 13.4; t += .14, j++) { const [r, tr] = J[j % 4]; k.push([t, `rotate:${r};translate:${tr}`], [t + .139, `rotate:${r};translate:${tr}`]); }
+  k.push([13.45, 'rotate:0deg;translate:0 0']); track(im, k);
+})();
 const s = document.createElement('style'); s.textContent = css.join('\n'); document.head.appendChild(s);
 </script>
 </body>
