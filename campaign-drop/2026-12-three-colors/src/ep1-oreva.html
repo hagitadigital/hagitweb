@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>3 צבעים, עמוד אחד · פרק 1 · ORÉVA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
+<style>
+:root{--cream:#FAF8F3;--ink:#6B563F;--copper:#C4765A;--o-cream:#F6EFE7;--o-blush:#EFCDBF;--o-copper:#B87A57;--o-ink:#3A2E29;--D:22s}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Heebo,sans-serif;color:var(--ink)}
+.film{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(circle at 20% 15%,rgba(196,118,90,.07),transparent 40%),
+  radial-gradient(circle at 85% 80%,rgba(107,86,63,.06),transparent 45%),var(--cream)}
+.film *{animation-duration:var(--D);animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.abs{position:absolute}
+/* phone = paper card holding the live page */
+.phone{position:absolute;background:#fff;padding:14px;border-radius:44px;box-shadow:0 30px 60px rgba(60,40,25,.22),0 6px 12px rgba(60,40,25,.12)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.glow{position:absolute;border-radius:999px;border:6px solid var(--o-copper);box-shadow:0 0 0 0 rgba(184,122,87,.5),0 0 40px rgba(184,122,87,.55)}
+/* the cut-out */
+.cut{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(60,40,25,.28)) drop-shadow(0 4px 5px rgba(60,40,25,.18))}
+.cut img{display:block;width:100%;height:auto}
+.cut img.alt{position:absolute;left:0;bottom:0}
+/* tapes */
+.tape{position:absolute;right:60px;left:60px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;z-index:10}
+.tape span{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:62px;line-height:1.08;
+  padding:14px 32px 18px;box-shadow:0 10px 24px rgba(60,40,25,.16);
+  clip-path:polygon(1% 4%,6% 0,15% 5%,26% 1%,38% 4%,51% 0,63% 5%,76% 1%,88% 4%,99% 0,100% 50%,98% 96%,90% 100%,78% 95%,65% 100%,52% 96%,39% 100%,27% 95%,14% 100%,3% 96%,0 50%)}
+.tape span.big{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:120px;letter-spacing:.06em;direction:ltr;padding:6px 40px 14px}
+/* 60 · 30 · 10 bars */
+.bar{position:absolute;left:400px;width:620px;display:flex;align-items:center;padding:0 40px;
+  box-shadow:0 14px 30px rgba(60,40,25,.16);
+  clip-path:polygon(0 3%,8% 0,22% 4%,40% 1%,58% 4%,77% 0,92% 3%,100% 1%,100% 97%,88% 100%,70% 96%,52% 100%,33% 97%,15% 100%,0 98%)}
+.bar .lab{display:flex;flex-direction:column;gap:6px}
+.bar b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:96px;line-height:.9;direction:ltr;text-align:right}
+.bar i{font-style:normal;font-size:42px;font-weight:500}
+.bar u{text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:42px;letter-spacing:.06em;direction:ltr;display:inline-block;margin:0 18px;opacity:.85}
+/* generic mock landing page (no brand) */
+.mock{position:absolute;left:440px;top:360px;width:560px;height:1180px;background:#fff;padding:14px;border-radius:44px;box-shadow:0 30px 60px rgba(60,40,25,.22)}
+.mock .pg{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;padding:28px 26px;display:flex;flex-direction:column;gap:20px}
+.mock .nav{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.mock .nav i{display:block;width:80px;height:12px;border-radius:6px}
+.mock .hero{height:330px;border-radius:24px}
+.mock .h1{height:30px;border-radius:8px;width:86%}
+.mock .h1.s{width:62%}
+.mock .ln{height:14px;border-radius:7px;width:92%;opacity:.55}
+.mock .ln.s{width:70%}
+.mock .row{display:flex;gap:14px}
+.mock .b{flex:1;height:70px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px}
+.mock .cards{display:flex;gap:14px}
+.mock .cards div{flex:1;height:150px;border-radius:18px}
+.stamp{position:absolute;font-family:Heebo;font-weight:800;font-size:64px;color:#B4473A;border:7px solid #B4473A;border-radius:16px;padding:4px 26px 10px;rotate:-12deg;background:rgba(255,255,255,.75)}
+.cursor{position:absolute;width:70px;height:90px}
+.ripple{position:absolute;border-radius:50%;border:5px solid var(--o-copper)}
+.foot{position:absolute;left:0;right:0;bottom:86px;text-align:center;direction:ltr;font-family:'Cormorant Garamond',serif;color:var(--ink)}
+.foot b{display:block;font-weight:500;font-size:46px;letter-spacing:.2em;text-transform:uppercase}
+.foot i{display:block;font-style:italic;font-size:34px;margin-top:6px}
+.line{position:absolute;height:3px;background:var(--copper);transform-origin:100% 50%}
+.ball{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0C3A8,#C4765A 55%,#8E4B33)}
+</style>
+</head>
+<body>
+<div class="film" id="film">
+
+  <!-- the real ORÉVA page -->
+  <div class="phone" id="phone" style="left:440px;top:330px;width:560px;height:1212px"><div class="scr"><img src="assets/oreva-phone.jpg" alt=""></div></div>
+  <div class="glow" id="glow" style="left:715px;top:1254px;width:270px;height:106px"></div>
+
+  <!-- 60 · 30 · 10 -->
+  <div class="bar" id="b60" style="top:380px;height:640px;background:var(--o-cream);color:var(--o-ink)"><div class="lab"><b>60%</b><i>שמנת<u>#F6EFE7</u></i><i style="opacity:.7">רקע</i></div></div>
+  <div class="bar" id="b30" style="top:1030px;height:320px;background:var(--o-blush);color:var(--o-ink)"><div class="lab"><b>30%</b><i>סומק<u>#EFCDBF</u></i><i style="opacity:.7">משטחים</i></div></div>
+  <div class="bar" id="b10" style="top:1360px;height:170px;background:var(--o-copper);color:#fff"><div class="lab" style="flex-direction:row;align-items:center;gap:26px"><b style="font-size:76px">10%</b><div style="display:flex;flex-direction:column;gap:2px"><i>נחושת<u>#B87A57</u></i><i style="font-weight:700">רק כפתורים</i></div></div></div>
+
+  <!-- wrong: everything copper -->
+  <div class="mock" id="mWrong"><div class="pg" style="background:var(--o-copper)">
+    <div class="nav" style="background:#9c6346"><i style="background:#F6EFE7"></i><i style="background:#F2B45A;width:50px"></i></div>
+    <div class="hero" style="background:linear-gradient(135deg,#D9A88A,#8F5A3C)"></div>
+    <div class="h1" style="background:#F2B45A"></div><div class="h1 s" style="background:#F6EFE7"></div>
+    <div class="ln" style="background:#fff"></div><div class="ln s" style="background:#fff"></div>
+    <div class="row"><div class="b" style="background:#F2B45A;color:#5a3320">לקנות</div><div class="b" style="background:#8F5A3C;color:#fff">להירשם</div></div>
+    <div class="row"><div class="b" style="background:#D9A88A;color:#5a3320">לפרטים</div><div class="b" style="background:#5a3320;color:#F2B45A">בואו</div></div>
+    <div class="cards"><div style="background:#D9A88A"></div><div style="background:#8F5A3C"></div><div style="background:#F2B45A"></div></div>
+  </div></div>
+  <div class="stamp" id="stamp" style="left:560px;top:860px">הכול צועק</div>
+
+  <!-- right: 60 · 30 · 10 -->
+  <div class="mock" id="mRight"><div class="pg" style="background:var(--o-cream)">
+    <div class="nav" style="background:#fff"><i style="background:var(--o-blush)"></i><i style="background:var(--o-blush);width:50px"></i></div>
+    <div class="hero" style="background:var(--o-blush)"></div>
+    <div class="h1" style="background:var(--o-ink);opacity:.85"></div><div class="h1 s" style="background:var(--o-ink);opacity:.85"></div>
+    <div class="ln" style="background:var(--o-ink);opacity:.3"></div><div class="ln s" style="background:var(--o-ink);opacity:.3"></div>
+    <div class="row"><div class="b" id="theBtn" style="background:var(--o-copper);color:#fff">לקבוע תור</div><div class="b" style="background:transparent;border:3px solid var(--o-blush);color:var(--o-ink)">לפרטים</div></div>
+    <div class="cards" style="margin-top:20px"><div style="background:#fff"></div><div style="background:var(--o-blush)"></div><div style="background:#fff"></div></div>
+  </div></div>
+  <div class="ripple" id="rip" style="left:787px;top:958px;width:120px;height:120px"></div>
+  <svg class="cursor" id="cur" viewBox="0 0 70 90" style="left:0;top:0"><path d="M6 4 L6 72 L24 56 L36 84 L48 79 L36 52 L60 52 Z" fill="#fff" stroke="#3A2E29" stroke-width="5" stroke-linejoin="round"/></svg>
+
+  <!-- her -->
+  <div class="cut" id="cA" style="width:470px;left:-10px;bottom:40px"><img src="cut/03.png" alt=""></div>
+  <div class="cut" id="cB" style="width:380px;left:30px;bottom:60px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
+  <div class="cut" id="cC" style="width:470px;left:-10px;bottom:40px"><img src="cut/03.png" alt=""></div>
+
+  <!-- words -->
+  <div class="tape" id="tHook" style="top:110px"><span>בעמוד נחיתה טוב יש צבע אחד</span><span>שמותר רק ללחוץ עליו.</span></div>
+  <div class="tape" id="tRule" style="top:120px"><span class="big">60 · 30 · 10</span></div>
+  <div class="tape" id="tWrong" style="top:110px"><span>כשהכול צועק,</span><span>הכפתור נעלם.</span></div>
+  <div class="tape" id="tRight" style="top:110px"><span>כשרק הכפתור בנחושת,</span><span>יודעים איפה ללחוץ.</span></div>
+  <div class="tape" id="tEnd" style="top:110px"><span class="big">60 · 30 · 10</span><span>שמרו לעמוד הבא שלכם.</span></div>
+
+  <div class="foot" id="foot"><b>Brand Worlds Studio</b><i>World No. 24 · ORÉVA°</i></div>
+  <div class="line" id="fline" style="bottom:70px;right:240px;width:600px"></div>
+  <div class="ball" id="fball" style="bottom:52px;right:220px"></div>
+</div>
+
+<script>
+const D = 22, css = [];
+let n = 0;
+const P = t => (Math.max(0, Math.min(D, t)) / D * 100).toFixed(3) + '%';
+function track(sel, keys){
+  const el = typeof sel === 'string' ? document.querySelector(sel) : sel, k = 'k' + (n++);
+  let body = `0%{${keys[0][1]}}`;
+  keys.forEach(([t, d]) => body += `${P(t)}{${d}}`);
+  body += `100%{${keys[keys.length - 1][1]}}`;
+  css.push(`@keyframes ${k}{${body}}`); el.style.animationName = k;
+}
+function show(sel, a, b, f = .3){
+  const k = [];
+  if (a > 0) k.push([a - f, 'opacity:0'], [a, 'opacity:1']); else k.push([0, 'opacity:1']);
+  if (b < D) k.push([b, 'opacity:1'], [b + f, 'opacity:0']);
+  track(sel, k);
+}
+function pop(sel, a, b){
+  track(sel, [
+    [Math.max(0, a - .01), a <= 0 ? 'opacity:1;transform:scale(1)' : 'opacity:0;transform:scale(.55) rotate(-8deg)'],
+    [a + .18, 'opacity:1;transform:scale(1.06) rotate(2deg)'], [a + .32, 'opacity:1;transform:scale(1) rotate(0deg)'],
+    [b - .2, 'opacity:1;transform:scale(1) rotate(0deg)'], [b, 'opacity:0;transform:scale(.9) rotate(4deg)']]);
+}
+function card(sel, a, b){         // a paper card drops in from above with a small tilt, leaves downward
+  track(sel, [[Math.max(0, a - .01), a <= 0 ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(-120px) rotate(-5deg)'],
+    [a + .4, 'opacity:1;transform:translateY(0) rotate(-1.5deg)']].concat(b >= D ? [] : [[b - .25, 'opacity:1;transform:rotate(-1.5deg)'], [b, 'opacity:0;transform:translateY(80px) rotate(2deg)']]));
+}
+function tape(sel, a, b, gap = .35){
+  [...document.querySelector(sel).children].forEach((s, i) => {
+    const t = a + i * gap;
+    track(s, [[Math.max(0, t - .01), t <= 0 ? 'opacity:1;transform:rotate(-1.2deg)' : 'opacity:0;transform:translateX(-40px) rotate(-3deg)'], [t + .25, 'opacity:1;transform:translateX(0) rotate(-1.2deg)']]
+              .concat(b >= D ? [] : [[b - .15, 'opacity:1;transform:rotate(-1.2deg)'], [b, 'opacity:0;transform:rotate(-1.2deg)']]));
+  });
+}
+
+/* 0–3.2 · hook: the real page, its one copper button glowing, she points at it (all on frame 0) */
+card('#phone', 0, 3.3);
+track('#glow', [[0, 'opacity:1;transform:scale(1)'], [.6, 'opacity:.35;transform:scale(1.08)'], [1.2, 'opacity:1;transform:scale(1)'], [1.8, 'opacity:.35;transform:scale(1.08)'], [2.4, 'opacity:1;transform:scale(1)'], [3.0, 'opacity:.4;transform:scale(1.08)'], [3.2, 'opacity:0']]);
+pop('#cA', 0, 8.6);
+tape('#tHook', 0, 3.2, 0);
+
+/* 3.2–8.6 · the rule as three paper bars */
+tape('#tRule', 3.35, 8.5);
+[['#b60', 3.6], ['#b30', 4.9], ['#b10', 6.2]].forEach(([s, t]) =>
+  track(s, [[t - .01, 'opacity:0;transform:translateX(160px) rotate(3deg)'], [t + .4, 'opacity:1;transform:translateX(0) rotate(-.8deg)'], [8.35, 'opacity:1;transform:rotate(-.8deg)'], [8.6, 'opacity:0;transform:translateY(60px)']]));
+track('#b10', [[6.19, 'opacity:0;transform:translateX(160px) rotate(3deg)'], [6.6, 'opacity:1;transform:translateX(0) rotate(-.8deg)'], [7.0, 'opacity:1;transform:scale(1.05) rotate(-.8deg)'], [7.3, 'opacity:1;transform:scale(1) rotate(-.8deg)'], [8.35, 'opacity:1;transform:rotate(-.8deg)'], [8.6, 'opacity:0;transform:translateY(60px)']]);
+
+/* 8.6–13.4 · wrong: everything copper */
+card('#mWrong', 8.7, 13.4);
+pop('#cB', 8.8, 13.4);
+track('#stamp', [[10.2, 'opacity:0;transform:scale(1.8)'], [10.45, 'opacity:1;transform:scale(1)'], [13.15, 'opacity:1'], [13.4, 'opacity:0']]);
+tape('#tWrong', 8.9, 13.3, .45);
+
+/* 13.4–18.2 · right: one copper button, a cursor goes straight to it */
+card('#mRight', 13.5, 18.2);
+pop('#cC', 13.6, 18.2);
+tape('#tRight', 13.7, 18.1, .5);
+track('#cur', [[14.6, 'opacity:0;transform:translate(900px,1500px)'], [14.8, 'opacity:1;transform:translate(900px,1500px)'], [15.9, 'opacity:1;transform:translate(841px,1014px)'], [16.05, 'opacity:1;transform:translate(841px,1014px) scale(.85)'], [16.25, 'opacity:1;transform:translate(841px,1014px) scale(1)'], [17.9, 'opacity:1;transform:translate(841px,1014px)'], [18.1, 'opacity:0;transform:translate(841px,1014px)']]);
+track('#theBtn', [[15.95, 'transform:scale(1)'], [16.08, 'transform:scale(.93)'], [16.3, 'transform:scale(1.04)'], [16.45, 'transform:scale(1)']]);
+track('#rip', [[16.05, 'opacity:0;transform:scale(.3)'], [16.1, 'opacity:1;transform:scale(.4)'], [16.8, 'opacity:0;transform:scale(2.4)']]);
+
+/* 18.2–22 · back to the real page + save */
+tape('#tEnd', 18.4, D + 1, .45);
+show('#foot', 19.4, D, .4);
+track('#fline', [[19.5, 'opacity:0;transform:scaleX(0)'], [19.55, 'opacity:1;transform:scaleX(0)'], [20.4, 'opacity:1;transform:scaleX(1)']]);
+track('#fball', [[19.5, 'opacity:0;transform:translateX(0)'], [19.55, 'opacity:1;transform:translateX(0)'], [20.4, 'opacity:1;transform:translateX(-600px)']]);
+
+/* the real page returns, small and centred, with its glowing button */
+(function(){
+  const ph = document.getElementById('phone').cloneNode(true); ph.id = 'phone2'; ph.style.cssText = 'left:300px;top:640px;width:480px;height:1039px';
+  const gl = document.getElementById('glow').cloneNode(true); gl.id = 'glow2'; gl.style.cssText = 'left:534px;top:1431px;width:232px;height:92px';
+  const film = document.getElementById('film'); film.insertBefore(gl, document.getElementById('cA')); film.insertBefore(ph, gl);
+  card(ph, 18.3, D + 1);
+  track(gl, [[18.8, 'opacity:0'], [19.0, 'opacity:1;transform:scale(1)'], [19.6, 'opacity:.35;transform:scale(1.08)'], [20.2, 'opacity:1;transform:scale(1)'], [20.8, 'opacity:.35;transform:scale(1.08)'], [21.4, 'opacity:1;transform:scale(1)']]);
+})();
+
+/* stop-motion: cut-outs jitter like paper puppets, two takes swap where they exist */
+const JIT = [['-0.6deg','0px 0px'], ['0.5deg','2px -1px'], ['-0.2deg','-1px 1px'], ['0.6deg','1px -2px'], ['-0.4deg','-2px 0px'], ['0.3deg','1px 1px']];
+document.querySelectorAll('.cut').forEach((c, ci) => {
+  const imgs = c.querySelectorAll('img');
+  imgs.forEach((im, ii) => {
+    const k = [];
+    for (let t = 0, j = ci; t <= D; t += .5, j++) {
+      const [r, tr] = JIT[j % JIT.length], op = imgs.length > 1 ? ((j % 2) === ii ? 1 : 0) : 1;
+      k.push([t, `rotate:${r};translate:${tr};opacity:${op}`], [t + .499, `rotate:${r};translate:${tr};opacity:${op}`]);
+    }
+    track(im, k);
+  });
+});
+const s = document.createElement('style'); s.textContent = css.join('\n'); document.head.appendChild(s);
+</script>
+</body>
+</html>
