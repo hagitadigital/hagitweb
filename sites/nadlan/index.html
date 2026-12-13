@@ -94,6 +94,10 @@ p.lead{font-size:22px;max-width:27em}
 .pr2 li:first-child{padding-inline-start:0;border-inline-start:0}
 .pr2 b{font:600 27px/1.1 var(--display);color:var(--copper-deep);font-variant-numeric:lining-nums}
 .pr2 small{font-size:14px}
+/* launch prices note: leaves the page by itself after 31.12.2026 */
+.launch{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.launch--sec{margin-top:28px;font-size:16px}
+
 .frame{border-radius:18px;background:#fff;box-shadow:0 18px 40px -30px #2b1a1259,0 0 0 1px var(--line);overflow:hidden;direction:ltr;margin:0}
 .frame .bar{height:30px;background:var(--beige);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding-inline:12px}
 .frame .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
@@ -198,9 +202,10 @@ footer .sig{font:500 18px var(--display);letter-spacing:.04em;direction:ltr}
     <p class="lead">אתר לחברה או לפרויקט, שעונה לדיירים, לרוכשים ולעירייה על מה שכל אחד מהם צריך לדעת. עוד לפני הפגישה הראשונה.</p>
     <div class="cta"><a class="btn" href="#talk">לתאם שיחה על הפרויקט</a><a class="btn line" href="#walk">לראות את הדוגמה</a></div>
     <ul class="pr2" aria-label="מחירי פתיחה">
-      <li><span>אתר לחברה</span><b>₪6,500</b><small>החל מ-</small></li>
-      <li><span>עמוד לפרויקט</span><b>₪3,200</b><small>החל מ-</small></li>
+      <li><span>אתר לחברה</span><b>₪5,900</b><small>החל מ-</small></li>
+      <li><span>עמוד לפרויקט</span><b>₪2,900</b><small>החל מ-</small></li>
     </ul>
+    <p class="launch" data-launch>מחירי השקה: ל-5 הלקוחות הראשונים, עד 31.12.2026.</p>
   </div>
   <div>
     <figure class="frame"><div class="bar"><i></i><i></i><i></i><span>rue · site</span></div>
@@ -373,5 +378,7 @@ if ('IntersectionObserver' in window) {
 </script>
 <!-- Shared leads handler -> agent_leads + Telegram ping -->
 <script src="/lead-intake.js" defer></script>
+<script>/* launch prices end on 31.12.2026 (Israel time) */
+if(Date.now()>Date.parse('2026-12-31T23:59:59+02:00')) document.querySelectorAll('[data-launch]').forEach(function(e){e.remove();});</script>
 </body>
 </html>
