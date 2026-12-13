@@ -5,7 +5,7 @@
 <title>Meet Hagit · draft</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
 <style>
-:root{--cream:#FAF8F3;--ink:#6B563F;--copper:#C4765A;--D:25s}
+:root{--cream:#FAF8F3;--ink:#6B563F;--copper:#C4765A;--D:29.8s}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Heebo,sans-serif;color:var(--ink)}
 .film{position:absolute;inset:0;overflow:hidden}
@@ -93,21 +93,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <div class="tape" id="t1" style="top:250px"><span>זאת חגית.</span></div>
   <div class="tape" id="t2" style="top:250px"><span id="t2a">היא לא רק מעצבת לוגו.</span></div>
   <div class="words" id="words"><span style="right:90px;top:430px;rotate:-4deg">אסטרטגיה</span><span style="left:110px;top:455px;rotate:3deg">מיתוג</span><span style="right:150px;top:580px;rotate:2deg">אתרים</span><span style="left:70px;top:610px;rotate:-3deg">סרטונים</span><span style="left:450px;top:525px;rotate:-1deg">תוכן</span></div>
-  <div class="tape" id="t3" style="top:250px"><span>היא בונה עולמות.</span></div>
+  <div class="tape" id="t3" style="top:250px"><span>היא בונה עולמות שלמים.</span></div>
 
   <div class="tape" id="t-oreva" style="top:200px"><span>פעם עולם של</span><span>ביוטי וקוסמטיקה.</span></div>
   <div class="world" id="w-oreva" style="color:#7a4a35"><span class="no">World No. 24</span><b>ORÉVA°</b><i>קודם הידיים. אחר כך הבקבוק.</i></div>
 
-  <div class="tape" id="t-unerased" style="top:200px"><span>פעם עולם של</span><span>זיכרונות ילדות.</span></div>
+  <div class="tape" id="t-unerased" style="top:200px"><span>פעם בשמים שמריחים</span><span>כמו המחק מהקלמר.</span></div>
   <div class="world" id="w-unerased" style="color:#6d4a55"><span class="no">World No. 20</span><b>UNERASED°</b><i dir="ltr" style="direction:ltr">We grew up. Our memories didn't.</i></div>
 
-  <div class="tape" id="t-pancakerie" style="top:200px"><span>פעם עולם שכולו פנקייק.</span></div>
+  <div class="tape" id="t-pancakerie" style="top:200px"><span>פעם פנקייקים</span><span>בארבעה צבעים.</span></div>
   <div class="world" id="w-pancakerie" style="color:#523726"><span class="no">World No. 26</span><b>PANCAKERIE°</b><i>טעם שרואים לפני שטועמים.</i></div>
 
-  <div class="tape" id="t-plie" style="top:200px"><span>ופעם היא פשוט</span><span>יוצאת לגלוש.</span></div>
+  <div class="tape" id="t-plie" style="top:200px"><span>ולפעמים...</span><span>היא פשוט יוצאת לגלוש.</span></div>
   <div class="world" id="w-plie" style="color:#5b6472;bottom:110px"><span class="no">World No. 29</span><b>PLIÉ°</b><i dir="ltr" style="direction:ltr">No two alike.</i></div>
 
-  <div class="tape" id="t-next" style="top:200px"><span>החדר הבא?</span><span>אולי שלך.</span></div>
+  <div class="tape" id="t-next" style="top:200px"><span>והחדר הבא?</span><span>אולי הוא שלך.</span></div>
 
   <!-- outro -->
   <div id="orbit"></div>
@@ -128,7 +128,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 
 <script>
 /* Tracks in seconds → @keyframes. Every animation spans the whole film (D), so render.js can scrub it. */
-const D = 25, css = [];
+const D = 29.8, css = [];
 const SH = 1.0;                           /* scene 2 got longer: everything from 5.0s on moves by SH */
 const S = t => t >= 5.0 ? t + SH : t;
 let n = 0;
@@ -161,10 +161,10 @@ function sheet(sel, a, b){            // a room slides up from the bottom with i
   track(sel, [[a - .02, 'transform:translateY(105%) rotate(2deg)'], [a + .45, 'transform:translateY(0) rotate(0deg)'],
               [b, 'transform:translateY(0)'], [b + .01, 'transform:translateY(-120%)']]);
 }
-function tape(sel, a, b){
+function tape(sel, a, b, gap = .35){
   const el = document.querySelector(sel);
   [...el.children].forEach((s, i) => {
-    const t = a + i * .35;
+    const t = a + i * gap;
     track(s, [[t - .01, 'opacity:0;transform:translateX(-40px) rotate(-3deg)'], [t + .25, 'opacity:1;transform:translateX(0) rotate(-1.2deg)'],
               [b - .15, 'opacity:1;transform:rotate(-1.2deg)'], [b, 'opacity:0;transform:rotate(-1.2deg)']]);
   });
@@ -188,7 +188,7 @@ const R = [['oreva', 5.4, 8.8, '#c04'], ['unerased', 8.8, 12.2, '#c06'], ['panca
 R.forEach(([w, a, b, c]) => {
   sheet('#sh-' + w, a, b + .45);
   if (c) pop(c, a + .45, b + .3);
-  tape('#t-' + w, a + .55, b + .3);
+  tape('#t-' + w, a + .55, b + .3, {oreva: .9, unerased: 1.15, pancakerie: .9, plie: 1.25}[w]);
   track('#w-' + w, [[a + .8, 'opacity:0;transform:translateY(30px)'], [a + 1.3, 'opacity:1;transform:none'], [b + .1, 'opacity:1'], [b + .3, 'opacity:0']]);
 });
 /* ORÉVA bloom sequence plays under her */
@@ -219,7 +219,7 @@ track('#c11', [
 sheet('#sh-next', 19.6, 22.2);
 track('#frame', [[20.0, 'opacity:0;transform:scale(.8)'], [20.4, 'opacity:1;transform:scale(1)'], [22.0, 'opacity:1'], [22.25, 'opacity:0']]);
 pop('#c03b', 20.1, 22.25);
-tape('#t-next', 20.25, 22.2);
+tape('#t-next', 20.25, 22.2, .8);
 
 /* outro 22.1–24 */
 show('#outro', 22.15, D, .3);
