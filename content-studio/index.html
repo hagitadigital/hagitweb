@@ -337,9 +337,9 @@ figcaption{margin-top:14px;font-size:15px;line-height:1.5;color:var(--muted)}
 .price .row b small{font:400 17px var(--body);color:var(--muted)}
 .price .row .pill{align-self:flex-start;font-size:14px;font-weight:500;padding:2px 12px;border-radius:999px;background:var(--copper-deep);color:#fff}
 .price p{font-size:16px;line-height:1.6;color:var(--muted)}
-.price .cd{display:flex;gap:8px;margin-top:12px}
-.price .cd span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:10px;background:var(--beige);font-size:13px;color:var(--muted)}
-.price .cd b{font:500 28px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.plan .row .cd{display:flex;gap:8px;margin-top:12px}
+.plan .row .cd span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:10px;background:var(--beige);font-size:13px;color:var(--muted)}
+.plan .row .cd b{font:500 28px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
 .pnote{margin-top:36px;font-size:16px;color:var(--muted);max-width:46em}
 
 /* fit */
@@ -446,17 +446,25 @@ footer .sig{font-family:var(--display);font-size:18px;direction:ltr}
   .loop{grid-template-columns:1fr 1fr;gap:20px 14px}
   .loop li:nth-child(2)::after{display:none}
   .back{margin:0 6%}
-  .q.qc{grid-template-columns:1fr 1fr}
+  .q.qc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sgrid{grid-template-columns:1fr;gap:24px}
-  .plans{grid-template-columns:1fr;margin-top:40px}
+  .plans{grid-template-columns:minmax(0,1fr);margin-top:40px}
   .plan{padding:24px 20px}
 }
 @media (max-width:560px){
+  .btn{white-space:normal;text-align:center;line-height:1.3;padding:10px 22px}
   .ctas .btn{width:100%}
+  .ctas .btn small{white-space:nowrap}
   .q.qc li{padding:16px}
   .q.qc h3{font-size:19px}
   .back{height:60px}
   .back span{white-space:normal;width:84%;text-align:center;line-height:1.35;font-size:14px}
+}
+@media (max-width:340px){
+  .q.qc{grid-template-columns:minmax(0,1fr)}
+  .plan .row .cd{gap:5px}
+  .plan .row .cd b{font-size:23px}
+  .plan .row .cd span{font-size:12px}
 }
 .plan .ye{list-style:none;margin:12px 0 4px;padding:14px 16px;border-radius:12px;background:var(--e-cream);display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45;color:var(--text)}
 .plan .ye li::before{content:"+ ";color:var(--copper-deep);font-weight:600}
