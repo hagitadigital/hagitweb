@@ -5,7 +5,7 @@
 <title>3 צבעים, עמוד אחד · פרק 3 · PLIÉ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
 <style>
-:root{--snow:#F6F3EC;--night:#18233A;--amber:#F2B45A;--ink:#3A3F4E;--D:22s}
+:root{--snow:#F6F3EC;--night:#18233A;--amber:#F2B45A;--wine:#6E1F2E;--ink:#3A3F4E;--D:22s}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--snow);font-family:Heebo,sans-serif;color:var(--ink)}
 .film{position:absolute;inset:0;overflow:hidden;background:
@@ -78,10 +78,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--snow);font
   <div class="chip" id="v2" style="left:410px;top:420px;width:290px"><div class="c" style="height:200px;background:repeating-linear-gradient(135deg,#fff 0 14px,#f1eee6 14px 28px)"><div class="fill" id="v2f" style="background:var(--night)"></div></div><div class="l"><b>לילה אלפיני</b><u>#18233A</u><i>המקטעים הכהים</i></div></div>
   <div class="chip" id="v3" style="left:80px;top:400px;width:290px"><div class="c" style="height:200px;background:repeating-linear-gradient(135deg,#fff 0 14px,#f1eee6 14px 28px)"><div class="fill" id="v3f" style="background:var(--amber)"></div></div><div class="l"><b>חלון ענבר</b><u>#F2B45A</u><i>כפתורים והדגשות</i></div></div>
 
+  <div class="chip" id="v4" style="left:90px;top:760px;width:250px"><div class="c" style="height:150px;background:var(--wine)"></div><div class="l"><b>+ בורדו</b><u>#6E1F2E</u><i>מהחליפה, לפרטים</i></div></div>
+
   <!-- scene 3: the palette next to the page -->
   <div class="sw" id="s1" style="top:520px"><div style="background:var(--snow);box-shadow:inset 0 0 0 2px #e6e1d5"></div><p>רקע<u>#F6F3EC</u></p></div>
   <div class="sw" id="s2" style="top:800px"><div style="background:var(--night)"></div><p>מקטעים כהים<u>#18233A</u></p></div>
   <div class="sw" id="s3" style="top:1080px"><div style="background:var(--amber)"></div><p>כפתורים<u>#F2B45A</u></p></div>
+  <div class="sw" id="s4" style="top:1360px;width:190px;left:80px"><div style="background:var(--wine);height:90px"></div><p>+ פרטים<u>#6E1F2E</u></p></div>
 
   <!-- the comment bubble -->
   <div class="bub" id="bub" style="left:40px;top:420px;width:470px">
@@ -154,10 +157,13 @@ track('#cS', [[0, 'opacity:0'], [3.15, 'opacity:0;transform:translate(-500px,-12
   track(s + ' .l', [[0, 'opacity:0'], [f + .2, 'opacity:0'], [f + .5, 'opacity:1']]);
 });
 
+/* 7.8 · the bonus: one more colour, taken from the photos */
+track('#v4', [[7.79, 'opacity:0;transform:translateX(-140px) rotate(-14deg) scale(.7)'], [8.1, 'opacity:1;transform:rotate(-7deg) scale(1.05)'], [8.25, 'opacity:1;transform:rotate(-6deg)'], [8.9, 'opacity:1;transform:rotate(-6deg)'], [9.2, 'opacity:0;transform:translateY(60px)']]);
+
 /* 9.2–17 · the page assembles from paper strips, then scrolls */
 tape('#tPage', 9.4, 16.9, .45);
-[['#s1', 9.6], ['#s2', 9.8], ['#s3', 10.0]].forEach(([s, t], i) =>
-  track(s, [[t - .01, 'opacity:0;transform:translateX(-80px) rotate(-6deg)'], [t + .35, `opacity:1;transform:rotate(${[-3, 2, -1][i]}deg)`], [16.8, `opacity:1;transform:rotate(${[-3, 2, -1][i]}deg)`], [17.05, 'opacity:0;transform:translateY(50px)']]));
+[['#s1', 9.6], ['#s2', 9.8], ['#s3', 10.0], ['#s4', 10.4]].forEach(([s, t], i) =>
+  track(s, [[t - .01, 'opacity:0;transform:translateX(-80px) rotate(-6deg)'], [t + .35, `opacity:1;transform:rotate(${[-3, 2, -1, 4][i]}deg)`], [16.8, `opacity:1;transform:rotate(${[-3, 2, -1, 4][i]}deg)`], [17.05, 'opacity:0;transform:translateY(50px)']]));
 track('#phone', [[0, 'opacity:1;transform:rotate(-1.5deg)'], [2.7, 'opacity:1;transform:rotate(-1.5deg)'], [3.0, 'opacity:0;transform:translateY(80px) rotate(2deg)'],
                  [9.1, 'opacity:0;transform:translate(-10px,-40px) translateY(-140px) rotate(-5deg)'], [9.45, 'opacity:1;transform:translate(-10px,-40px) rotate(-1.5deg)'],
                  [16.8, 'opacity:1;transform:translate(-10px,-40px) rotate(-1.5deg)'], [17.1, 'opacity:0;transform:translate(-10px,40px) rotate(2deg)']]);
