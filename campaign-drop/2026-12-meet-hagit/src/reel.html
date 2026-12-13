@@ -83,7 +83,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <!-- cut-outs -->
   <div class="cut" id="c00" style="width:470px;left:305px;bottom:170px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
   <div class="cut" id="c03" style="width:600px;left:200px;bottom:130px"><img src="cut/03.png" alt=""></div>
-  <div class="cut" id="c04" style="width:510px;right:120px;bottom:170px"><img src="cut/04.png" alt=""></div>
+  <div class="cut" id="c04" style="width:510px;right:120px;bottom:170px"><img src="cut/05.png" alt=""></div>
   <div class="cut" id="c06" style="width:550px;right:110px;bottom:170px;z-index:5"><img src="cut/06.png" alt=""></div>
   <div class="cut" id="c09" style="width:390px;right:150px;bottom:150px"><img src="cut/09.png" alt=""><img class="alt" src="cut/08.png" alt=""></div>
   <div class="cut" id="c11" style="width:620px;left:0;top:0"><img src="cut/11.png" alt=""><img class="alt" src="cut/10.png" alt=""></div>
@@ -230,15 +230,15 @@ show('#o2', 22.8, D, .35);
 
 
 /* ---- stop-motion: every cut-out jitters like a paper puppet; where a second take exists, the two takes swap ---- */
-const JIT = [['-1.1deg','0px 0px'], ['0.8deg','3px -2px'], ['-0.3deg','-2px 1px'], ['1.2deg','1px -3px'], ['-0.7deg','-3px 0px'], ['0.4deg','2px 2px']];
+const JIT = [['-0.6deg','0px 0px'], ['0.5deg','2px -1px'], ['-0.2deg','-1px 1px'], ['0.6deg','1px -2px'], ['-0.4deg','-2px 0px'], ['0.3deg','1px 1px']];
 document.querySelectorAll('.cut').forEach((c, ci) => {
   const imgs = c.querySelectorAll('img');
   imgs.forEach((im, ii) => {
     const k = [];
-    for (let t = 0, j = ci; t <= D; t += .22, j++) {
+    for (let t = 0, j = ci; t <= D; t += .5, j++) {
       const [r, tr] = JIT[j % JIT.length];
       const op = imgs.length > 1 ? (((j % 2) === ii) ? 1 : 0) : 1;
-      k.push([t, `rotate:${r};translate:${tr};opacity:${op}`], [t + .219, `rotate:${r};translate:${tr};opacity:${op}`]);
+      k.push([t, `rotate:${r};translate:${tr};opacity:${op}`], [t + .499, `rotate:${r};translate:${tr};opacity:${op}`]);
     }
     track(im, k, true);
   });
@@ -252,7 +252,7 @@ document.querySelectorAll('.cut').forEach((c, ci) => {
     el.innerHTML = `<img src="assets/bottles/0${i + 1}.png" alt="">`; host.appendChild(el);
     const k = [[0, 'opacity:0;transform:translate(0,0)']];
     for (let t = a; t <= b + .001; t += .05) {
-      const th = i / 5 * 2 * Math.PI + (t - a) * 1.55 - Math.PI / 2;
+      const th = i / 5 * 2 * Math.PI + (t - a) * 0.85 - Math.PI / 2;
       const sc = .72 + .28 * Math.sin(th), x = cx + R * Math.cos(th) - 110 * sc, y = cy + r * Math.sin(th) - 150 * sc;
       const op = t < a + .3 ? (t - a) / .3 : t > b - .25 ? Math.max(0, (b - t) / .25) : 1;
       k.push([t, `opacity:${op.toFixed(2)};z-index:${Math.sin(th) > 0 ? 7 : 3};transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${(8 * Math.cos(th)).toFixed(1)}deg)`]);
