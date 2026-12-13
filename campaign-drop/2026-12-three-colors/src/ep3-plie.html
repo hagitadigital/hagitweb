@@ -5,7 +5,7 @@
 <title>3 צבעים, עמוד אחד · פרק 3 · PLIÉ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
 <style>
-:root{--snow:#F6F3EC;--night:#18233A;--amber:#F2B45A;--wine:#6E1F2E;--ink:#3A3F4E;--D:22s}
+:root{--snow:#F6F3EC;--night:#18233A;--amber:#F2B45A;--wine:#6E1F2E;--ink:#3A3F4E;--D:27.8s}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--snow);font-family:Heebo,sans-serif;color:var(--ink)}
 .film{position:absolute;inset:0;overflow:hidden;background:
@@ -59,7 +59,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--snow);font
 .ball{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FBE2B4,#F2B45A 55%,#B97A26)}
 </style>
 </head>
-<body data-d="22">
+<body data-d="27.8">
 <div class="film" id="film">
 
   <!-- Val Thorens, paper slope (scene 2) -->
@@ -115,6 +115,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--snow);font
 </div>
 <script src="lib.js"></script>
 <script>
+/* timing laid out at 22s, stretched to the voice-over: holds added at 2.6 (+0.7), 8.85 (+1.4) and 16.75 (+1.9) */
+const S = t => t + (t >= 2.6 ? .7 : 0) + (t >= 8.85 ? 1.4 : 0) + (t >= 16.75 ? 1.9 : 0);
+const track0 = track;
+track = (sel, keys) => track0(sel, keys.map(([t, d]) => [S(t), d]));
 /* hero strips: the PLIÉ hero drops in as paper strips, then the page scrolls */
 const STRIPS = 6, H = 1142;           // inner screen height (1170 - 2*14)
 (function(){
@@ -149,7 +153,7 @@ tape('#tHook', 0, 2.9, 0);
 track('#slope', [[0, 'opacity:0'], [2.9, 'opacity:0;transform:translateX(-1500px)'], [3.2, 'opacity:1;transform:translateX(-1500px)'], [8.9, 'opacity:1;transform:translateX(-1150px)'], [9.2, 'opacity:0;transform:translateX(-1130px)']]);
 tape('#tVal', 3.1, 9.0);
 track('#cS', [[0, 'opacity:0'], [3.15, 'opacity:0;transform:translate(-500px,-120px) rotate(-4deg)'], [3.5, 'opacity:1;transform:translate(-330px,-40px) rotate(-3deg)'],
-              [8.7, 'opacity:1;transform:translate(330px,260px) rotate(2deg)'], [9.1, 'opacity:0;transform:translate(470px,340px) rotate(3deg)']]);
+              [8.86, 'opacity:1;transform:translate(330px,260px) rotate(2deg)'], [9.1, 'opacity:0;transform:translate(470px,340px) rotate(3deg)']]);
 [['#v1', 3.4, 4.2], ['#v2', 3.55, 5.6], ['#v3', 3.7, 7.0]].forEach(([s, a, f], i) => {
   const r = [2, -1.5, 1.5][i];
   track(s, [[a - .01, 'opacity:0;transform:translateY(-120px) rotate(-6deg)'], [a + .35, `opacity:1;transform:rotate(${r}deg)`], [8.9, `opacity:1;transform:rotate(${r}deg)`], [9.2, 'opacity:0;transform:translateY(60px)']]);
@@ -173,13 +177,14 @@ tape('#tEnd', 17.2, D + 1, .45);
 track('#cE', [[17.29, 'opacity:0;transform:scale(.55) rotate(-8deg)'], [17.48, 'opacity:1;transform:scale(1.06) rotate(2deg)'], [17.62, 'opacity:1;transform:none']]);
 track('#bub2', [[17.4, 'opacity:0;transform:scale(.6) rotate(-4deg)'], [17.65, 'opacity:1;transform:scale(1.04) rotate(1deg)'], [17.8, 'opacity:1;transform:scale(1) rotate(-1deg)']]);
 { const k = [[17.8, 'clip-path:inset(0 0 0 100%)']], N = 24; for (let i = 1; i <= N; i++) k.push([17.9 + i * .06, `clip-path:inset(0 0 0 ${(100 - i * 100 / N).toFixed(1)}%)`]); track('#ty', k); }
-blink('#car', 17.4, D);
+blink('#car', 17.4, D - 4);
 track('#arr', [[19.4, 'opacity:0;transform:scaleY(0)'], [19.45, 'opacity:1;transform:scaleY(0)'], [19.8, 'opacity:1;transform:scaleY(1)'], [20.3, 'opacity:1;transform:scaleY(1) translateY(14px)'], [20.8, 'opacity:1;transform:scaleY(1)'], [21.3, 'opacity:1;transform:scaleY(1) translateY(14px)']]);
 tape('#tPrize', 19.0, D + 1, .35);
 show('#foot', 20.0, D, .4);
 track('#fline', [[20.1, 'opacity:0;transform:scaleX(0)'], [20.15, 'opacity:1;transform:scaleX(0)'], [20.9, 'opacity:1;transform:scaleX(1)']]);
 track('#fball', [[20.1, 'opacity:0;transform:translateX(0)'], [20.15, 'opacity:1;transform:translateX(0)'], [20.9, 'opacity:1;transform:translateX(-600px)']]);
 
+track = track0;
 stopMotion();
 finish();
 </script>
