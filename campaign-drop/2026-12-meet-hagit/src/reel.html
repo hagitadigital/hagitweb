@@ -26,6 +26,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
 /* the paper cut-out of Hagit */
 .cut{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(60,40,25,.28)) drop-shadow(0 4px 5px rgba(60,40,25,.18))}
 .cut img{display:block;width:100%;height:auto}
+.cut img.alt{position:absolute;left:0;bottom:0}
+.bottle{position:absolute;left:0;top:0;width:220px;filter:drop-shadow(0 14px 16px rgba(80,40,50,.25))}
+.bottle img{display:block;width:100%}
+.tape,.world{z-index:10}
+#wave{position:absolute;left:80px;top:1200px;height:460px;filter:drop-shadow(0 12px 16px rgba(60,40,25,.25))}
+#wave img{position:absolute;left:0;top:0;height:100%}
 /* labels: white paper tape */
 .tape{position:absolute;right:70px;left:70px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .tape span{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:66px;line-height:1.08;
@@ -75,12 +81,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <div class="frame" id="frame" style="left:120px;width:500px;top:560px;height:760px"></div>
 
   <!-- cut-outs -->
-  <div class="cut" id="c00" style="width:470px;left:305px;bottom:170px"><img src="cut/00.png" alt=""></div>
+  <div class="cut" id="c00" style="width:470px;left:305px;bottom:170px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
   <div class="cut" id="c03" style="width:600px;left:200px;bottom:130px"><img src="cut/03.png" alt=""></div>
   <div class="cut" id="c04" style="width:510px;right:120px;bottom:170px"><img src="cut/04.png" alt=""></div>
-  <div class="cut" id="c06" style="width:550px;right:110px;bottom:170px"><img src="cut/06.png" alt=""></div>
-  <div class="cut" id="c09" style="width:390px;right:150px;bottom:150px"><img src="cut/09.png" alt=""></div>
-  <div class="cut" id="c11" style="width:620px;left:0;top:0"><img src="cut/11.png" alt=""></div>
+  <div class="cut" id="c06" style="width:550px;right:110px;bottom:170px;z-index:5"><img src="cut/06.png" alt=""></div>
+  <div class="cut" id="c09" style="width:390px;right:150px;bottom:150px"><img src="cut/09.png" alt=""><img class="alt" src="cut/08.png" alt=""></div>
+  <div class="cut" id="c11" style="width:620px;left:0;top:0"><img src="cut/11.png" alt=""><img class="alt" src="cut/10.png" alt=""></div>
   <div class="cut" id="c03b" style="width:480px;right:40px;bottom:260px"><img src="cut/03.png" alt="" style="transform:scaleX(-1)"></div>
 
   <!-- words -->
@@ -104,6 +110,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <div class="tape" id="t-next" style="top:200px"><span>החדר הבא?</span><span>אולי שלך.</span></div>
 
   <!-- outro -->
+  <div id="orbit"></div>
   <div class="full paper" id="outro"></div>
   <div class="abs" id="o1" style="left:0;right:0;top:640px;text-align:center">
     <div style="font-family:'Cormorant Garamond',serif;font-size:58px;letter-spacing:.2em;text-transform:uppercase;direction:ltr">Brand Worlds Studio</div>
@@ -116,6 +123,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
     <div style="font-size:40px;font-weight:400;margin-top:14px">30 דק׳ · בלי עלות</div>
     <div style="font-size:34px;font-weight:300;margin-top:40px;color:var(--copper)">קישור בביו</div>
   </div>
+  <div id="wave"></div>
 </div>
 
 <script>
@@ -125,10 +133,10 @@ const SH = 1.0;                           /* scene 2 got longer: everything from
 const S = t => t >= 5.0 ? t + SH : t;
 let n = 0;
 const P = t => (Math.max(0, Math.min(D, t)) / D * 100).toFixed(3) + '%';
-function track(sel, keys){            // keys: [[t, 'css decls'], ...] sorted; holds before first and after last
+function track(sel, keys, raw){            // keys: [[t, 'css decls'], ...] sorted; holds before first and after last
   const el = typeof sel === 'string' ? document.querySelector(sel) : sel, k = 'k' + (n++);
   let body = `0%{${keys[0][1]}}`;
-  keys.forEach(([t, d]) => body += `${P(S(t))}{${d}}`);
+  keys.forEach(([t, d]) => body += `${P(raw ? t : S(t))}{${d}}`);
   body += `100%{${keys[keys.length - 1][1]}}`;
   css.push(`@keyframes ${k}{${body}}`);
   el.style.animationName = k;
@@ -219,6 +227,51 @@ show('#o1', 22.35, D, .35);
 track('#oline', [[22.5, 'opacity:0;transform:scaleX(0)'], [22.55, 'opacity:1;transform:scaleX(0)'], [23.2, 'opacity:1;transform:scaleX(1)']]);
 track('#oball', [[22.5, 'opacity:0;transform:translateX(0)'], [22.55, 'opacity:1;transform:translateX(0)'], [23.2, 'opacity:1;transform:translateX(-700px)']]);
 show('#o2', 22.8, D, .35);
+
+
+/* ---- stop-motion: every cut-out jitters like a paper puppet; where a second take exists, the two takes swap ---- */
+const JIT = [['-1.1deg','0px 0px'], ['0.8deg','3px -2px'], ['-0.3deg','-2px 1px'], ['1.2deg','1px -3px'], ['-0.7deg','-3px 0px'], ['0.4deg','2px 2px']];
+document.querySelectorAll('.cut').forEach((c, ci) => {
+  const imgs = c.querySelectorAll('img');
+  imgs.forEach((im, ii) => {
+    const k = [];
+    for (let t = 0, j = ci; t <= D; t += .22, j++) {
+      const [r, tr] = JIT[j % JIT.length];
+      const op = imgs.length > 1 ? (((j % 2) === ii) ? 1 : 0) : 1;
+      k.push([t, `rotate:${r};translate:${tr};opacity:${op}`], [t + .219, `rotate:${r};translate:${tr};opacity:${op}`]);
+    }
+    track(im, k, true);
+  });
+});
+
+/* ---- UNERASED: the five perfumes orbit her (behind her on the far side, in front on the near side) ---- */
+(function(){
+  const host = document.getElementById('orbit'), a = 10.1, b = 13.35, cx = 695, cy = 900, R = 420, r = 140;
+  for (let i = 0; i < 5; i++) {
+    const el = document.createElement('div'); el.className = 'bottle';
+    el.innerHTML = `<img src="assets/bottles/0${i + 1}.png" alt="">`; host.appendChild(el);
+    const k = [[0, 'opacity:0;transform:translate(0,0)']];
+    for (let t = a; t <= b + .001; t += .05) {
+      const th = i / 5 * 2 * Math.PI + (t - a) * 1.55 - Math.PI / 2;
+      const sc = .72 + .28 * Math.sin(th), x = cx + R * Math.cos(th) - 110 * sc, y = cy + r * Math.sin(th) - 150 * sc;
+      const op = t < a + .3 ? (t - a) / .3 : t > b - .25 ? Math.max(0, (b - t) / .25) : 1;
+      k.push([t, `opacity:${op.toFixed(2)};z-index:${Math.sin(th) > 0 ? 7 : 3};transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${(8 * Math.cos(th)).toFixed(1)}deg)`]);
+    }
+    track(el, k, true);
+  }
+})();
+
+/* ---- outro: the small waving GIF sticker (9 frames, 5 fps, looping) ---- */
+(function(){
+  const host = document.getElementById('wave'), a = 23.35;
+  track(host, [[a - .01, 'opacity:0;transform:scale(.5) rotate(-8deg)'], [a + .2, 'opacity:1;transform:scale(1.06) rotate(2deg)'], [a + .34, 'opacity:1;transform:scale(1) rotate(0)']], true);
+  for (let f = 1; f <= 9; f++) {
+    const im = document.createElement('img'); im.src = `gif/cut/w${String(f).padStart(2, '0')}.png`; im.alt = ''; host.appendChild(im);
+    const k = [[0, 'opacity:0']];
+    for (let t = a, j = 0; t < D; t += .2, j++) { const on = (j % 9) === f - 1 ? 1 : 0; k.push([t, `opacity:${on}`], [t + .199, `opacity:${on}`]); }
+    track(im, k, true);
+  }
+})();
 
 /* everything not animated stays hidden by default? no: set static hidden for words/outro before their tracks */
 const s = document.createElement('style'); s.textContent = css.join('\n'); document.head.appendChild(s);
