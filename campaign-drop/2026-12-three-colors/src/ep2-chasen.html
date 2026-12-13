@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>3 צבעים, עמוד אחד · פרק 2 · CHASEN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
+<style>
+:root{--cream:#FAF8F3;--ink:#6B563F;--copper:#C4765A;--oat:#F4E7D5;--matcha:#4C6B33;--tea:#22301F;--D:22s}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Heebo,sans-serif;color:var(--ink)}
+.film{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(circle at 20% 15%,rgba(76,107,51,.07),transparent 40%),
+  radial-gradient(circle at 85% 80%,rgba(107,86,63,.06),transparent 45%),var(--cream)}
+.film *{animation-duration:var(--D);animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.phone{position:absolute;background:#fff;padding:14px;border-radius:44px;box-shadow:0 30px 60px rgba(40,50,30,.22),0 6px 12px rgba(40,50,30,.12)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:var(--oat)}
+.phone .scr img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.cut{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(60,40,25,.28)) drop-shadow(0 4px 5px rgba(60,40,25,.18))}
+.cut img{display:block;width:100%;height:auto}
+.cut img.alt{position:absolute;left:0;bottom:0}
+.tape{position:absolute;right:60px;left:60px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;z-index:10}
+.tape span{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:62px;line-height:1.08;
+  padding:14px 32px 18px;box-shadow:0 10px 24px rgba(60,40,25,.16);
+  clip-path:polygon(1% 4%,6% 0,15% 5%,26% 1%,38% 4%,51% 0,63% 5%,76% 1%,88% 4%,99% 0,100% 50%,98% 96%,90% 100%,78% 95%,65% 100%,52% 96%,39% 100%,27% 95%,14% 100%,3% 96%,0 50%)}
+/* paint chips */
+.chip{position:absolute;background:#fff;padding:16px 16px 0;box-shadow:0 18px 36px rgba(40,50,30,.22);transform-origin:50% 100%}
+.chip .c{width:100%}
+.chip .l{padding:16px 6px 20px;display:flex;flex-direction:column;gap:4px;text-align:right}
+.chip .l b{font-weight:700;font-size:40px;color:#2b2b22;line-height:1.1}
+.chip .l u{text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:40px;letter-spacing:.06em;direction:ltr;text-align:right;color:#55584a}
+.chip .l i{font-style:normal;font-size:32px;color:#6b6e5e}
+/* horizontal chips for the explanation */
+.hchip{position:absolute;left:420px;width:600px;height:330px;background:#fff;padding:16px;display:flex;gap:26px;box-shadow:0 18px 36px rgba(40,50,30,.2)}
+.hchip .c{width:250px;height:100%}
+.hchip .l{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.hchip .l b{font-weight:700;font-size:46px;color:#2b2b22;line-height:1.05}
+.hchip .l u{text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:44px;letter-spacing:.06em;direction:ltr;text-align:right;color:#55584a}
+.hchip .l i{font-style:normal;font-size:34px;color:#6b6e5e;line-height:1.2}
+.sw{position:absolute;left:70px;width:170px;background:#fff;padding:10px 10px 0;box-shadow:0 12px 24px rgba(40,50,30,.18)}
+.sw div{height:150px}
+.sw p{font-family:'Cormorant Garamond',serif;font-size:30px;direction:ltr;text-align:center;padding:8px 0 10px;color:#55584a}
+.foot{position:absolute;left:0;right:0;bottom:86px;text-align:center;direction:ltr;font-family:'Cormorant Garamond',serif;color:var(--ink)}
+.foot b{display:block;font-weight:500;font-size:46px;letter-spacing:.2em;text-transform:uppercase}
+.foot i{display:block;font-style:italic;font-size:34px;margin-top:6px}
+.line{position:absolute;height:3px;background:var(--copper);transform-origin:100% 50%}
+.ball{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0C3A8,#C4765A 55%,#8E4B33)}
+</style>
+</head>
+<body data-d="22">
+<div class="film" id="film">
+
+  <!-- the live page, scrolling -->
+  <div class="phone" id="phone" style="left:470px;top:300px;width:540px;height:1170px"><div class="scr" id="scr"></div></div>
+
+  <!-- hook: the fan of chips in front of the page -->
+  <div class="chip" id="f1" style="left:300px;top:1090px;width:235px"><div class="c" style="height:220px;background:var(--oat)"></div><div class="l"><b>קצף</b><u>#F4E7D5</u></div></div>
+  <div class="chip" id="f2" style="left:545px;top:1070px;width:235px"><div class="c" style="height:220px;background:var(--matcha)"></div><div class="l"><b>מאצ'ה</b><u>#4C6B33</u></div></div>
+  <div class="chip" id="f3" style="left:790px;top:1090px;width:235px"><div class="c" style="height:220px;background:var(--tea)"></div><div class="l"><b>תה עמוק</b><u>#22301F</u></div></div>
+
+  <!-- explanation chips -->
+  <div class="hchip" id="h1" style="top:380px"><div class="c" style="background:var(--oat)"></div><div class="l"><b>קצף שיבולת</b><u>#F4E7D5</u><i>הרקע של כל העמוד</i></div></div>
+  <div class="hchip" id="h2" style="top:750px"><div class="c" style="background:var(--matcha)"></div><div class="l"><b>מאצ'ה</b><u>#4C6B33</u><i>מילים מודגשות ופרטים קטנים</i></div></div>
+  <div class="hchip" id="h3" style="top:1120px"><div class="c" style="background:var(--tea)"></div><div class="l"><b>תה עמוק</b><u>#22301F</u><i>כפתורים וההזמנה לפעולה</i></div></div>
+
+  <!-- small palette next to the page -->
+  <div class="sw" id="s1" style="top:520px"><div style="background:var(--oat)"></div><p>#F4E7D5</p></div>
+  <div class="sw" id="s2" style="top:780px"><div style="background:var(--matcha)"></div><p>#4C6B33</p></div>
+  <div class="sw" id="s3" style="top:1040px"><div style="background:var(--tea)"></div><p>#22301F</p></div>
+
+  <!-- her -->
+  <div class="cut" id="cO" style="width:340px;left:20px;bottom:60px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
+  <div class="cut" id="cA" style="width:470px;left:-20px;bottom:40px"><img src="cut/03.png" alt=""></div>
+
+  <!-- words -->
+  <div class="tape" id="tHook" style="top:110px"><span>שלושה צבעים.</span><span>תראו איזה עמוד יצא מהם.</span></div>
+  <div class="tape" id="tPal" style="top:120px"><span>הפלטה של CHASEN°</span></div>
+  <div class="tape" id="tPage" style="top:110px"><span>ומהם, עולם שלם</span><span>של מאצ'ה.</span></div>
+  <div class="tape" id="tEnd" style="top:110px"><span>שמרו את שלושת הצבעים</span><span>לפרויקט הבא שלכם.</span></div>
+
+  <div class="foot" id="foot"><b>Brand Worlds Studio</b><i>World No. 19 · CHASEN°</i></div>
+  <div class="line" id="fline" style="bottom:70px;right:240px;width:600px"></div>
+  <div class="ball" id="fball" style="bottom:52px;right:220px"></div>
+</div>
+<script src="lib.js"></script>
+<script>
+/* scroll screens of the live page: each slides up as if scrolled */
+const SCR = ['s00', 's01', 's02', 's06', 's08', 's10'];
+(function(){
+  const host = document.getElementById('scr');
+  SCR.forEach((n, i) => { const im = document.createElement('img'); im.src = `assets/chasen/${n}.jpg`; im.alt = ''; im.id = 'sc' + i; host.appendChild(im); });
+  /* screen 0 holds from the start; from 9.6 the page scrolls: every 1.25s the next screen slides up over it */
+  const t0 = 9.9, step = 1.25;
+  SCR.forEach((n, i) => {
+    if (i === 0) return;
+    const t = t0 + (i - 1) * step;
+    track('#sc' + i, [[t - .01, 'transform:translateY(100%)'], [t + .45, 'transform:translateY(0)']]);
+  });
+})();
+
+/* 0–2.7 · hook: page + fan of three chips + her (all on frame 0) */
+track('#phone', [[0, 'opacity:1;transform:rotate(-1.5deg)'], [2.5, 'opacity:1;transform:rotate(-1.5deg)'], [2.8, 'opacity:0;transform:translateY(80px) rotate(2deg)'],
+                 [9.1, 'opacity:0;transform:translate(-170px,-60px) translateY(-120px) rotate(-5deg)'], [9.5, 'opacity:1;transform:translate(-170px,-60px) rotate(-1.5deg)']]);
+[['#f1', -9], ['#f2', 0], ['#f3', 9]].forEach(([s, r]) => track(s, [[0, `opacity:1;transform:rotate(${r}deg)`], [.4, `opacity:1;transform:rotate(${r * 1.15}deg)`], [.8, `opacity:1;transform:rotate(${r}deg)`], [2.5, `opacity:1;transform:rotate(${r}deg)`], [2.75, `opacity:0;transform:rotate(${r}deg) translateY(60px)`]]));
+pop('#cO', 0, 2.8);
+tape('#tHook', 0, 2.7, 0);
+
+/* 2.7–9.2 · the three colours, one by one, she points at them */
+pop('#cA', 2.8, 9.2);
+tape('#tPal', 2.85, 9.1);
+[['#h1', 3.1], ['#h2', 5.0], ['#h3', 6.9]].forEach(([s, t]) =>
+  track(s, [[t - .01, 'opacity:0;transform:translateX(160px) rotate(4deg)'], [t + .4, 'opacity:1;transform:translateX(0) rotate(-1deg)'], [8.95, 'opacity:1;transform:rotate(-1deg)'], [9.2, 'opacity:0;transform:translateY(60px)']]));
+
+/* 9.2–17.4 · the page they built, scrolling; the palette stays beside it */
+tape('#tPage', 9.4, 17.3, .45);
+[['#s1', 9.5], ['#s2', 9.7], ['#s3', 9.9]].forEach(([s, t], i) =>
+  track(s, [[t - .01, 'opacity:0;transform:translateX(-80px) rotate(-6deg)'], [t + .35, `opacity:1;transform:rotate(${[-3, 2, -1][i]}deg)`]]));
+
+/* 17.4–22 · save */
+tape('#tEnd', 17.5, D + 1, .45);
+show('#foot', 19.0, D, .4);
+track('#fline', [[19.1, 'opacity:0;transform:scaleX(0)'], [19.15, 'opacity:1;transform:scaleX(0)'], [20.0, 'opacity:1;transform:scaleX(1)']]);
+track('#fball', [[19.1, 'opacity:0;transform:translateX(0)'], [19.15, 'opacity:1;transform:translateX(0)'], [20.0, 'opacity:1;transform:translateX(-600px)']]);
+
+stopMotion();
+finish();
+</script>
+</body>
+</html>
