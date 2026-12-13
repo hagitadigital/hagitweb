@@ -66,11 +66,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <!-- the real ORÉVA page -->
   <div class="phone" id="phone" style="left:440px;top:330px;width:560px;height:1212px"><div class="scr"><img src="assets/oreva-phone.jpg" alt=""></div></div>
   <div class="glow" id="glow" style="left:715px;top:1254px;width:270px;height:106px"></div>
+  <div class="glow" id="hglow" style="left:632px;top:992px;width:345px;height:84px;border-radius:20px"></div>
 
   <!-- 60 · 30 · 10 -->
   <div class="bar" id="b60" style="top:380px;height:640px;background:var(--o-cream);color:var(--o-ink)"><div class="lab"><b>60%</b><i>שמנת<u>#F6EFE7</u></i><i style="opacity:.7">רקע</i></div></div>
   <div class="bar" id="b30" style="top:1030px;height:320px;background:var(--o-blush);color:var(--o-ink)"><div class="lab"><b>30%</b><i>סומק<u>#EFCDBF</u></i><i style="opacity:.7">משטחים</i></div></div>
-  <div class="bar" id="b10" style="top:1360px;height:170px;background:var(--o-copper);color:#fff"><div class="lab" style="flex-direction:row;align-items:center;gap:26px"><b style="font-size:76px">10%</b><div style="display:flex;flex-direction:column;gap:2px"><i>נחושת<u>#B87A57</u></i><i style="font-weight:700">רק כפתורים</i></div></div></div>
+  <div class="bar" id="b10" style="top:1360px;height:170px;background:var(--o-copper);color:#fff"><div class="lab" style="flex-direction:row;align-items:center;gap:26px"><b style="font-size:76px">10%</b><div style="display:flex;flex-direction:column;gap:2px"><i>נחושת<u>#B87A57</u></i><i style="font-weight:700">רק הדגשות</i></div></div></div>
 
   <!-- wrong: everything copper -->
   <div class="mock" id="mWrong"><div class="pg" style="background:var(--o-copper)">
@@ -88,7 +89,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <div class="mock" id="mRight"><div class="pg" style="background:var(--o-cream)">
     <div class="nav" style="background:#fff"><i style="background:var(--o-blush)"></i><i style="background:var(--o-blush);width:50px"></i></div>
     <div class="hero" style="background:var(--o-blush)"></div>
-    <div class="h1" style="background:var(--o-ink);opacity:.85"></div><div class="h1 s" style="background:var(--o-ink);opacity:.85"></div>
+    <div class="h1" style="background:var(--o-ink);opacity:.85"></div><div class="h1 s" id="kw" style="background:var(--o-copper)"></div>
     <div class="ln" style="background:var(--o-ink);opacity:.3"></div><div class="ln s" style="background:var(--o-ink);opacity:.3"></div>
     <div class="row"><div class="b" id="theBtn" style="background:var(--o-copper);color:#fff">לקבוע תור</div><div class="b" style="background:transparent;border:3px solid var(--o-blush);color:var(--o-ink)">לפרטים</div></div>
     <div class="cards" style="margin-top:20px"><div style="background:#fff"></div><div style="background:var(--o-blush)"></div><div style="background:#fff"></div></div>
@@ -97,15 +98,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);fon
   <svg class="cursor" id="cur" viewBox="0 0 70 90" style="left:0;top:0"><path d="M6 4 L6 72 L24 56 L36 84 L48 79 L36 52 L60 52 Z" fill="#fff" stroke="#3A2E29" stroke-width="5" stroke-linejoin="round"/></svg>
 
   <!-- her -->
+  <div class="cut" id="cO" style="width:360px;left:40px;bottom:60px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
   <div class="cut" id="cA" style="width:470px;left:-10px;bottom:40px"><img src="cut/03.png" alt=""></div>
   <div class="cut" id="cB" style="width:380px;left:30px;bottom:60px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
   <div class="cut" id="cC" style="width:470px;left:-10px;bottom:40px"><img src="cut/03.png" alt=""></div>
 
   <!-- words -->
-  <div class="tape" id="tHook" style="top:110px"><span>בעמוד נחיתה טוב יש צבע אחד</span><span>שמותר רק ללחוץ עליו.</span></div>
+  <div class="tape" id="tHook" style="top:110px"><span>בעמוד נחיתה טוב יש צבע אחד</span><span>שאומר לעין: לכאן.</span></div>
   <div class="tape" id="tRule" style="top:120px"><span class="big">60 · 30 · 10</span></div>
   <div class="tape" id="tWrong" style="top:110px"><span>כשהכול צועק,</span><span>הכפתור נעלם.</span></div>
-  <div class="tape" id="tRight" style="top:110px"><span>כשרק הכפתור בנחושת,</span><span>יודעים איפה ללחוץ.</span></div>
+  <div class="tape" id="tRight" style="top:110px"><span>כשהנחושת שמורה להדגשות,</span><span>יודעים איפה ללחוץ.</span></div>
   <div class="tape" id="tEnd" style="top:110px"><span class="big">60 · 30 · 10</span><span>שמרו לעמוד הבא שלכם.</span></div>
 
   <div class="foot" id="foot"><b>Brand Worlds Studio</b><i>World No. 24 · ORÉVA°</i></div>
@@ -151,7 +153,9 @@ function tape(sel, a, b, gap = .35){
 /* 0–3.2 · hook: the real page, its one copper button glowing, she points at it (all on frame 0) */
 card('#phone', 0, 3.3);
 track('#glow', [[0, 'opacity:1;transform:scale(1)'], [.6, 'opacity:.35;transform:scale(1.08)'], [1.2, 'opacity:1;transform:scale(1)'], [1.8, 'opacity:.35;transform:scale(1.08)'], [2.4, 'opacity:1;transform:scale(1)'], [3.0, 'opacity:.4;transform:scale(1.08)'], [3.2, 'opacity:0']]);
-pop('#cA', 0, 8.6);
+pop('#cO', 0, 3.3);
+track('#hglow', [[0, 'opacity:.35;transform:scale(1.04)'], [.6, 'opacity:1;transform:scale(1)'], [1.2, 'opacity:.35;transform:scale(1.04)'], [1.8, 'opacity:1;transform:scale(1)'], [2.4, 'opacity:.35;transform:scale(1.04)'], [3.0, 'opacity:1;transform:scale(1)'], [3.2, 'opacity:0']]);
+pop('#cA', 3.3, 8.6);
 tape('#tHook', 0, 3.2, 0);
 
 /* 3.2–8.6 · the rule as three paper bars */
@@ -171,6 +175,7 @@ card('#mRight', 13.5, 18.2);
 pop('#cC', 13.6, 18.2);
 tape('#tRight', 13.7, 18.1, .5);
 track('#cur', [[14.6, 'opacity:0;transform:translate(900px,1500px)'], [14.8, 'opacity:1;transform:translate(900px,1500px)'], [15.9, 'opacity:1;transform:translate(841px,1014px)'], [16.05, 'opacity:1;transform:translate(841px,1014px) scale(.85)'], [16.25, 'opacity:1;transform:translate(841px,1014px) scale(1)'], [17.9, 'opacity:1;transform:translate(841px,1014px)'], [18.1, 'opacity:0;transform:translate(841px,1014px)']]);
+track('#kw', [[14.3, 'transform:scaleX(1)'], [14.5, 'transform:scaleX(1.06)'], [14.7, 'transform:scaleX(1)']]);
 track('#theBtn', [[15.95, 'transform:scale(1)'], [16.08, 'transform:scale(.93)'], [16.3, 'transform:scale(1.04)'], [16.45, 'transform:scale(1)']]);
 track('#rip', [[16.05, 'opacity:0;transform:scale(.3)'], [16.1, 'opacity:1;transform:scale(.4)'], [16.8, 'opacity:0;transform:scale(2.4)']]);
 
@@ -185,6 +190,9 @@ track('#fball', [[19.5, 'opacity:0;transform:translateX(0)'], [19.55, 'opacity:1
   const ph = document.getElementById('phone').cloneNode(true); ph.id = 'phone2'; ph.style.cssText = 'left:300px;top:640px;width:480px;height:1039px';
   const gl = document.getElementById('glow').cloneNode(true); gl.id = 'glow2'; gl.style.cssText = 'left:534px;top:1431px;width:232px;height:92px';
   const film = document.getElementById('film'); film.insertBefore(gl, document.getElementById('cA')); film.insertBefore(ph, gl);
+  const hg = document.getElementById('hglow').cloneNode(true); hg.id = 'hglow2'; hg.style.cssText = 'left:466px;top:1208px;width:292px;height:72px;border-radius:18px';
+  film.insertBefore(hg, document.getElementById('cA'));
+  track(hg, [[18.8, 'opacity:0'], [19.0, 'opacity:.35;transform:scale(1.04)'], [19.6, 'opacity:1;transform:scale(1)'], [20.2, 'opacity:.35;transform:scale(1.04)'], [20.8, 'opacity:1;transform:scale(1)'], [21.4, 'opacity:.35;transform:scale(1.04)']]);
   card(ph, 18.3, D + 1);
   track(gl, [[18.8, 'opacity:0'], [19.0, 'opacity:1;transform:scale(1)'], [19.6, 'opacity:.35;transform:scale(1.08)'], [20.2, 'opacity:1;transform:scale(1)'], [20.8, 'opacity:.35;transform:scale(1.08)'], [21.4, 'opacity:1;transform:scale(1)']]);
 })();
