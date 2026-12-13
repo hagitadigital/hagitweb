@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>3 צבעים, עמוד אחד · פרק 3 · PLIÉ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
+<style>
+:root{--snow:#F6F3EC;--night:#18233A;--amber:#F2B45A;--ink:#3A3F4E;--D:22s}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--snow);font-family:Heebo,sans-serif;color:var(--ink)}
+.film{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(circle at 18% 12%,rgba(242,180,90,.10),transparent 40%),
+  radial-gradient(circle at 85% 82%,rgba(24,35,58,.07),transparent 45%),var(--snow)}
+.film *{animation-duration:var(--D);animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.slope{position:absolute;top:0;left:0;height:1920px;width:3400px;background:url(assets/plie-slope.webp) 0 0/cover no-repeat}
+.slope::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,243,236,.55) 0,rgba(246,243,236,0) 30%)}
+.phone{position:absolute;background:#fff;padding:14px;border-radius:44px;box-shadow:0 30px 60px rgba(24,35,58,.24),0 6px 12px rgba(24,35,58,.12)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:var(--snow)}
+.phone .scr img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.strip{position:absolute;left:0;width:100%;background-size:100% 1142px;background-repeat:no-repeat;box-shadow:0 6px 10px rgba(24,35,58,.18)}
+.cut{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 18px 22px rgba(24,35,58,.28)) drop-shadow(0 4px 5px rgba(24,35,58,.18))}
+.cut img{display:block;width:100%;height:auto}
+.cut img.alt{position:absolute;left:0;bottom:0}
+.tape{position:absolute;right:60px;left:60px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;z-index:10}
+.tape span{display:inline-block;background:#fff;color:var(--night);font-weight:700;font-size:62px;line-height:1.08;
+  padding:14px 32px 18px;box-shadow:0 10px 24px rgba(24,35,58,.16);
+  clip-path:polygon(1% 4%,6% 0,15% 5%,26% 1%,38% 4%,51% 0,63% 5%,76% 1%,88% 4%,99% 0,100% 50%,98% 96%,90% 100%,78% 95%,65% 100%,52% 96%,39% 100%,27% 95%,14% 100%,3% 96%,0 50%)}
+.tape span.sm{font-size:46px;font-weight:500}
+/* paint chips */
+.chip{position:absolute;background:#fff;padding:14px 14px 0;box-shadow:0 18px 36px rgba(24,35,58,.22);transform-origin:50% 100%}
+.chip .c{width:100%;position:relative}
+.chip .l{padding:14px 4px 18px;display:flex;flex-direction:column;gap:2px;text-align:right}
+.chip .l b{font-weight:700;font-size:38px;color:#1d2230;line-height:1.1}
+.chip .l u{text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:38px;letter-spacing:.06em;direction:ltr;text-align:right;color:#4d5263}
+.chip .l i{font-style:normal;font-size:30px;color:#5c6170;line-height:1.15}
+.blank .c{background:repeating-linear-gradient(135deg,#fff 0 14px,#f1eee6 14px 28px);outline:4px dashed #c9c4b8;outline-offset:-4px;display:flex;align-items:center;justify-content:center}
+.blank .c em{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:120px;color:#b9b3a5;line-height:1}
+.blank .l b,.blank .l u{color:#b9b3a5}
+.fill{position:absolute;inset:0}
+/* comment bubble */
+.bub{position:absolute;background:#fff;border-radius:34px;padding:26px 30px 30px;box-shadow:0 18px 36px rgba(24,35,58,.2);display:flex;gap:22px;align-items:flex-start}
+.bub::after{content:'';position:absolute;bottom:-26px;right:70px;border:26px solid transparent;border-top-color:#fff;border-bottom:0}
+.bub .av{flex:none;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--amber),#d98e3a)}
+.bub .tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bub .tx b{font-size:32px;font-weight:700;color:#1d2230}
+.bub .tx p{font-size:44px;font-weight:500;color:var(--ink);white-space:nowrap;line-height:1.2}
+.bub .tx p .ty{display:inline-block}
+.caret{display:inline-block;width:4px;height:46px;background:var(--night);vertical-align:-8px;margin-inline-start:4px}
+.sw{position:absolute;left:60px;width:230px;background:#fff;padding:10px 10px 0;box-shadow:0 12px 24px rgba(24,35,58,.18)}
+.sw div{height:130px}
+.sw p{font-size:28px;font-weight:500;text-align:right;padding:8px 4px 12px;color:#1d2230;line-height:1.15}
+.sw p u{display:block;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:28px;direction:ltr;text-align:right;color:#4d5263}
+.arrow{position:absolute;width:16px;background:var(--night);border-radius:8px;transform-origin:50% 0}
+.arrow::after{content:'';position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);border:30px solid transparent;border-top:40px solid var(--night);border-bottom:0}
+.foot{position:absolute;left:0;right:0;bottom:86px;text-align:center;direction:ltr;font-family:'Cormorant Garamond',serif;color:var(--night)}
+.foot b{display:block;font-weight:500;font-size:46px;letter-spacing:.2em;text-transform:uppercase}
+.foot i{display:block;font-style:italic;font-size:34px;margin-top:6px}
+.line{position:absolute;height:3px;background:var(--amber);transform-origin:100% 50%}
+.ball{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FBE2B4,#F2B45A 55%,#B97A26)}
+</style>
+</head>
+<body data-d="22">
+<div class="film" id="film">
+
+  <!-- Val Thorens, paper slope (scene 2) -->
+  <div class="slope" id="slope"></div>
+
+  <!-- the PLIÉ page on a phone -->
+  <div class="phone" id="phone" style="left:470px;top:340px;width:540px;height:1170px"><div class="scr" id="scr"></div></div>
+
+  <!-- hook: three blank chips waiting for colours -->
+  <div class="chip blank" id="b1" style="left:330px;top:1290px;width:215px"><div class="c" style="height:180px"><em>?</em></div><div class="l"><b>צבע 1</b><u>#______</u></div></div>
+  <div class="chip blank" id="b2" style="left:560px;top:1270px;width:215px"><div class="c" style="height:180px"><em>?</em></div><div class="l"><b>צבע 2</b><u>#______</u></div></div>
+  <div class="chip blank" id="b3" style="left:790px;top:1290px;width:215px"><div class="c" style="height:180px"><em>?</em></div><div class="l"><b>צבע 3</b><u>#______</u></div></div>
+
+  <!-- scene 2: the chips fill with Val Thorens colours -->
+  <div class="chip" id="v1" style="left:740px;top:400px;width:290px"><div class="c" style="height:200px;background:repeating-linear-gradient(135deg,#fff 0 14px,#f1eee6 14px 28px)"><div class="fill" id="v1f" style="background:var(--snow);box-shadow:inset 0 0 0 2px #e6e1d5"></div></div><div class="l"><b>נייר שלג</b><u>#F6F3EC</u><i>הרקע של העמוד</i></div></div>
+  <div class="chip" id="v2" style="left:410px;top:420px;width:290px"><div class="c" style="height:200px;background:repeating-linear-gradient(135deg,#fff 0 14px,#f1eee6 14px 28px)"><div class="fill" id="v2f" style="background:var(--night)"></div></div><div class="l"><b>לילה אלפיני</b><u>#18233A</u><i>המקטעים הכהים</i></div></div>
+  <div class="chip" id="v3" style="left:80px;top:400px;width:290px"><div class="c" style="height:200px;background:repeating-linear-gradient(135deg,#fff 0 14px,#f1eee6 14px 28px)"><div class="fill" id="v3f" style="background:var(--amber)"></div></div><div class="l"><b>חלון ענבר</b><u>#F2B45A</u><i>כפתורים והדגשות</i></div></div>
+
+  <!-- scene 3: the palette next to the page -->
+  <div class="sw" id="s1" style="top:520px"><div style="background:var(--snow);box-shadow:inset 0 0 0 2px #e6e1d5"></div><p>רקע<u>#F6F3EC</u></p></div>
+  <div class="sw" id="s2" style="top:800px"><div style="background:var(--night)"></div><p>מקטעים כהים<u>#18233A</u></p></div>
+  <div class="sw" id="s3" style="top:1080px"><div style="background:var(--amber)"></div><p>כפתורים<u>#F2B45A</u></p></div>
+
+  <!-- the comment bubble -->
+  <div class="bub" id="bub" style="left:40px;top:420px;width:470px">
+    <div class="av"></div>
+    <div class="tx"><b>את/ה</b><p><span class="caret" id="car0"></span></p></div>
+  </div>
+  <div class="bub" id="bub2" style="left:60px;right:60px;top:640px">
+    <div class="av"></div>
+    <div class="tx"><b>את/ה</b><p><span class="ty" id="ty">ורוד, זית, שמנת · מאפייה</span><span class="caret" id="car"></span></p></div>
+  </div>
+  <div class="arrow" id="arr" style="left:860px;top:880px;height:210px"></div>
+
+  <!-- her -->
+  <div class="cut" id="cO" style="width:340px;left:30px;bottom:60px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
+  <div class="cut" id="cS" style="width:640px;left:0;top:820px"><img src="cut/10.png" alt=""><img class="alt" src="cut/11.png" alt="" style="bottom:auto;top:-30px"></div>
+  <div class="cut" id="cE" style="width:300px;left:50px;bottom:230px"><img src="cut/00.png" alt=""><img class="alt" src="cut/01.png" alt=""></div>
+
+  <!-- words -->
+  <div class="tape" id="tHook" style="top:110px"><span>כתבו לי 3 צבעים וסוג עסק.</span><span>אני בונה מהם עמוד נחיתה.</span></div>
+  <div class="tape" id="tVal" style="top:110px"><span>את הראשונים</span><span>הבאתי מוואל טורנס.</span></div>
+  <div class="tape" id="tPage" style="top:110px"><span>ומהם, עולם שלם</span><span>של סקי מנייר.</span></div>
+  <div class="tape" id="tEnd" style="top:110px"><span>עכשיו תורכם.</span><span>3 צבעים + סוג עסק, בתגובות.</span></div>
+  <div class="tape" id="tPrize" style="top:1240px;right:60px;left:60px"><span class="sm">התגובה שתיבחר תקבל</span><span class="sm">מסך פתיחה בפרק הבא.</span></div>
+
+  <div class="foot" id="foot"><b>Brand Worlds Studio</b><i>World No. 29 · PLIÉ°</i></div>
+  <div class="line" id="fline" style="bottom:70px;right:240px;width:600px"></div>
+  <div class="ball" id="fball" style="bottom:52px;right:220px"></div>
+</div>
+<script src="lib.js"></script>
+<script>
+/* hero strips: the PLIÉ hero drops in as paper strips, then the page scrolls */
+const STRIPS = 6, H = 1142;           // inner screen height (1170 - 2*14)
+(function(){
+  const host = document.getElementById('scr');
+  const base = document.createElement('img'); base.src = 'assets/plie/s01.jpg'; base.alt = ''; base.id = 'hero'; host.appendChild(base);
+  for (let i = 0; i < STRIPS; i++) {
+    const d = document.createElement('div'); d.className = 'strip'; d.id = 'st' + i;
+    const top = Math.round(i * H / STRIPS), h = Math.round((i + 1) * H / STRIPS) - top;
+    d.style.cssText += `top:${top}px;height:${h}px;background-image:url(assets/plie/s01.jpg);background-position:0 -${top}px`;
+    host.appendChild(d);
+  }
+  ['s05', 's06', 's11'].forEach((n, i) => { const im = document.createElement('img'); im.src = `assets/plie/${n}.jpg`; im.alt = ''; im.id = 'sc' + i; host.appendChild(im); });
+})();
+
+/* 0–3 · hook: page (proof) + blank chips + empty comment + her, all on frame 0 */
+track('#hero', [[0, 'opacity:1'], [9.0, 'opacity:1'], [9.01, 'opacity:0'], [10.9, 'opacity:0'], [11.0, 'opacity:1']]);
+for (let i = 0; i < STRIPS; i++) {
+  const t = 9.5 + i * .2, r = [-3, 2, -2, 3, -1, 2][i];
+  track('#st' + i, [[0, 'opacity:0'], [t - .01, `opacity:0;transform:translateY(-260px) rotate(${r}deg)`], [t + .3, 'opacity:1;transform:translateY(6px) rotate(0deg)'], [t + .42, 'opacity:1;transform:none']]);
+}
+[['#sc0', 12.0], ['#sc1', 13.5], ['#sc2', 15.0]].forEach(([s, t]) =>
+  track(s, [[t - .01, 'transform:translateY(100%)'], [t + .45, 'transform:translateY(0)']]));
+
+[['#b1', -7], ['#b2', 0], ['#b3', 7]].forEach(([s, r]) => track(s, [[0, `opacity:1;transform:rotate(${r}deg)`], [.5, `opacity:1;transform:rotate(${r * 1.2}deg)`], [1, `opacity:1;transform:rotate(${r}deg)`], [2.7, `opacity:1;transform:rotate(${r}deg)`], [2.95, `opacity:0;transform:rotate(${r}deg) translateY(60px)`]]));
+track('#bub', [[0, 'opacity:1;transform:rotate(-2deg)'], [2.7, 'opacity:1;transform:rotate(-2deg)'], [2.95, 'opacity:0;transform:rotate(-2deg) translateY(40px)']]);
+const blink = (sel, a, b) => { const k = []; for (let t = a; t < b; t += .5) k.push([t, 'opacity:1'], [t + .25, 'opacity:1'], [t + .26, 'opacity:0'], [t + .49, 'opacity:0']); k.push([b, 'opacity:0']); track(sel, k); };
+blink('#car0', 0, 3);
+pop('#cO', 0, 3.0);
+tape('#tHook', 0, 2.9, 0);
+
+/* 3–9 · Val Thorens: she skis, the chips fill one by one */
+track('#slope', [[0, 'opacity:0'], [2.9, 'opacity:0;transform:translateX(-1500px)'], [3.2, 'opacity:1;transform:translateX(-1500px)'], [8.9, 'opacity:1;transform:translateX(-1150px)'], [9.2, 'opacity:0;transform:translateX(-1130px)']]);
+tape('#tVal', 3.1, 9.0);
+track('#cS', [[0, 'opacity:0'], [3.15, 'opacity:0;transform:translate(-500px,-120px) rotate(-4deg)'], [3.5, 'opacity:1;transform:translate(-330px,-40px) rotate(-3deg)'],
+              [8.7, 'opacity:1;transform:translate(330px,260px) rotate(2deg)'], [9.1, 'opacity:0;transform:translate(470px,340px) rotate(3deg)']]);
+[['#v1', 3.4, 4.2], ['#v2', 3.55, 5.6], ['#v3', 3.7, 7.0]].forEach(([s, a, f], i) => {
+  const r = [2, -1.5, 1.5][i];
+  track(s, [[a - .01, 'opacity:0;transform:translateY(-120px) rotate(-6deg)'], [a + .35, `opacity:1;transform:rotate(${r}deg)`], [8.9, `opacity:1;transform:rotate(${r}deg)`], [9.2, 'opacity:0;transform:translateY(60px)']]);
+  track(s + 'f', [[f - .01, 'clip-path:inset(0 0 100% 0)'], [f + .45, 'clip-path:inset(0 0 0 0)']]);
+  track(s + ' .l', [[0, 'opacity:0'], [f + .2, 'opacity:0'], [f + .5, 'opacity:1']]);
+});
+
+/* 9.2–17 · the page assembles from paper strips, then scrolls */
+tape('#tPage', 9.4, 16.9, .45);
+[['#s1', 9.6], ['#s2', 9.8], ['#s3', 10.0]].forEach(([s, t], i) =>
+  track(s, [[t - .01, 'opacity:0;transform:translateX(-80px) rotate(-6deg)'], [t + .35, `opacity:1;transform:rotate(${[-3, 2, -1][i]}deg)`], [16.8, `opacity:1;transform:rotate(${[-3, 2, -1][i]}deg)`], [17.05, 'opacity:0;transform:translateY(50px)']]));
+track('#phone', [[0, 'opacity:1;transform:rotate(-1.5deg)'], [2.7, 'opacity:1;transform:rotate(-1.5deg)'], [3.0, 'opacity:0;transform:translateY(80px) rotate(2deg)'],
+                 [9.1, 'opacity:0;transform:translate(-10px,-40px) translateY(-140px) rotate(-5deg)'], [9.45, 'opacity:1;transform:translate(-10px,-40px) rotate(-1.5deg)'],
+                 [16.8, 'opacity:1;transform:translate(-10px,-40px) rotate(-1.5deg)'], [17.1, 'opacity:0;transform:translate(-10px,40px) rotate(2deg)']]);
+
+/* 17–22 · your turn: the comment types itself */
+tape('#tEnd', 17.2, D + 1, .45);
+track('#cE', [[17.29, 'opacity:0;transform:scale(.55) rotate(-8deg)'], [17.48, 'opacity:1;transform:scale(1.06) rotate(2deg)'], [17.62, 'opacity:1;transform:none']]);
+track('#bub2', [[17.4, 'opacity:0;transform:scale(.6) rotate(-4deg)'], [17.65, 'opacity:1;transform:scale(1.04) rotate(1deg)'], [17.8, 'opacity:1;transform:scale(1) rotate(-1deg)']]);
+{ const k = [[17.8, 'clip-path:inset(0 0 0 100%)']], N = 24; for (let i = 1; i <= N; i++) k.push([17.9 + i * .06, `clip-path:inset(0 0 0 ${(100 - i * 100 / N).toFixed(1)}%)`]); track('#ty', k); }
+blink('#car', 17.4, D);
+track('#arr', [[19.4, 'opacity:0;transform:scaleY(0)'], [19.45, 'opacity:1;transform:scaleY(0)'], [19.8, 'opacity:1;transform:scaleY(1)'], [20.3, 'opacity:1;transform:scaleY(1) translateY(14px)'], [20.8, 'opacity:1;transform:scaleY(1)'], [21.3, 'opacity:1;transform:scaleY(1) translateY(14px)']]);
+tape('#tPrize', 19.0, D + 1, .35);
+show('#foot', 20.0, D, .4);
+track('#fline', [[20.1, 'opacity:0;transform:scaleX(0)'], [20.15, 'opacity:1;transform:scaleX(0)'], [20.9, 'opacity:1;transform:scaleX(1)']]);
+track('#fball', [[20.1, 'opacity:0;transform:translateX(0)'], [20.15, 'opacity:1;transform:translateX(0)'], [20.9, 'opacity:1;transform:translateX(-600px)']]);
+
+stopMotion();
+finish();
+</script>
+</body>
+</html>
