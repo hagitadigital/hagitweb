@@ -236,6 +236,8 @@
       --color-warm-beige: #F5F1E8;
       --color-chocolate: #8B7355;
       --color-copper: #C4765A;
+      --color-chocolate-text: #7A6349;
+      --color-copper-text: #A45839;
       --color-taupe: #B8A89A;
       --color-light-taupe: #D4C9BC;
       --color-text-deep: #4F372C;
@@ -255,7 +257,7 @@
     body {
       font-family: var(--font-body-he);
       background: var(--color-cream);
-      color: var(--color-chocolate);
+      color: var(--color-chocolate-text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -264,8 +266,8 @@
     }
 
     img { max-width: 100%; height: auto; display: block; }
-    a { color: var(--color-copper); text-decoration: none; transition: color 0.3s var(--transition-smooth); }
-    a:hover { color: var(--color-chocolate); }
+    a { color: var(--color-copper-text); text-decoration: none; transition: color 0.3s var(--transition-smooth); }
+    a:hover { color: var(--color-chocolate-text); }
 
     .nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -282,12 +284,12 @@
     .nav__logo {
       font-family: var(--font-display);
       font-size: 1.3rem; font-weight: 600;
-      color: var(--color-chocolate); text-decoration: none;
+      color: var(--color-chocolate-text); text-decoration: none;
     }
     .nav__back {
       font-family: var(--font-body-en);
       font-size: 0.8rem; font-weight: 500;
-      color: var(--color-copper); text-decoration: none;
+      color: var(--color-copper-text); text-decoration: none;
       letter-spacing: 0.05em;
       display: flex; align-items: center; gap: 6px;
       transition: gap 0.3s;
@@ -304,9 +306,9 @@
       font-family: var(--font-body-en);
       font-size: 0.7rem; font-weight: 500;
       letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--color-copper); margin-bottom: 24px;
+      color: var(--color-copper-text); margin-bottom: 24px;
     }
-    .breadcrumb a { color: var(--color-copper); }
+    .breadcrumb a { color: var(--color-copper-text); }
     .breadcrumb .sep { margin: 0 8px; opacity: 0.5; }
 
     h1.article-title {
@@ -335,15 +337,15 @@
       display: flex; align-items: center; gap: 12px;
       font-family: var(--font-body-en);
       font-size: 0.78rem;
-      color: var(--color-chocolate);
+      color: var(--color-chocolate-text);
       flex-wrap: wrap;
       letter-spacing: 0.05em;
       padding-top: 20px;
       border-top: 1px solid rgba(139, 115, 85, 0.1);
     }
-    .article-meta .author { color: var(--color-copper); font-weight: 500; }
+    .article-meta .author { color: var(--color-copper-text); font-weight: 500; }
     .article-meta .dot { opacity: 0.5; }
-    .article-meta a { color: var(--color-copper); }
+    .article-meta a { color: var(--color-copper-text); }
 
     .hero-img {
       max-width: var(--max-width-wide);
@@ -381,7 +383,7 @@
       margin: 40px 0 16px;
     }
     .article-body strong { font-weight: 600; color: var(--color-text-deep); }
-    .article-body em { font-style: italic; color: var(--color-chocolate); }
+    .article-body em { font-style: italic; color: var(--color-chocolate-text); }
     .article-body ul, .article-body ol {
       margin: 0 24px 24px 0;
       padding-right: 24px;
@@ -393,12 +395,12 @@
       color: var(--color-text-deep);
     }
     .article-body a {
-      color: var(--color-copper);
+      color: var(--color-copper-text);
       border-bottom: 1px solid rgba(196, 118, 90, 0.3);
       transition: all 0.3s var(--transition-smooth);
     }
     .article-body a:hover {
-      color: var(--color-chocolate);
+      color: var(--color-chocolate-text);
       border-bottom-color: var(--color-chocolate);
     }
 
@@ -411,7 +413,7 @@
     .tldr-label {
       font-family: var(--font-body-en);
       font-size: 0.65rem; font-weight: 600;
-      color: var(--color-copper);
+      color: var(--color-copper-text);
       letter-spacing: 0.2em; text-transform: uppercase;
       margin-bottom: 12px;
     }
@@ -462,8 +464,8 @@
       letter-spacing: 0.15em; text-transform: uppercase;
       display: block; margin-bottom: 12px;
     }
-    .compare__col--good .compare__tag { color: var(--color-copper); }
-    .compare__col--bad .compare__tag { color: var(--color-taupe); }
+    .compare__col--good .compare__tag { color: var(--color-copper-text); }
+    .compare__col--bad .compare__tag { color: var(--color-chocolate-text); }
     .compare__col p {
       font-size: 1rem !important;
       line-height: 1.7 !important;
@@ -481,7 +483,7 @@
     .step-card .num {
       font-family: var(--font-body-en);
       font-size: 0.7rem; font-weight: 600;
-      color: var(--color-copper);
+      color: var(--color-copper-text);
       letter-spacing: 0.15em; text-transform: uppercase;
       display: block; margin-bottom: 4px;
     }
@@ -498,7 +500,7 @@
     }
     .faq-item p {
       font-size: 1rem !important;
-      color: var(--color-chocolate);
+      color: var(--color-chocolate-text);
       margin: 0 !important;
     }
 
@@ -509,7 +511,7 @@
       text-align: center;
     }
     .cta h2 { margin: 0 0 16px !important; font-size: clamp(1.6rem, 3vw, 2rem) !important; }
-    .cta p { color: var(--color-chocolate); margin-bottom: 24px !important; }
+    .cta p { color: var(--color-chocolate-text); margin-bottom: 24px !important; }
     .cta-button {
       display: inline-block;
       background: var(--color-copper);
@@ -540,7 +542,7 @@
     .studio-note .label {
       font-family: var(--font-body-en);
       font-size: 0.65rem; font-weight: 600;
-      color: var(--color-copper);
+      color: var(--color-copper-text);
       letter-spacing: 0.2em; text-transform: uppercase;
       margin-bottom: 12px;
       display: block;
@@ -562,7 +564,7 @@
       font-family: var(--font-body-en) !important;
       font-size: 0.7rem !important;
       font-weight: 500 !important;
-      color: var(--color-copper) !important;
+      color: var(--color-copper-text) !important;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       margin-bottom: 24px !important;
@@ -579,7 +581,7 @@
       gap: 10px;
       transition: color 0.3s var(--transition-smooth);
     }
-    .read-more-link:hover { color: var(--color-copper); }
+    .read-more-link:hover { color: var(--color-copper-text); }
     .read-more-link::before {
       content: "✦";
       color: var(--color-copper);
@@ -588,7 +590,7 @@
     }
 
     .footer {
-      background: var(--color-chocolate);
+      background: var(--color-chocolate-text);
       padding: 40px 24px;
       text-align: center;
     }
@@ -618,10 +620,10 @@
     .tldr p { margin: 0; font-size: 0.98rem; line-height: 1.75; color: var(--color-text-deep); }
     .table-wrap { overflow-x: auto; margin: 32px 0 40px; }
     .cmp { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.55; min-width: 640px; }
-    .cmp th, .cmp td { text-align: right; padding: 12px 14px; border-bottom: 1px solid rgba(139, 115, 85, 0.15); vertical-align: top; color: var(--color-chocolate); }
-    .cmp th { font-family: var(--font-body-en); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-copper); font-weight: 600; }
+    .cmp th, .cmp td { text-align: right; padding: 12px 14px; border-bottom: 1px solid rgba(139, 115, 85, 0.15); vertical-align: top; color: var(--color-chocolate-text); }
+    .cmp th { font-family: var(--font-body-en); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-copper-text); font-weight: 600; }
     .cmp td:first-child { color: var(--color-text-deep); font-weight: 600; }
-    .cmp td:nth-child(2) { color: var(--color-copper); font-weight: 600; }
+    .cmp td:nth-child(2) { color: var(--color-copper-text); font-weight: 600; }
   
         :where(img[width][height]){height:auto}
     
@@ -867,7 +869,7 @@
   <!-- Footer -->
   <footer class="footer">
     <p>© 2026 <a href="/">חגית אנטבי — Brand Worlds Studio</a>. All rights reserved. | <a href="/glossary.html">Glossary</a></p>
-      <p class="footer__legal" style="max-width:1400px;margin:16px auto 0;padding:0 clamp(24px,5vw,80px);font-size:.82em;opacity:.7;line-height:1.9;text-align:center"><a href="/privacy.html" style="color:inherit;text-decoration:none">מדיניות פרטיות</a> · <a href="/terms.html" style="color:inherit;text-decoration:none">תנאי שימוש</a> · <a href="/accessibility.html" style="color:inherit;text-decoration:none">הצהרת נגישות</a></p>
+      <p class="footer__legal" style="max-width:1400px;margin:16px auto 0;padding:0 clamp(24px,5vw,80px);font-size:.82em;opacity:.9;line-height:1.9;text-align:center"><a href="/privacy.html" style="color:inherit;text-decoration:none">מדיניות פרטיות</a> · <a href="/terms.html" style="color:inherit;text-decoration:none">תנאי שימוש</a> · <a href="/accessibility.html" style="color:inherit;text-decoration:none">הצהרת נגישות</a></p>
     </footer>
 
   <script src="/hagit-agent-widget.js" defer></script>
