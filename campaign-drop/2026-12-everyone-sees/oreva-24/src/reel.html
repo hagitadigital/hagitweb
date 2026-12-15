@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="he"><head><meta charset="utf-8"><title>ORÉVA No.24 · כולם רואים</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap">
+<style>
+:root{--cream:#F6EFE7;--paper:#FBF7F2;--copper:#B87A57;--deep:#8F5A3C;--ink:#3A2E29;--dew:#F1D3A6}
+html,body{margin:0;background:var(--cream)}
+body{font-family:'Heebo',sans-serif;color:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+.film *{animation-duration:42.0s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:both}
+.stack{position:absolute;inset:0}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scene{position:absolute;inset:0;overflow:hidden}
+.bf{animation-name:bf;animation-timing-function:linear}
+@keyframes bf{0%{opacity:0}.01%{opacity:1}.26%{opacity:1}.27%,100%{opacity:0}}
+.cap{position:absolute;left:60px;right:60px;top:1430px;display:flex;justify-content:center;z-index:30}
+.cap span{background:#FFFFFF;color:var(--ink);font-size:46px;font-weight:500;line-height:1.3;padding:16px 34px;border-radius:18px;text-align:center;box-shadow:0 12px 30px rgba(58,46,41,.18)}
+.cap b{color:var(--deep);font-weight:700}
+.card{position:absolute;width:280px;background:#fff;border-radius:16px;padding:12px;box-sizing:border-box;box-shadow:0 14px 34px rgba(58,46,41,.12)}
+.card img{width:100%;height:300px;object-fit:cover;border-radius:10px;display:block;filter:saturate(.6)}
+.card .pr{display:flex;flex-direction:column;gap:2px;padding:10px 4px 2px;font-size:20px;color:#8A7D73}
+.card .pr b{font-size:30px;color:#2E2A27}
+.col{position:absolute;top:0;bottom:0;width:360px;overflow:hidden}
+.ph{position:absolute;width:300px;height:360px;object-fit:cover;border:10px solid #fff;box-shadow:0 20px 50px rgba(58,46,41,.22)}
+@keyframes hz{0.000%{transform:scale(1.04)}8.571%{transform:scale(1.14)}100.000%{transform:scale(1.14)}}
+.hz{animation-name:hz}
+@keyframes hl{0.000%{stroke-dashoffset:1}0.714%{stroke-dashoffset:1}6.190%{stroke-dashoffset:0}100.000%{stroke-dashoffset:0}}
+.hl{animation-name:hl}
+@keyframes gc0{0.000%{opacity:0;transform:scale(.9)}8.333%{opacity:0;transform:scale(.9)}9.167%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.gc0{animation-name:gc0}
+@keyframes gc1{0.000%{opacity:0;transform:scale(.9)}8.619%{opacity:0;transform:scale(.9)}9.452%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.gc1{animation-name:gc1}
+@keyframes gc2{0.000%{opacity:0;transform:scale(.9)}8.905%{opacity:0;transform:scale(.9)}9.738%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.gc2{animation-name:gc2}
+@keyframes gc3{0.000%{opacity:0;transform:scale(.9)}9.190%{opacity:0;transform:scale(.9)}10.024%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.gc3{animation-name:gc3}
+@keyframes gc4{0.000%{opacity:0;transform:scale(.9)}9.476%{opacity:0;transform:scale(.9)}10.310%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.gc4{animation-name:gc4}
+@keyframes gc5{0.000%{opacity:0;transform:scale(.9)}9.762%{opacity:0;transform:scale(.9)}10.595%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.gc5{animation-name:gc5}
+@keyframes gx{0.000%{opacity:0}11.905%{opacity:0}12.619%{opacity:1}100.000%{opacity:1}}
+.gx{animation-name:gx}
+@keyframes pz{0.000%{transform:scale(1)}20.000%{transform:scale(1)}29.048%{transform:scale(1.1)}100.000%{transform:scale(1.1)}}
+.pz{animation-name:pz}
+@keyframes wm{0.000%{opacity:0;letter-spacing:.5em}22.381%{opacity:0;letter-spacing:.5em}24.762%{opacity:1;letter-spacing:.3em}100.000%{opacity:1;letter-spacing:.3em}}
+.wm{animation-name:wm}
+@keyframes rb{0.000%{stroke-dashoffset:1}29.048%{stroke-dashoffset:1}39.048%{stroke-dashoffset:0}100.000%{stroke-dashoffset:0}}
+.rb{animation-name:rb}
+@keyframes rball{0.000%{offset-distance:0%;opacity:0}28.810%{offset-distance:0%;opacity:0}29.286%{offset-distance:0%;opacity:1}39.048%{offset-distance:100%;opacity:1}100.000%{offset-distance:100%;opacity:1}}
+.rball{animation-name:rball}
+@keyframes rp0{0.000%{opacity:0;transform:translateY(40px) rotate(var(--r))}29.286%{opacity:0;transform:translateY(40px) rotate(var(--r))}30.714%{opacity:1;transform:rotate(var(--r))}100.000%{opacity:1;transform:rotate(var(--r))}}
+.rp0{animation-name:rp0}
+@keyframes rp1{0.000%{opacity:0;transform:translateY(40px) rotate(var(--r))}32.381%{opacity:0;transform:translateY(40px) rotate(var(--r))}33.810%{opacity:1;transform:rotate(var(--r))}100.000%{opacity:1;transform:rotate(var(--r))}}
+.rp1{animation-name:rp1}
+@keyframes rp2{0.000%{opacity:0;transform:translateY(40px) rotate(var(--r))}35.476%{opacity:0;transform:translateY(40px) rotate(var(--r))}36.905%{opacity:1;transform:rotate(var(--r))}100.000%{opacity:1;transform:rotate(var(--r))}}
+.rp2{animation-name:rp2}
+@keyframes cc0{0.000%{transform:translateY(100%)}40.714%{transform:translateY(100%)}42.381%{transform:none}100.000%{transform:none}}
+.cc0{animation-name:cc0}
+@keyframes ct0{0.000%{opacity:0;transform:translateY(30px)}41.905%{opacity:0;transform:translateY(30px)}43.333%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.ct0{animation-name:ct0}
+@keyframes cc1{0.000%{transform:translateY(100%)}42.143%{transform:translateY(100%)}43.810%{transform:none}100.000%{transform:none}}
+.cc1{animation-name:cc1}
+@keyframes ct1{0.000%{opacity:0;transform:translateY(30px)}43.333%{opacity:0;transform:translateY(30px)}44.762%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.ct1{animation-name:ct1}
+@keyframes cc2{0.000%{transform:translateY(100%)}43.571%{transform:translateY(100%)}45.238%{transform:none}100.000%{transform:none}}
+.cc2{animation-name:cc2}
+@keyframes ct2{0.000%{opacity:0;transform:translateY(30px)}44.762%{opacity:0;transform:translateY(30px)}46.190%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.ct2{animation-name:ct2}
+@keyframes ps{0.000%{transform:translateY(0)}56.905%{transform:translateY(0)}59.524%{transform:translateY(-1608px)}61.429%{transform:translateY(-1608px)}64.286%{transform:translateY(-3217px)}66.190%{transform:translateY(-3217px)}69.524%{transform:translateY(-4710px)}100.000%{transform:translateY(-4710px)}}
+.ps{animation-name:ps}
+@keyframes pin{0.000%{opacity:0;transform:translateY(80px) scale(.94)}54.762%{opacity:0;transform:translateY(80px) scale(.94)}56.190%{opacity:1;transform:none}100.000%{opacity:1;transform:none}}
+.pin{animation-name:pin}
+@keyframes cl{0.000%{stroke-dashoffset:1}84.762%{stroke-dashoffset:1}88.095%{stroke-dashoffset:0}100.000%{stroke-dashoffset:0}}
+.cl{animation-name:cl}
+
+</style></head>
+<body data-duration="42"><div id="stage"><div class="film stack">
+
+<!-- 0 · HOOK (frame 0 = thumbnail: the line and the proof are both already on screen) -->
+<section class="scene" data-show="0,3.4" data-fade="0.25">
+  <div class="stack" style="overflow:hidden"><img class="cover hz" src="a/hero-glow-serum-splash.webp" alt="" style="object-position:50% 40%"></div>
+  <div class="stack" style="background:linear-gradient(180deg,rgba(40,26,20,.0) 30%,rgba(40,26,20,.55) 62%,rgba(40,26,20,.75) 100%)"></div>
+  <div style="position:absolute;left:70px;right:70px;top:1080px;text-align:right" dir="rtl">
+    <div style="font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:112px;line-height:1.1;color:#FBF7F2">כולם רואים סרום.</div>
+    <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:112px;line-height:1.1;color:var(--dew)">אני רואה עולם.</div>
+  </div>
+  <svg class="stack" viewBox="0 0 1080 1920" aria-hidden="true"><path class="hl" pathLength="1" d="M1010 1390 C760 1420 520 1360 300 1400 S120 1440 70 1430" fill="none" stroke="#D9A07A" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 1"/></svg>
+</section>
+
+<!-- 1 · THE INSIGHT: how everyone compares (generic, no-name), then the hands -->
+<section class="scene" data-show="3.4,6.4" style="background:#EDE6DE">
+  <div style="position:absolute;top:400px;left:0;right:0;text-align:center"><span style="display:inline-block;padding:10px 28px;border-radius:999px;background:#2E2A27;color:#F4F2EF;font-size:30px">ככה משווים</span></div>
+  <div class="gc0 card" style="left:90px;top:560px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>₪4.2 למ״ל</b></div></div><div class="gc1 card" style="left:400px;top:560px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>₪3.9 למ״ל</b></div></div><div class="gc2 card" style="left:710px;top:560px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>₪5.1 למ״ל</b></div></div><div class="gc3 card" style="left:90px;top:1030px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>₪4.6 למ״ל</b></div></div><div class="gc4 card" style="left:400px;top:1030px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>₪3.7 למ״ל</b></div></div><div class="gc5 card" style="left:710px;top:1030px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>₪4.9 למ״ל</b></div></div>
+  <svg class="gx stack" viewBox="0 0 1080 1920" aria-hidden="true"><path d="M110 1440 L970 540" stroke="var(--copper)" stroke-width="8" stroke-linecap="round"/></svg>
+</section>
+<section class="scene" data-show="6.2,8.6">
+  <div class="stack" data-seq="seq/h_%03d.jpg" data-from="1" data-to="45" data-by="1" data-start="6.2" data-step="0.1" data-pos="50% 50%"></div>
+</section>
+
+<!-- 2 · THE PROMISE -->
+<section class="scene" data-show="8.4,12.2">
+  <div class="stack" style="overflow:hidden"><img class="cover pz" src="a/founder-cream-on-hand.webp" alt="" style="object-position:40% 50%"></div>
+  <div class="stack" style="background:linear-gradient(180deg,rgba(246,239,231,.0) 55%,rgba(246,239,231,.85) 100%)"></div>
+  <div class="wm" style="position:absolute;left:0;right:0;top:1180px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:96px;color:var(--ink)" dir="ltr">ORÉVA°<div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.42em;color:var(--copper);margin-top:4px">SKIN STUDIO</div></div>
+</section>
+
+<!-- 3 · SIGNATURE: one copper ribbon, from the hand to the bottle -->
+<section class="scene" data-show="12.0,17.2" style="background:var(--cream)">
+  <svg class="stack" viewBox="0 0 1080 1920" aria-hidden="true"><path id="rib" class="rb" pathLength="1" d="M1100 220 C900 260 820 380 760 520 S560 760 420 860 S170 1020 280 1180 S760 1250 820 1400" fill="none" stroke="var(--copper)" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1"/></svg>
+  <img class="ph rp0" src="a/founder-facial-treatment.webp" alt="" style="--r:3deg;right:110px;top:300px">
+  <img class="ph rp1" src="a/packaging-set-ribbon.webp" alt="" style="--r:-3deg;left:90px;top:640px">
+  <img class="ph rp2" src="a/lineup-three-serums-podiums.webp" alt="" style="--r:2deg;right:160px;top:980px">
+  <div class="rball" style="position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F2C9A0,#B87A57 55%,#6E3F22);box-shadow:0 0 0 6px rgba(184,122,87,.18);offset-path:path('M1100 220 C900 260 820 380 760 520 S560 760 420 860 S170 1020 280 1180 S760 1250 820 1400');offset-rotate:0deg"></div>
+</section>
+
+<!-- 4 · COLOURS: three shades, three hours of the skin -->
+<section class="scene" data-show="17.0,23.2" style="background:var(--cream)"><div class="col" style="right:0px"><div class="cc0" style="position:absolute;inset:0;background:#F1D3A6">
+      <img src="a/p-dew.webp" alt="" style="position:absolute;left:0;right:0;bottom:250px;margin:auto;width:300px;height:620px;object-fit:contain">
+      <div class="ct0" style="position:absolute;top:640px;left:0;right:0;text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:76px;letter-spacing:.14em;color:#3A2E29">DEW</div>
+        <div style="font-size:30px;font-weight:500;color:#3A2E29">בוקר</div>
+        <div style="font-size:24px;color:#6B5A50;margin-top:6px">לחות שנשארת עד הערב</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.14em;color:#8F5A3C;margin-top:14px" dir="ltr">#F1D3A6</div>
+      </div></div></div><div class="col" style="right:360px"><div class="cc1" style="position:absolute;inset:0;background:#F0BFB0">
+      <img src="a/p-glow.webp" alt="" style="position:absolute;left:0;right:0;bottom:250px;margin:auto;width:300px;height:620px;object-fit:contain">
+      <div class="ct1" style="position:absolute;top:640px;left:0;right:0;text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:76px;letter-spacing:.14em;color:#3A2E29">GLOW</div>
+        <div style="font-size:30px;font-weight:500;color:#3A2E29">ערב</div>
+        <div style="font-size:24px;color:#6B5A50;margin-top:6px">זוהר שרואים במראה</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.14em;color:#8F5A3C;margin-top:14px" dir="ltr">#F0BFB0</div>
+      </div></div></div><div class="col" style="right:720px"><div class="cc2" style="position:absolute;inset:0;background:#D9B8C0">
+      <img src="a/p-calm.webp" alt="" style="position:absolute;left:0;right:0;bottom:250px;margin:auto;width:300px;height:620px;object-fit:contain">
+      <div class="ct2" style="position:absolute;top:640px;left:0;right:0;text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:76px;letter-spacing:.14em;color:#3A2E29">CALM</div>
+        <div style="font-size:30px;font-weight:500;color:#3A2E29">כשהעור מבקש</div>
+        <div style="font-size:24px;color:#6B5A50;margin-top:6px">הרגעה לעור שמגיב</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.14em;color:#8F5A3C;margin-top:14px" dir="ltr">#D9B8C0</div>
+      </div></div></div></section>
+
+<!-- 5 · THE SITE on a phone -->
+<section class="scene" data-show="23.0,29.7" style="background:linear-gradient(180deg,#EFE3D6,#F6EFE7)">
+  <div class="pin" style="position:absolute;left:270px;top:250px;width:540px;height:1110px;border-radius:64px;background:#2A211D;padding:14px;box-sizing:border-box;box-shadow:0 40px 90px rgba(58,46,41,.3)">
+    <div style="position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#fff">
+      <img class="ps" src="a/site.png" alt="" style="position:absolute;top:0;left:0;width:512px;display:block">
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:150px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;letter-spacing:.3em;color:var(--deep)" dir="ltr">HAGITANTEBI.CO.IL/OREVA</div>
+</section>
+
+<!-- 6 · THE FILM -->
+<section class="scene" data-show="29.5,35.7">
+  <div class="stack" data-seq="seq/j_%03d.jpg" data-from="1" data-to="60" data-by="1" data-start="29.5" data-step="0.1"></div>
+</section>
+
+<!-- 7 · CLOSE (holds to the last frame) -->
+<section class="scene" data-show="35.5,42" style="background:var(--cream)">
+  <div data-in="35.7" style="position:absolute;left:70px;right:70px;top:640px;text-align:center" dir="rtl">
+    <div style="font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:92px;line-height:1.15;color:var(--ink)">זה עולם מספר 24.</div>
+    <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:92px;line-height:1.15;color:var(--deep)">מה יהיה העולם שלכם?</div>
+  </div>
+  <svg class="stack" viewBox="0 0 1080 1920" aria-hidden="true"><path class="cl" pathLength="1" d="M1010 1010 C760 1040 520 980 300 1020 S120 1060 70 1050" fill="none" stroke="var(--copper)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 1"/></svg>
+  <div data-in="37.4" style="position:absolute;left:150px;right:150px;top:1130px;padding:34px 40px;background:var(--ink);color:var(--cream);border-radius:20px;text-align:center" dir="rtl">
+    <div style="font-size:50px;font-weight:600">כתבו <span style="color:var(--dew)">עולם</span> בתגובות</div>
+    <div style="font-size:32px;font-weight:300;margin-top:8px;color:#E5D9CE">ואשלח לכם את הכיוון לספר המותג שלכם</div>
+  </div>
+  <div data-in="38.2" style="position:absolute;left:0;right:0;top:1420px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.3em;color:#8B7355" dir="ltr">BRAND WORLDS STUDIO · HAGIT ANTEBI</div>
+</section>
+
+<div class="cap" data-show="3.4,6.2" data-fade="0.18" style="top:1430px"><span>כל הבקבוקים בטיפוח נראים אותו דבר,<br>אז משווים מחיר למ״ל.</span></div><div class="cap" data-show="6.2,8.4" data-fade="0.18" style="top:1430px"><span>אז לא התחלתי מהבקבוק.<br>התחלתי <b>מהידיים</b>.</span></div><div class="cap" data-show="8.4,12.0" data-fade="0.18" style="top:1430px"><span>כל מוצר בליין<br>יצא קודם <b>מהידיים שלי</b>.</span></div><div class="cap" data-show="12.0,17.0" data-fade="0.18" style="top:1430px"><span>וקו אחד מחבר הכול:<br><b>סרט נחושת</b>, מהיד עד הבקבוק.</span></div><div class="cap" data-show="17.0,23.0" data-fade="0.18" style="top:1430px"><span>שלושה גוונים,<br>לשלוש שעות של העור.</span></div><div class="cap" data-show="23.0,29.5" data-fade="0.18" style="top:1430px"><span>וזה <b>האתר</b>.</span></div><div class="cap" data-show="29.5,35.5" data-fade="0.18" style="top:1180px"><span>וזה <b>הסרט</b> שלו.</span></div>
+
+<!-- series tag, fixed -->
+<div style="position:absolute;top:150px;right:60px;z-index:40;display:flex;align-items:center;gap:14px;padding:10px 22px;background:rgba(251,247,242,.94);border-radius:999px" dir="ltr">
+  <span style="font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--deep);letter-spacing:.06em">No.24</span>
+  <span style="width:1px;height:28px;background:var(--copper)"></span>
+  <span style="font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:.2em;color:var(--ink)">ORÉVA°</span>
+</div>
+
+<!-- HAGIT · placeholder until her footage arrives (cut-out, top-left) -->
+<div id="hagit" style="position:absolute;top:150px;left:50px;width:300px;height:400px;z-index:40;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#F3DCCF,#E7C7B6);border:3px dashed var(--copper);box-sizing:border-box">
+  <svg viewBox="0 0 300 400" style="position:absolute;inset:0" aria-hidden="true"><circle cx="150" cy="150" r="62" fill="#C99A82"/><path d="M40 400 C50 280 110 240 150 240 S250 280 260 400 Z" fill="#C99A82"/></svg>
+  <div style="position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:22px;font-weight:500;color:var(--deep)" dir="rtl">חגית · צילום בהמשך</div>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(184,122,87,.18);z-index:50"><div class="prog" style="height:6px;background:var(--copper);transform-origin:right"></div></div>
+</div></div>
+<style>@keyframes prog{0.000%{transform:scaleX(0)}100.000%{transform:scaleX(1)}}
+.prog{animation-name:prog;animation-timing-function:linear}
+</style>
+<script src="reel.js"></script>
+</body></html>
