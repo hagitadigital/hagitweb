@@ -45,17 +45,17 @@ caps = [
     (6.2, 8.4, "אז לא התחלתי מהבקבוק.<br>התחלתי <b>מהידיים</b>."),
     (8.4, 12.0, "כל מוצר בליין<br>יצא קודם <b>מהידיים שלי</b>."),
     (12.0, 17.0, "וקו אחד מחבר הכול:<br><b>סרט נחושת</b>, מהיד עד הבקבוק."),
-    (17.0, 23.0, "שלושה גוונים,<br>לשלוש שעות של העור."),
+    (17.0, 23.0, "שלושה גוונים, לשלוש שעות של העור:<br><b>DEW</b> בוקר · <b>GLOW</b> ערב · <b>CALM</b> כשהעור מבקש"),
     (23.0, 29.5, "וזה <b>האתר</b>."),
     (29.5, 35.5, "וזה <b>הסרט</b> שלו.", 1180),
 ]
-cap_html = "".join(f'<div class="cap" data-show="{c[0]},{c[1]}" data-fade="0.18" style="top:{c[3] if len(c)>3 else 1430}px"><span>{c[2]}</span></div>' for c in caps)
+cap_html = "".join(f'<div class="cap" dir="rtl" data-show="{c[0]},{c[1]}" data-fade="0.18" style="top:{c[3] if len(c)>3 else 1430}px"><span>{c[2]}</span></div>' for c in caps)
 
 grid = ""
 prices = ["₪4.2", "₪3.9", "₪5.1", "₪4.6", "₪3.7", "₪4.9"]
 for i in range(6):
     x, y = 90 + (i % 3) * 310, 560 + (i // 3) * 470
-    grid += f'''<div class="gc{i} card" style="left:{x}px;top:{y}px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>{prices[i]} למ״ל</b></div></div>'''
+    grid += f'''<div class="gc{i} card" dir="rtl" style="left:{x}px;top:{y}px"><img src="a/generic-serum.jpg" alt=""><div class="pr"><span>סרום · 30 מ״ל</span><b>{prices[i]} למ״ל</b></div></div>'''
 
 swatches = [("#F1D3A6", "DEW", "בוקר", "לחות שנשארת עד הערב", "p-dew"),
             ("#F0BFB0", "GLOW", "ערב", "זוהר שרואים במראה", "p-glow"),
@@ -155,16 +155,16 @@ body{{font-family:'Heebo',sans-serif;color:var(--ink)}}
 
 <!-- 7 · CLOSE (holds to the last frame) -->
 <section class="scene" data-show="35.5,{int(D)}" style="background:var(--cream)">
-  <div data-in="35.7" style="position:absolute;left:70px;right:70px;top:640px;text-align:center" dir="rtl">
+  <div data-show="36.300000000000004,{int(D)}" data-fade="0.6" style="position:absolute;left:70px;right:70px;top:640px;text-align:center" dir="rtl">
     <div style="font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:92px;line-height:1.15;color:var(--ink)">זה עולם מספר 24.</div>
     <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:92px;line-height:1.15;color:var(--deep)">מה יהיה העולם שלכם?</div>
   </div>
   <svg class="stack" viewBox="0 0 1080 1920" aria-hidden="true"><path class="cl" pathLength="1" d="M1010 1010 C760 1040 520 980 300 1020 S120 1060 70 1050" fill="none" stroke="var(--copper)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 1"/></svg>
-  <div data-in="37.4" style="position:absolute;left:150px;right:150px;top:1130px;padding:34px 40px;background:var(--ink);color:var(--cream);border-radius:20px;text-align:center" dir="rtl">
+  <div data-show="38.0,{int(D)}" data-fade="0.6" style="position:absolute;left:150px;right:150px;top:1130px;padding:34px 40px;background:var(--ink);color:var(--cream);border-radius:20px;text-align:center" dir="rtl">
     <div style="font-size:50px;font-weight:600">כתבו <span style="color:var(--dew)">עולם</span> בתגובות</div>
     <div style="font-size:32px;font-weight:300;margin-top:8px;color:#E5D9CE">ואשלח לכם את הכיוון לספר המותג שלכם</div>
   </div>
-  <div data-in="38.2" style="position:absolute;left:0;right:0;top:1420px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.3em;color:#8B7355" dir="ltr">BRAND WORLDS STUDIO · HAGIT ANTEBI</div>
+  <div data-show="38.800000000000004,{int(D)}" data-fade="0.6" style="position:absolute;left:0;right:0;top:1420px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;letter-spacing:.3em;color:#8B7355" dir="ltr">BRAND WORLDS STUDIO · HAGIT ANTEBI</div>
 </section>
 
 {cap_html}
