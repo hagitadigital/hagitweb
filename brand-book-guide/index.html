@@ -595,7 +595,7 @@ footer a{color:var(--ink-soft)}
   var KEY='bbguide.v1';
   var data={};
   try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){data={};}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} progress();}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} progress(); track();}
 
   var fields=document.querySelectorAll('[data-key]:not(.chips)');
   fields.forEach(function(el){
@@ -634,6 +634,27 @@ footer a{color:var(--ink-soft)}
     document.getElementById('progFill').style.width=(d/7*100)+'%';
   }
   progress();
+
+  /* GA4: where people start, which chapters they fill, who finishes. Each event fires once per browser. */
+  var EVKEY='bbguide.ev', ev=null;
+  try{ev=JSON.parse(localStorage.getItem(EVKEY)||'null');}catch(e){ev=null;}
+  if(!ev){
+    /* someone who filled the page before this measurement existed is not counted again */
+    ev={start:Object.keys(data).length>0,ch:CH.filter(chDone).map(function(c){return c.n;}),done:CH.every(chDone)};
+  }
+  function send(name,params){if(window.gtag) gtag('event',name,params||{});}
+  function track(){
+    var changed=false;
+    if(!ev.start && Object.keys(data).some(function(k){return val(k);})){ev.start=true;changed=true;send('bbguide_start');}
+    CH.forEach(function(c){
+      if(ev.ch.indexOf(c.n)<0 && chDone(c)){
+        ev.ch.push(c.n);changed=true;
+        send('bbguide_chapter',{chapter:c.n,chapter_name:c.t,filled:ev.ch.length});
+      }
+    });
+    if(!ev.done && ev.ch.length===CH.length){ev.done=true;changed=true;send('bbguide_complete');}
+    if(changed){try{localStorage.setItem(EVKEY,JSON.stringify(ev));}catch(e){}}
+  }
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
