@@ -25,6 +25,15 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  /* short link from Instagram DMs: /brand-book-guide/?ig becomes the full campaign address before GA4 reads it */
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('ig')) {
+      q.delete('ig');
+      q.set('utm_source', 'instagram'); q.set('utm_medium', 'dm'); q.set('utm_campaign', 'bbguide');
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    }
+  } catch (e) {}
   if (/(^|\.)hagitantebi\.co\.il$/.test(location.hostname) && !navigator.webdriver) gtag('config', 'G-30WB1J2R2T'); /* ga4-live-guard */
 </script>
 
