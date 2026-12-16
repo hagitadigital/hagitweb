@@ -1,6 +1,7 @@
 # Reel: six worlds, one seat (Dec 2026)
 
 `reel-worlds-hagit.mp4` 1080×1920, 32s, 30fps, music: bouncy.mp3 (from 2026-12-meet-hagit).
+`reel-worlds-hagit-4x5.mp4` 1080×1350 feed version (`F45=1 node src/render.js out.mp4`: same page, stage scaled .76).
 Hagit's miniature figure sits on the top edge of a device; world and device change every 4s:
 ONE OF ONE (phone) · RUE (laptop) · VELUNE (tablet) · BOL (phone) · PARDON ME (laptop) · MIEL (phone), then CTA (she presses the comment-keyword pill).
 

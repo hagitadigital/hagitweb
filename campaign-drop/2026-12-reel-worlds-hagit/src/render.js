@@ -1,5 +1,5 @@
 // node render.js out.mp4 | node render.js prefix 0,3,...
-const {chromium}=require('playwright'); const {spawn}=require('child_process'); const path=require('path');
+const {chromium}=require('playwright'); const F45=process.env.F45==='1'; const VH=F45?1350:1920; const {spawn}=require('child_process'); const path=require('path');
 const R=__dirname, C='/tmp/claude-0/s/625403941794/scratchpad/story/caps/';
 const [,,out,prev]=process.argv; const FPS=30, END=32, N=END*FPS;
 const pad=n=>String(n).padStart(4,'0'), cl=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -20,8 +20,9 @@ function src(i){
   return o;
 }
 (async()=>{
-  const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
+  const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:VH},deviceScaleFactor:1});
   await p.goto('file://'+R+'/reel.html',{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready);
+  if(F45) await p.addStyleTag({content:'html,body{height:1350px!important;background:radial-gradient(120% 80% at 50% 58%,#F7F1E5 0%,#F2EBDC 55%,#E7DEC9 100%)!important}#stage{background:none!important;width:1080px;height:1920px;transform:translate(130px,-110px) scale(.76);transform-origin:0 0}'});
   const times=prev?prev.split(',').map(Number):null; let ff=null;
   if(!times){ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate','30','-i','-','-ss','0','-i',R+'/bouncy.mp3','-map','0:v','-map','1:a','-af',`afade=t=in:d=0.3,afade=t=out:st=${END-1.6}:d=1.6`,'-t',String(END),'-c:v','libx264','-preset','slow','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out]);ff.stderr.pipe(process.stderr);}
   const idx=times?times.map(s=>Math.round(s*FPS)):[...Array(N).keys()];
