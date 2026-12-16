@@ -1,0 +1,34 @@
+// node render.js out.mp4 | node render.js prefix 0,3,...
+const {chromium}=require('playwright'); const {spawn}=require('child_process'); const path=require('path');
+const R=__dirname, C='/tmp/claude-0/s/625403941794/scratchpad/story/caps/';
+const [,,out,prev]=process.argv; const FPS=30, END=32, N=END*FPS;
+const pad=n=>String(n).padStart(4,'0'), cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+function src(i){
+  const t=i/FPS, o={};
+  // sitting Hagit: ping-pong 151 frames
+  const L=151, k=i%(2*L-2), j=k<L?k:2*L-2-k; o.hag='file://'+R+'/cut/1d7f/'+pad(j+1)+'.png';
+  const ph=(d,a)=>'file://'+R+'/ph/'+d+'/'+pad(cl(Math.round((t-a)*FPS)+1,1,d==='oo'?180:120))+'.jpg';
+  const cp=(d,a)=>'file://'+C+'r3-'+d+'/'+pad(cl(Math.round((t-a)*FPS)+15,0,149))+'.jpg';
+  if(t<6.6) o.sP=ph('oo',0);
+  if(t>=5.4&&t<10.6) o.sL=cp('rue',6);
+  if(t>=9.4&&t<14.6) o.sT=cp('velune',10);
+  if(t>=13.4&&t<18.6) o.sP=ph('bol',14);
+  if(t>=17.4&&t<22.6) o.sL=cp('pm',18);
+  if(t>=21.4) o.sP=ph('miel',22);
+  const ci=cl(Math.round(30+(t-26.3)*FPS),0,150); o.stand='file://'+R+'/cut/07f5/'+pad(ci+1)+'.png';
+  o.press=(ci>=62&&ci<=113)?Math.min(1,(ci-62)/4,(113-ci)/4):0;
+  return o;
+}
+(async()=>{
+  const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
+  await p.goto('file://'+R+'/reel.html',{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready);
+  const times=prev?prev.split(',').map(Number):null; let ff=null;
+  if(!times){ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate','30','-i','-','-ss','0','-i',R+'/bouncy.mp3','-map','0:v','-map','1:a','-af',`afade=t=in:d=0.3,afade=t=out:st=${END-1.6}:d=1.6`,'-t',String(END),'-c:v','libx264','-preset','slow','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out]);ff.stderr.pipe(process.stderr);}
+  const idx=times?times.map(s=>Math.round(s*FPS)):[...Array(N).keys()];
+  for(const i of idx){ const s=src(i);
+    await p.evaluate(async([t,s])=>{await window.render(t,s);},[i/FPS,s]);
+    if(times){await p.screenshot({path:`${out}-${(i/FPS).toFixed(2)}.png`});continue;}
+    const buf=await p.screenshot({type:'jpeg',quality:95}); if(!ff.stdin.write(buf)) await new Promise(r=>ff.stdin.once('drain',r)); }
+  if(ff){ff.stdin.end(); await new Promise(r=>ff.on('close',r));}
+  await b.close(); console.log('done',out);
+})();
