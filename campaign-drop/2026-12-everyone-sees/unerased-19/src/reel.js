@@ -22,14 +22,14 @@
     const d = el.dataset, from = +d.from, to = +d.to, by = +(d.by || 1), start = +d.start, step = +d.step;
     const pad = (s, i) => s.replace(/%0(\d)d/, (_, w) => String(i).padStart(+w, '0'));
     const style = `position:absolute;inset:0;width:100%;height:100%;object-fit:${d.fit || 'cover'};object-position:${d.pos || '50% 50%'};display:block`;
-    const base = document.createElement('img'); base.src = pad(d.seq, from); base.alt = ''; base.style.cssText = style; el.appendChild(base);
+    const base = document.createElement('img'); base.src = pad(d.seq, from); base.alt = ''; base.decoding = 'sync'; base.style.cssText = style; el.appendChild(base);
     let i = 0, last = from;
     for (let f = from; f <= to; f += by, i++) {
-      const im = document.createElement('img'); im.src = pad(d.seq, f); im.alt = ''; im.className = 'bf';
+      const im = document.createElement('img'); im.src = pad(d.seq, f); im.alt = ''; im.decoding = 'sync'; im.className = 'bf';
       im.style.cssText = style + `;animation-delay:${(start + i * step).toFixed(3)}s`; el.appendChild(im); last = f;
     }
     const hold = document.createElement('img'), k = 'hold' + (n++), th = start + i * step;
-    hold.src = pad(d.seq, last); hold.alt = ''; hold.style.cssText = style + `;animation-name:${k};animation-timing-function:linear`;
+    hold.src = pad(d.seq, last); hold.alt = ''; hold.decoding = 'sync'; hold.style.cssText = style + `;animation-name:${k};animation-timing-function:linear`;
     css.push(`@keyframes ${k}{0%,${P(th - .05)}{opacity:0}${P(th)},100%{opacity:1}}`); el.appendChild(hold);
   });
   const s = document.createElement('style'); s.textContent = css.join('\n'); document.head.appendChild(s);
