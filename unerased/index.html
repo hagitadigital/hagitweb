@@ -337,6 +337,15 @@ button{font:inherit;color:inherit}
 .sign .he{font-family:var(--he-serif);font-size:clamp(18px,2vw,24px);color:var(--gold-2);margin-top:10px;display:block}
 
 /* ---------- studio note / cta / neighbours / footer ---------- */
+/* ---------- street: the world outside the screen ---------- */
+.street{background:var(--blush);padding:clamp(70px,10vw,120px) clamp(16px,5vw,64px)}
+.street .head{max-width:680px;margin-bottom:clamp(30px,5vw,52px)}
+.street .tag{font-family:var(--sans);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum);font-weight:500}
+.street .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
+.street figure img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:var(--blush-2)}
+.street figcaption{margin-top:10px;font-size:14.5px;color:var(--plum)}
+.street .fine{margin-top:clamp(24px,4vw,36px);font-size:14px;color:var(--plum)}
+@media(max-width:860px){.street .grid{grid-template-columns:repeat(2,1fr)}}
 .studio-note{background:#fff;padding:clamp(70px,10vw,120px) clamp(16px,5vw,64px);border-top:1px solid var(--line)}
 .studio-note .inner{max-width:820px;margin:0 auto}
 .studio-note .tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;direction:ltr}
@@ -640,6 +649,28 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </section>
 </main>
+
+<!-- ======================= STREET · the world outside the screen ======================= -->
+<section class="street" id="street" aria-labelledby="streetH">
+  <div class="wrap">
+    <div class="head">
+      <p class="tag"><span class="ltr">In the street</span> · העולם יוצא מהמסך</p>
+      <h2 class="h2" id="streetH">אותו מחק,<br>גם ברחוב.</h2>
+      <p class="lead">עולם מותג לא נגמר באתר. כך <span class="ltr">UNERASED°</span> נראה ברחוב ובבית: שלט, חלון ראווה, שקית, מארז על סף הדלת, שידה בחדר השינה. החלטה אחת חוזרת בכולם: השרוול הדו־צבעי של המחק, קרם ופס צבע אחד.</p>
+    </div>
+    <div class="grid">
+      <figure><img src="assets/street/shopfront.webp" width="720" height="1280" loading="lazy" decoding="async" alt="חזית בוטיק הבושם UNERASED בבניין באוהאוס בתל אביב: חזית ורודה בהירה, אותיות זהב וחמישה בקבוקים בחלון"><figcaption>החזית</figcaption></figure>
+      <figure><img src="assets/street/blade-sign.webp" width="720" height="1280" loading="lazy" decoding="async" alt="שלט תלוי של UNERASED בצורת מחק: שני שלישים קרם עם שם המותג ושליש ורוד"><figcaption>השלט</figcaption></figure>
+      <figure><img src="assets/street/window.webp" width="720" height="1280" loading="lazy" decoding="async" alt="חלון הראווה של UNERASED: חמישה בקבוקי בושם בחמישה צבעי פסטל על אבן טרוורטין, ומחק תואם לפני כל בקבוק"><figcaption>חלון הראווה</figcaption></figure>
+      <figure><img src="assets/street/bag-walking.webp" width="720" height="1280" loading="lazy" decoding="async" alt="שקית נייר של UNERASED בשני צבעים כמו שרוול המחק, קרם ופס סגול בתחתית, ביד של לקוחה ברחוב"><figcaption>השקית</figcaption></figure>
+      <figure><img src="assets/street/doorstep-box.webp" width="720" height="1280" loading="lazy" decoding="async" alt="מארז קרם של UNERASED עם פס אפרסק בקצה, על שטיח הכניסה לדירה"><figcaption>המארז על סף הדלת</figcaption></figure>
+      <figure><img src="assets/street/unboxing.webp" width="720" height="1280" loading="lazy" decoding="async" alt="ידיים פותחות מארז UNERASED על מיטה: מחק ריחני ובקבוק בושם ורוד בשתי גומחות"><figcaption>הפתיחה</figcaption></figure>
+      <figure><img src="assets/street/dresser.webp" width="720" height="1280" loading="lazy" decoding="async" alt="בקבוק בושם סגול של UNERASED והמחק שלו על שידת עץ בחדר שינה, ליד מברשת שיער, תכשיטים ותמונת ילדות"><figcaption>על השידה בבית</figcaption></figure>
+      <figure><img src="assets/street/poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="כרזת רחוב של UNERASED במסגרת זהב: מחק ירוק ובקבוק בושם ירוק על רקע ורוד בהיר"><figcaption>הכרזה</figcaption></figure>
+    </div>
+    <p class="fine"><span class="ltr">UNERASED°</span> הוא מותג קונספט בדיוני. התמונות הן הדמיות AI, והבוטיק ברחוב לא קיים.</p>
+  </div>
+</section>
 
 <!-- ======================= STUDIO NOTE ======================= -->
 <section class="studio-note" id="studio-note">
