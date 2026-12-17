@@ -430,6 +430,198 @@ footer.studio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
 .bws-legal{background:var(--nuit);color:var(--stone-3);text-align:center;font-size:12.5px;padding:0 20px 90px;font-weight:400}
 .bws-legal a,footer.studio a{color:inherit}
 
+/* ---------- 09 the campaign: four ads, four places ---------- */
+.affiche,.tochnit{position:relative;overflow:hidden;padding-block:clamp(60px,7vw,110px)}
+.affiche{background:linear-gradient(to bottom,#493873,#3A2D66)}
+.affiche > :not(.ghost){position:relative;z-index:1}
+.affiche .head{max-width:780px}
+.fmt{justify-content:flex-start;margin-top:30px}
+.fmt small{display:inline-block;margin-inline-start:7px;font-family:var(--num);font-size:12px;opacity:.65;direction:ltr}
+.ads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(24px,3vw,40px);align-items:start}
+.ads[data-f="fence"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ads.sw .ad{animation:capIn .55s var(--ease) both}
+.ads.sw .ad:nth-child(2){animation-delay:.06s}.ads.sw .ad:nth-child(3){animation-delay:.12s}.ads.sw .ad:nth-child(4){animation-delay:.18s}
+.ads-note{margin-top:22px;font-size:15px;color:var(--stone-2)}
+.ads-note b{color:var(--stone)}
+
+.ad{position:relative;container-type:inline-size;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--nuit);color:var(--stone);box-shadow:0 24px 60px rgba(14,12,32,.45)}
+.ad.light,.ads[data-f="letter"] .ad--key .vis{background:radial-gradient(120% 90% at 62% 26%,#FCF8F2 0%,#EFE6D8 55%,#E0D0B8 100%);color:var(--ink)}
+.vis{position:absolute;inset:0;container-type:size;overflow:hidden}
+.vis > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .copy{position:absolute;inset:auto 0 0 0;z-index:3;padding:0 7cqw 7cqw}
+.ad:not(.light) .copy{padding-top:28cqw;background:linear-gradient(to top,rgba(20,18,42,.95) 0%,rgba(20,18,42,.8) 45%,rgba(20,18,42,0))}
+.ad .brand{display:inline-flex;margin-bottom:3.4cqw;font-size:3.4cqw;letter-spacing:.12em;border-width:max(1px,.3cqw);border-radius:1.5cqw}
+.ad .brand i{font-style:normal;color:var(--apricot)}
+.ad.light .brand i{color:var(--rose)}
+.ad h3{font-family:var(--serif);font-weight:400;font-size:8.6cqw;line-height:1.08}
+.ad h3 em{font-style:normal;color:var(--peach)}
+.ad.light h3 em{color:var(--mauve)}
+.ad .sub{margin-top:2.6cqw;font-size:3.7cqw;line-height:1.45;opacity:.85}
+.ad .act{display:inline-flex;align-items:center;gap:2cqw;margin-top:3.8cqw;padding-bottom:.6cqw;font-size:3.5cqw;font-weight:500;border-bottom:max(1px,.35cqw) solid var(--apricot)}
+.ad .act span{font-family:var(--num)}
+.ad .to,.ad .body,.ad .sign,.ad .lh,.ad .board,.ad .sui{display:none}
+
+/* the key: steel, brass and a soft shadow on stone */
+.ad--key .vis{inset:0 0 36% 0;display:grid;place-items:center}
+.keyart{width:100%;height:100%;padding:4cqmin}
+.keyart text,.pinmark text,.mirror text{font-variation-settings:'opsz' 10}
+
+/* the mirror: the windshield shows 2029, the mirror keeps 1964 */
+.ad--mirror .vis > img{object-position:50% 72%}
+.ad--mirror .roof{position:absolute;inset:0 0 auto 0;height:16cqh;z-index:1;background:linear-gradient(#07060e 35%,rgba(7,6,14,0))}
+.ad--mirror .vis::after{content:"";position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 14cqmin 2cqmin rgba(5,4,12,.72);pointer-events:none}
+.ad--mirror .dash{position:absolute;inset:auto -10% 0 -10%;height:13cqh;z-index:1;border-radius:50% 50% 0 0/36% 36% 0 0;background:linear-gradient(#2a2832,#0b0a10 60%);box-shadow:0 -1px 0 rgba(255,255,255,.1)}
+.mirror{position:absolute;top:0;left:50%;z-index:2;width:84cqmin;transform:translateX(-50%);filter:drop-shadow(0 2cqmin 3cqmin rgba(0,0,0,.55))}
+
+/* the lens: drag it, and 2029 shows through */
+.ad--lens .vis{--lx:58%;--ly:36%;--r:23cqmin;cursor:grab;touch-action:pan-y;user-select:none}
+.ad--lens .vis:active{cursor:grabbing}
+.ad--lens .vis:focus-visible{outline:2px solid var(--apricot);outline-offset:-4px}
+.ad--lens .new{clip-path:circle(calc(var(--r) / 1.14) at var(--lx) var(--ly));transform:scale(1.14);transform-origin:var(--lx) var(--ly)}
+.lens{position:absolute;z-index:2;left:calc(var(--lx) - var(--r) * 1.2);top:calc(var(--ly) - var(--r) * 1.2);width:calc(var(--r) * 4);height:calc(var(--r) * 4);pointer-events:none;filter:drop-shadow(0 1.6cqmin 2cqmin rgba(10,8,24,.5))}
+
+/* the pin: the plate itself, over the street at dusk */
+.ad--pin .vis{--px:30%;--py:36%}
+.ad--pin .vis > img{object-position:18% 50%}
+.pinmark{position:absolute;z-index:2;left:var(--px);top:var(--py);width:25cqmin;transform:translate(-50%,-100%);animation:adBob 3.2s ease-in-out infinite;filter:drop-shadow(0 2cqmin 2cqmin rgba(10,8,24,.45))}
+.pinshadow{position:absolute;z-index:1;left:var(--px);top:var(--py);width:13cqmin;height:3.6cqmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(10,8,24,.6),rgba(10,8,24,0) 70%);animation:adShade 3.2s ease-in-out infinite}
+.pinpulse{position:absolute;z-index:1;left:var(--px);top:var(--py);width:30cqmin;height:10cqmin;margin:-5cqmin 0 0 -15cqmin;border:max(1px,.45cqmin) solid var(--peach);border-radius:50%;animation:adRing 2.8s ease-out infinite}
+@keyframes adBob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 3cqmin))}}
+@keyframes adShade{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-50%) scale(.72);opacity:.6}}
+@keyframes adRing{from{transform:scale(.15);opacity:1}to{transform:scale(1);opacity:0}}
+
+/* format: story */
+.ads[data-f="story"] .ad{aspect-ratio:9/16;border-radius:14px}
+.ads[data-f="story"] .sui{display:block;position:absolute;inset:0 0 auto 0;z-index:4;padding:3.4cqw 4cqw 12cqw;background:linear-gradient(rgba(8,7,18,.55),rgba(8,7,18,0));color:#fff}
+.ads[data-f="story"] .ad.light .sui{background:none;color:var(--ink)}
+.sui .bars{display:flex;gap:1.2cqw}
+.sui .bars i{position:relative;flex:1;height:.8cqw;border-radius:1cqw;overflow:hidden;background:rgba(255,255,255,.38)}
+.ad.light .sui .bars i{background:rgba(26,23,48,.18)}
+.sui .bars i:first-child{background:currentColor}
+.sui .bars i:nth-child(2)::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:right;animation:adBar 5s linear infinite}
+@keyframes adBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sui .acc{display:flex;align-items:center;gap:2.4cqw;margin-top:3.2cqw;font-size:3.8cqw;font-weight:500}
+.sui .acc em{font-style:normal;font-weight:300;opacity:.8}
+.sui .av{display:grid;place-items:center;width:8.4cqw;height:8.4cqw;border-radius:50%;background:var(--nuit);color:var(--stone);border:max(1px,.35cqw) solid var(--apricot);font-family:var(--num);font-size:3cqw}
+.ads[data-f="story"] .copy{padding-bottom:25cqw}
+.ads[data-f="story"] .copy .brand{display:none}
+.ads[data-f="story"] .ad h3{font-size:10.4cqw}
+.ads[data-f="story"] .ad .sub{font-size:4.4cqw}
+.ads[data-f="story"] .ad .act{position:absolute;left:7cqw;right:7cqw;bottom:7cqw;justify-content:center;margin:0;padding:3.4cqw 0;border:0;border-radius:999px;background:var(--stone);color:var(--ink);font-size:4.2cqw}
+.ads[data-f="story"] .ad.light .cta{background:var(--ink);color:var(--stone)}
+.ads[data-f="story"] .ad--key .vis{inset:16% 0 40% 0}
+.ads[data-f="story"] .ad--pin .vis{--px:46%;--py:34%}
+.ads[data-f="story"] .ad--lens .vis{--ly:38%;--lx:50%}
+
+/* format: the site fence */
+.ads[data-f="fence"] .ad{aspect-ratio:2.6/1;border-radius:2px;background:var(--indigo)}
+.ads[data-f="fence"] .ad.light{background:radial-gradient(120% 120% at 30% 30%,#FCF8F2,#EFE6D8 60%,#E0D0B8)}
+.ads[data-f="fence"] .vis{inset:0 auto 17% 0;width:52%}
+.ads[data-f="fence"] .ad .copy{inset:0 0 17% auto;width:48%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:3cqw 4cqw;background:none}
+.ads[data-f="fence"] .ad .brand{margin-bottom:1.6cqw;font-size:1.9cqw;border-width:max(1px,.15cqw);border-radius:.7cqw}
+.ads[data-f="fence"] .ad h3{font-size:4.5cqw}
+.ads[data-f="fence"] .ad .sub{margin-top:1.3cqw;font-size:1.75cqw}
+.ads[data-f="fence"] .ad .act{margin-top:2cqw;font-size:1.7cqw;gap:1cqw;border-bottom-width:max(1px,.18cqw)}
+.ads[data-f="fence"] .ad--key .vis{inset:0 auto 17% 0;padding:1cqw}
+.ads[data-f="fence"] .ad--mirror .vis > img{object-position:50% 60%}
+.ads[data-f="fence"] .board{position:absolute;inset:auto 0 0 0;z-index:3;display:flex;align-items:center;gap:1.6cqw;height:17%;padding:0 3cqw;background:var(--stone);color:var(--ink);font-size:1.75cqw;font-weight:400;white-space:nowrap}
+.ads[data-f="fence"] .ad.light .board{background:var(--ink);color:var(--stone)}
+.board .plate{font-size:2cqw;border-width:max(1px,.15cqw);border-radius:.6cqw}
+.board .sep{opacity:.4}
+.board .dev{margin-inline-start:auto;font-family:var(--num);letter-spacing:.12em}
+.ads[data-f="fence"] .ad::after{content:"";position:absolute;inset:1.2cqw;z-index:5;pointer-events:none;
+  background:radial-gradient(circle,#e0d9cc 0 30%,#6e685f 48%,transparent 56%) 0 0/1.3cqw 1.3cqw no-repeat,radial-gradient(circle,#e0d9cc 0 30%,#6e685f 48%,transparent 56%) 100% 0/1.3cqw 1.3cqw no-repeat,
+  radial-gradient(circle,#e0d9cc 0 30%,#6e685f 48%,transparent 56%) 0 100%/1.3cqw 1.3cqw no-repeat,radial-gradient(circle,#e0d9cc 0 30%,#6e685f 48%,transparent 56%) 100% 100%/1.3cqw 1.3cqw no-repeat}
+
+/* format: the letter to the residents */
+.ads[data-f="letter"] .ad,.ads[data-f="letter"] .ad.light{aspect-ratio:1/1.414;border-radius:2px;background:linear-gradient(#FBF7F0,#F3ECE1);color:var(--ink)}
+.ads[data-f="letter"] .vis,.ads[data-f="letter"] .ad--key .vis{inset:15% 9% auto 9%;height:31%;border-radius:1cqw}
+.ads[data-f="letter"] .lh{display:flex;justify-content:space-between;align-items:center;position:absolute;inset:6cqw 9cqw auto 9cqw;padding-bottom:2.4cqw;border-bottom:max(1px,.2cqw) solid rgba(26,23,48,.2)}
+.ads[data-f="letter"] .lh .brand{margin:0;font-size:3.2cqw}
+.ads[data-f="letter"] .lh .brand i{color:var(--rose)}
+.ads[data-f="letter"] .date{font-size:2.5cqw;color:var(--ink-2)}
+.ads[data-f="letter"] .ad .copy{inset:50% 0 0 0;padding:0 9cqw;background:none;color:var(--ink)}
+.ads[data-f="letter"] .ad .copy .brand,.ads[data-f="letter"] .ad .sub,.ads[data-f="letter"] .ad .act{display:none}
+.ads[data-f="letter"] .ad .to{display:block;font-size:2.8cqw;font-weight:500}
+.ads[data-f="letter"] .ad h3{margin-top:1.4cqw;font-size:5.6cqw}
+.ads[data-f="letter"] .ad h3 em{color:var(--mauve)}
+.ads[data-f="letter"] .ad .body{display:block;margin-top:2cqw;font-size:2.75cqw;line-height:1.55;color:var(--ink-2)}
+.ads[data-f="letter"] .ad .sign{display:flex;justify-content:space-between;align-items:flex-end;position:absolute;inset:auto 9cqw 6cqw 9cqw;padding-top:2cqw;border-top:max(1px,.2cqw) solid rgba(26,23,48,.2);font-size:2.5cqw;color:var(--ink-2)}
+.ad .sign i{font-family:var(--num);font-style:italic;font-size:5cqw;line-height:1;color:var(--ink);direction:ltr}
+.ads[data-f="letter"] .ad--mirror .vis > img{object-position:50% 62%}
+.ads[data-f="letter"] .ad--pin .vis{--px:26%;--py:40%}
+
+/* ---------- 10 the plan: lines first, then a home ---------- */
+.tochnit{background:linear-gradient(to bottom,#3A2D66,#493873)}
+.tochnit .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:0 clamp(28px,4vw,64px);align-items:start}
+.tochnit .head{grid-column:1;grid-row:1}
+.tochnit .side{grid-column:1;grid-row:2}
+.stage3d{grid-column:2;grid-row:1/3;align-self:center;position:relative;height:clamp(440px,46vw,640px);perspective:1500px;perspective-origin:50% 25%}
+.stage3d::before{content:"";position:absolute;inset:12% 8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,169,119,calc(.06 + var(--t) * .2)),rgba(242,169,119,0));pointer-events:none}
+.stage3d .apt{position:absolute;inset:auto auto 4px 0;font-size:15px;color:var(--stone-2);direction:rtl}
+.scaler{position:absolute;inset:0;transform-style:preserve-3d;transform:scale(var(--s,1))}
+.floor{position:absolute;left:50%;top:50%;width:600px;height:492px;margin:-246px 0 0 -300px;transform-style:preserve-3d;
+  transform:translateY(calc(var(--t) * 26px)) rotateX(calc(var(--t) * 52deg)) rotateZ(calc(var(--t) * -36deg))}
+.floor svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.floor .paper{opacity:calc(1 - var(--t))}
+.floor .finish{opacity:var(--t)}
+.floor .lbl{opacity:calc(1 - var(--t) * 1.6)}
+.floor .hl{fill:var(--apricot);opacity:0;transition:opacity .5s var(--ease)}
+.floor .hl.on{opacity:.34}
+.bx{position:absolute;transform-style:preserve-3d}
+.bx > i{position:absolute;display:block;background:linear-gradient(rgba(26,23,48,var(--o)),rgba(26,23,48,var(--o))),var(--c)}
+.bx > .t{--o:0;inset:0}
+.bx > .n{--o:.05}.bx > .s{--o:.24}.bx > .w{--o:.15}.bx > .e{--o:.02}
+.bx.wall{--c:#EFE6D8}
+.bx.wall > .t{background:color-mix(in srgb,#F7F1E7 calc(var(--t) * 100%),#1A1730)}
+.bx.glass{--c:rgba(247,201,163,.2)}
+.bx.glass > i{box-shadow:inset 0 0 0 1px rgba(255,236,214,.6)}
+.bx.glass > .t{background:color-mix(in srgb,rgba(247,201,163,.35) calc(var(--t) * 100%),#4A4563)}
+.bx.f > .t{background:color-mix(in srgb,var(--c) calc(var(--t) * 100%),transparent);box-shadow:inset 0 0 0 1px rgba(26,23,48,calc(.5 - var(--t) * .5))}
+.bx.wood{--c:#B98A5E}.bx.bed{--c:#F1EBE1}.bx.pillow{--c:#FFFFFF}.bx.fabric{--c:#7A6A9A}.bx.stonef{--c:#D8CDBD}.bx.white{--c:#F4F1EC}.bx.dark{--c:#1E1B2E}.bx.plant{--c:#5E8A5F}.bx.rose{--c:#A8718F}
+.lift{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
+.lift .go{background:none;border:0;border-bottom:1.5px solid var(--apricot);border-radius:0;color:var(--stone);font-family:var(--sans);cursor:pointer;padding:0 0 6px}
+.slide{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--stone-2)}
+.slide input{width:150px;accent-color:var(--apricot);cursor:pointer}
+.prooms{list-style:none;margin-top:30px;border-top:1px solid var(--hair)}
+.prooms button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--hair);color:var(--stone-2);font:400 16.5px/1.3 var(--sans);text-align:right;cursor:pointer;transition:color .25s}
+.prooms button:hover{color:var(--stone)}
+.prooms button span{font-size:13px}
+.prooms button b{font-family:var(--num);font-weight:500;font-size:21px;color:var(--stone);margin-inline-end:4px}
+.prooms button[aria-pressed="true"]{color:var(--peach)}
+.prooms button[aria-pressed="true"] b{color:var(--peach)}
+.peek{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin-top:20px;min-height:100px}
+.peek img{width:132px;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.peek img[hidden]{display:none}
+.peek:has(img[hidden]){grid-template-columns:1fr}
+.peek p{font-size:15.5px;line-height:1.6;color:var(--stone-2)}
+.peek.sw > *{animation:capIn .5s var(--ease)}
+
+@media (max-width:1000px){
+  .ads,.ads[data-f="letter"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ads[data-f="fence"]{grid-template-columns:1fr}
+  .tochnit .wrap{grid-template-columns:1fr}
+  .tochnit .head,.tochnit .side,.stage3d{grid-column:1;grid-row:auto}
+  .stage3d{height:clamp(340px,82vw,600px);margin-top:20px}
+}
+@media (max-width:720px){
+  .ads{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * clamp(20px,4.5vw,64px));padding:4px clamp(20px,4.5vw,64px) 24px}
+  .ads::-webkit-scrollbar{display:none}
+  .ad{flex:none;width:78vw;scroll-snap-align:center}
+  .ads[data-f="story"] .ad{width:64vw}
+  .ads[data-f="fence"] .ad{width:92vw}
+  .ads[data-f="letter"] .ad{width:84vw}
+  .fmt button small{display:none}
+  .slide input{width:120px}
+  .peek{grid-template-columns:100px 1fr}
+  .peek img{width:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pinmark,.pinshadow,.pinpulse,.sui .bars i::after{animation:none}
+  .pinpulse{opacity:0}
+  .ads.sw .ad,.peek.sw > *{animation:none}
+}
+
 @media (max-width:1000px){
   .nav ul{display:none}
   .renew .wrap,.pacte .wrap,.maison .wrap,.card,.quartier .cols,.demain .cols{grid-template-columns:1fr}
@@ -521,6 +713,7 @@ footer.studio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
       <li><a href="#quartier">השכונה</a></li>
       <li><a href="#pacte">ההתחייבות</a></li>
       <li><a href="#dedans">בפנים</a></li>
+      <li><a href="#affiche">הפרסום</a></li>
     </ul>
   </nav>
   <a class="go" href="#parlons">לתיאום פגישה <span aria-hidden="true">←</span></a>
@@ -836,12 +1029,247 @@ footer.studio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
   </div>
 </section>
 
-<!-- 09 · the house -->
+<!-- 09 · the campaign -->
+<section class="affiche" id="affiche" aria-labelledby="afficheTitle">
+  <p class="ghost" lang="en" aria-hidden="true">Same address.<br>Everywhere.</p>
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kick"><span class="plate">09</span>הפרסום<i>Campaign</i></p>
+      <h2 class="t" id="afficheTitle">ארבעה רעיונות.<br><em>כתובת אחת.</em></h2>
+      <p class="lede">מפתח, מראה, עדשה וסיכה. כל מודעה מספרת את אותה הבטחה, ובכל אחת הכתובת היא הגיבורה. בחרו איפה היא תופיע: בפיד, בסטורי, על גדר האתר או בתיבת הדואר של הדיירים.</p>
+    </div>
+    <div class="rooms fmt rv" id="fmt" role="tablist" aria-label="איפה המודעה מופיעה" style="--d:.08s">
+      <button type="button" role="tab" id="fmtT0" aria-controls="ads" aria-selected="true" data-f="feed">פוסט בפיד<small>4:5</small></button>
+      <button type="button" role="tab" id="fmtT1" aria-controls="ads" aria-selected="false" data-f="story">סטורי<small>9:16</small></button>
+      <button type="button" role="tab" id="fmtT2" aria-controls="ads" aria-selected="false" data-f="fence">גדר האתר</button>
+      <button type="button" role="tab" id="fmtT3" aria-controls="ads" aria-selected="false" data-f="letter">מכתב לדיירים</button>
+    </div>
+
+    <div class="ads rv" id="ads" data-f="feed" role="tabpanel" aria-labelledby="fmtT0" style="--d:.14s">
+
+      <!-- the key -->
+      <article class="ad ad--key light" aria-label="מודעה: המפתח">
+        <div class="vis">
+          <svg class="keyart" viewBox="0 0 400 330" role="img" aria-label="צרור מפתחות: מפתח כסוף ושלט פליז חרוט עם המספר 14">
+            <defs>
+              <linearGradient id="kSteel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7b8187"/><stop offset=".17" stop-color="#e8eaed"/><stop offset=".33" stop-color="#a9aeb4"/>
+                <stop offset=".52" stop-color="#f8f9fa"/><stop offset=".7" stop-color="#959ba1"/><stop offset=".86" stop-color="#d6d9dc"/><stop offset="1" stop-color="#686d73"/>
+              </linearGradient>
+              <linearGradient id="kSteelV" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f4f5f6"/><stop offset=".3" stop-color="#9da2a8"/><stop offset=".55" stop-color="#eceef0"/><stop offset=".8" stop-color="#80868c"/><stop offset="1" stop-color="#c9ccd0"/>
+              </linearGradient>
+              <linearGradient id="kBrass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8a6a35"/><stop offset=".2" stop-color="#f1d79f"/><stop offset=".42" stop-color="#b98d4c"/>
+                <stop offset=".6" stop-color="#f6e2b4"/><stop offset=".82" stop-color="#a97c3e"/><stop offset="1" stop-color="#76572a"/>
+              </linearGradient>
+              <linearGradient id="kRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6f7f8"/><stop offset=".25" stop-color="#868b91"/><stop offset=".5" stop-color="#eff1f3"/><stop offset=".75" stop-color="#6c7177"/><stop offset="1" stop-color="#d3d6d9"/>
+              </linearGradient>
+              <filter id="kShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="7" dy="13" stdDeviation="7" flood-color="#1A1730" flood-opacity=".3"/></filter>
+              <filter id="kBrush" x="0" y="0" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency=".012 .9" numOctaves="2" seed="4" result="n"/>
+                <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .7 0 0 0 -.3" result="w"/>
+                <feComposite in="w" in2="SourceGraphic" operator="in" result="s"/>
+                <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge>
+              </filter>
+            </defs>
+            <g filter="url(#kShadow)">
+              <!-- the key -->
+              <g transform="translate(178.6 117.7) rotate(30)">
+                <path d="M-14,72 L16,72 L16,86 L9,94 L16,104 L16,114 L7,124 L16,136 L11,146 L16,156 L8,166 L16,178 L16,192 L3,214 L-6,214 L-14,204 Z" fill="url(#kSteel)" stroke="#5d6268" stroke-width=".8" filter="url(#kBrush)"/>
+                <path d="M-6,80 V202" stroke="#666b71" stroke-width="3"/>
+                <path d="M-3.6,80 V200" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/>
+                <path d="M7,82 V184" stroke="#8a8f95" stroke-width="1.4"/>
+                <path d="M-17,62 H17 V73 H-17 Z" fill="url(#kSteelV)" stroke="#5d6268" stroke-width=".8"/>
+                <path fill-rule="evenodd" d="M-36,8 C-36,-22 36,-22 36,8 L36,40 C36,54 24,62 12,62 L-12,62 C-24,62 -36,54 -36,40 Z M-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z" fill="url(#kSteelV)" stroke="#5d6268" stroke-width=".8" filter="url(#kBrush)"/>
+                <path d="M-31,10 C-31,-15 31,-15 31,10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>
+                <text x="0" y="45.8" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="12.5" letter-spacing="1.5" fill="#fff" fill-opacity=".7">RUE°</text>
+                <text x="0" y="45" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="12.5" letter-spacing="1.5" fill="#5f646a">RUE°</text>
+              </g>
+              <!-- the house-number fob -->
+              <g transform="translate(231.4 117.7) rotate(-16)">
+                <path fill-rule="evenodd" d="M-32,-16 H32 A12,12 0 0 1 44,-4 V94 A12,12 0 0 1 32,106 H-32 A12,12 0 0 1 -44,94 V-4 A12,12 0 0 1 -32,-16 Z M-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" fill="url(#kBrass)" stroke="#6b4f22" stroke-width=".8" filter="url(#kBrush)"/>
+                <rect x="-35.2" y="13.8" width="72" height="84" rx="7" fill="none" stroke="#fbe9c4" stroke-opacity=".7" stroke-width=".9"/>
+                <rect x="-36" y="13" width="72" height="84" rx="7" fill="none" stroke="#6e5021" stroke-width="1.4"/>
+                <text x=".9" y="69.2" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="600" font-size="46" fill="#fbe9c4" fill-opacity=".8">14</text>
+                <text x="0" y="68" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="600" font-size="46" fill="#5a3f1a">14</text>
+                <text x="0" y="87" text-anchor="middle" font-family="Heebo,sans-serif" font-size="10.5" font-weight="500" fill="#5a3f1a" direction="rtl">הדקל</text>
+              </g>
+              <!-- the split ring, over both -->
+              <circle cx="205" cy="80" r="46" fill="none" stroke="url(#kRing)" stroke-width="6.5"/>
+              <path d="M163.5,96 A44,44 0 0 1 178,45" fill="none" stroke="url(#kRing)" stroke-width="5"/>
+              <circle cx="205" cy="80" r="48.6" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>
+              <circle cx="205" cy="80" r="43" fill="none" stroke="#1A1730" stroke-opacity=".28" stroke-width=".8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="sui" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span><span class="acc"><span class="av">R°</span>RUE° <em>· ממומן</em></span></div>
+        <div class="lh" aria-hidden="true"><span class="plate brand">RUE<i>°</i></span><span class="date">רמת גן, דצמבר 2026</span></div>
+        <div class="copy">
+          <span class="plate brand">RUE<i>°</i></span>
+          <p class="to">לדיירי הדקל 14, שלום רב.</p>
+          <h3>מפתח אחד.<br><em>אותו מספר.</em></h3>
+          <p class="sub">בהדקל 14 כל משפחה יודעת כבר היום לאיזו דירה היא חוזרת: הקומה, הכיוון והשכנים.</p>
+          <p class="body">לפני שמדברים על קומות ועל מטרים, אנחנו עונים על השאלה שכולם שואלים: לאן אני חוזר. בפגישה הקרובה כל משפחה תקבל את המפתח שלה על הנייר, עם הדירה, הקומה והכיוון.</p>
+          <p class="act">לפגישה עם המלווה <span aria-hidden="true">←</span></p>
+          <p class="sign"><span>נועה, המלווה של הדקל 14</span><i>Noa</i></p>
+        </div>
+        <div class="board" aria-hidden="true"><span class="plate">14</span><span>כאן נבנה <b>הדקל 14</b></span><span class="sep">·</span><span>12 משפחות חוזרות הביתה</span><span class="sep">·</span><span>מסירה 2029</span><span class="dev">RUE°</span></div>
+      </article>
+
+      <!-- the mirror -->
+      <article class="ad ad--mirror" aria-label="מודעה: המראה">
+        <div class="vis">
+          <img class="bg" src="assets/16-flagship.webp" width="1200" height="1500" alt="" loading="lazy">
+          <span class="roof" aria-hidden="true"></span>
+          <svg class="mirror" viewBox="0 0 400 230" role="img" aria-label="מראה פנימית ברכב: מלפנים הבניין החדש בדמדומים, ובמראה הבניין הישן של 1964">
+            <defs>
+              <linearGradient id="mHouse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43424b"/><stop offset=".25" stop-color="#1c1b21"/><stop offset="1" stop-color="#060608"/></linearGradient>
+              <linearGradient id="mStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0c0f"/><stop offset=".45" stop-color="#3a3940"/><stop offset="1" stop-color="#0c0c0f"/></linearGradient>
+              <radialGradient id="mBall" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#5a5962"/><stop offset="1" stop-color="#08080a"/></radialGradient>
+              <linearGradient id="mGlare" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <clipPath id="mGlass"><path d="M42,76 Q200,60 358,76 Q381,80 382,108 L380,172 Q378,200 352,203 Q200,218 48,203 Q22,200 20,172 L18,108 Q19,80 42,76 Z"/></clipPath>
+            </defs>
+            <path d="M187,0 H213 L207,48 H193 Z" fill="url(#mStem)"/>
+            <circle cx="200" cy="54" r="10" fill="url(#mBall)"/>
+            <path d="M34,64 Q200,46 366,64 Q394,68 395,104 L392,176 Q389,212 356,216 Q200,232 44,216 Q11,212 8,176 L5,104 Q6,68 34,64 Z" fill="url(#mHouse)"/>
+            <path d="M34,65 Q200,47 366,65" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/>
+            <g clip-path="url(#mGlass)">
+              <rect x="0" y="50" width="400" height="180" fill="#8aa3c4"/>
+              <image href="assets/01-old.webp" x="-40" y="-6" width="480" height="269" preserveAspectRatio="xMidYMid slice" transform="translate(400 0) scale(-1 1)"/>
+              <rect x="0" y="50" width="400" height="180" fill="#20304a" fill-opacity=".14"/>
+              <path d="M70,50 L190,50 L110,230 L-10,230 Z" fill="url(#mGlare)"/>
+              <path d="M250,50 L285,50 L205,230 L170,230 Z" fill="url(#mGlare)" opacity=".5"/>
+              <g transform="translate(34 176)"><rect width="58" height="22" rx="5" fill="rgba(20,18,42,.62)" stroke="#EFE6D8" stroke-width="1.3"/><text x="29" y="16" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="14" letter-spacing="1" fill="#EFE6D8">1964</text></g>
+            </g>
+            <path d="M42,76 Q200,60 358,76 Q381,80 382,108 L380,172 Q378,200 352,203 Q200,218 48,203 Q22,200 20,172 L18,108 Q19,80 42,76 Z" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="3"/>
+            <path d="M44,79 Q200,63 356,79" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1"/>
+          </svg>
+          <span class="dash" aria-hidden="true"></span>
+        </div>
+        <div class="sui" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span><span class="acc"><span class="av">R°</span>RUE° <em>· ממומן</em></span></div>
+        <div class="lh" aria-hidden="true"><span class="plate brand">RUE<i>°</i></span><span class="date">רמת גן, דצמבר 2026</span></div>
+        <div class="copy">
+          <span class="plate brand">RUE<i>°</i></span>
+          <p class="to">לדיירי הדקל 14, שלום רב.</p>
+          <h3>במראה: 1964.<br><em>מלפנים: אותה כתובת.</em></h3>
+          <p class="sub">הדקל 14 נבנה מחדש, ואתם חוזרים לאותו מספר ברחוב.</p>
+          <p class="body">את הבניין שלכם בנו ב-1964. הוא שירת אתכם יפה, והגיע הזמן להשאיר אותו במראה. מה שלא משתנה: הכתובת, השכנים והעץ בכניסה. כל השאר מתחדש.</p>
+          <p class="act">לפגישה עם המלווה <span aria-hidden="true">←</span></p>
+          <p class="sign"><span>נועה, המלווה של הדקל 14</span><i>Noa</i></p>
+        </div>
+        <div class="board" aria-hidden="true"><span class="plate">14</span><span>כאן נבנה <b>הדקל 14</b></span><span class="sep">·</span><span>אותה כתובת, מאז 1964</span><span class="sep">·</span><span>מסירה 2029</span><span class="dev">RUE°</span></div>
+      </article>
+
+      <!-- the lens -->
+      <article class="ad ad--lens" aria-label="מודעה: זכוכית מגדלת">
+        <div class="vis" id="lensVis" tabindex="0" role="group" aria-label="זכוכית מגדלת על הבניין: בתוך העדשה הבניין החדש. גררו, או הזיזו בחיצים">
+          <img class="old" src="assets/01-old.webp" width="1344" height="752" alt="" loading="lazy">
+          <img class="new" src="assets/03-new.webp" width="1344" height="752" alt="" loading="lazy">
+          <svg class="lens" viewBox="-60 -60 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="lGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7b8"/><stop offset=".3" stop-color="#b88a45"/><stop offset=".55" stop-color="#f3d79c"/><stop offset=".8" stop-color="#8f6830"/><stop offset="1" stop-color="#d9b674"/></linearGradient>
+              <linearGradient id="lHandle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4954"/><stop offset=".35" stop-color="#1a1920"/><stop offset="1" stop-color="#050507"/></linearGradient>
+              <radialGradient id="lGlass" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#14122A" stop-opacity="0"/><stop offset="1" stop-color="#14122A" stop-opacity=".38"/></radialGradient>
+            </defs>
+            <g transform="rotate(45)">
+              <rect x="56" y="-7" width="22" height="14" rx="2" fill="url(#lGold)"/>
+              <rect x="76" y="-10.5" width="78" height="21" rx="10.5" fill="url(#lHandle)"/>
+              <path d="M84,-6 H146" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+              <rect x="74" y="-11" width="5" height="22" rx="1.5" fill="url(#lGold)"/>
+            </g>
+            <circle r="50" fill="url(#lGlass)"/>
+            <path d="M-36,-26 A44,44 0 0 1 14,-46" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="-30" cy="-12" r="3.2" fill="#fff" fill-opacity=".5"/>
+            <circle r="54.5" fill="none" stroke="url(#lGold)" stroke-width="9"/>
+            <circle r="50" fill="none" stroke="#3a2a10" stroke-width="1.4"/>
+            <circle r="59" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="sui" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span><span class="acc"><span class="av">R°</span>RUE° <em>· ממומן</em></span></div>
+        <div class="lh" aria-hidden="true"><span class="plate brand">RUE<i>°</i></span><span class="date">רמת גן, דצמבר 2026</span></div>
+        <div class="copy">
+          <span class="plate brand">RUE<i>°</i></span>
+          <p class="to">לדיירי הדקל 14, שלום רב.</p>
+          <h3>תסתכלו מקרוב<br><em>על הבניין שלכם.</em></h3>
+          <p class="sub">מה שעומד כאן מאז 1964, ומה שיעמוד כאן ב-2029. מאותה נקודה על המדרכה.</p>
+          <p class="body">צירפנו למכתב את ההדמיה מאותה נקודה על המדרכה, היום וב-2029. מוזמנים להסתכל מקרוב, ולשאול אותנו הכול באספת הדיירים ב-14 בינואר.</p>
+          <p class="act">לראות את ההדמיה <span aria-hidden="true">←</span></p>
+          <p class="sign"><span>נועה, המלווה של הדקל 14</span><i>Noa</i></p>
+        </div>
+        <div class="board" aria-hidden="true"><span class="plate">14</span><span>כאן נבנה <b>הדקל 14</b></span><span class="sep">·</span><span>שש קומות, 12 משפחות חוזרות</span><span class="sep">·</span><span>מסירה 2029</span><span class="dev">RUE°</span></div>
+      </article>
+
+      <!-- the pin -->
+      <article class="ad ad--pin" aria-label="מודעה: הסיכה">
+        <div class="vis">
+          <img class="bg" src="assets/10-hero.webp" width="2400" height="1357" alt="" loading="lazy">
+          <span class="pinpulse" aria-hidden="true"></span>
+          <span class="pinshadow" aria-hidden="true"></span>
+          <svg class="pinmark" viewBox="0 0 120 172" role="img" aria-label="סיכת מפה בצבעי הדמדומים, ובתוכה שלט המספר 14, מעל הבניין">
+            <defs>
+              <radialGradient id="pBody" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#FFE2C4"/><stop offset=".32" stop-color="#F2A977"/><stop offset=".72" stop-color="#C97B6E"/><stop offset="1" stop-color="#8E5D80"/></radialGradient>
+              <filter id="pSoft"><feGaussianBlur stdDeviation="3"/></filter>
+            </defs>
+            <path d="M60,168 C54,146 10,112 10,62 A50,50 0 1 1 110,62 C110,112 66,146 60,168 Z" fill="url(#pBody)" stroke="#6a3f5c" stroke-opacity=".35"/>
+            <ellipse cx="40" cy="34" rx="17" ry="8" transform="rotate(-32 40 34)" fill="#fff" fill-opacity=".5" filter="url(#pSoft)"/>
+            <rect x="31" y="40" width="58" height="44" rx="8" fill="#EFE6D8" stroke="#1A1730" stroke-width="2.4"/>
+            <text x="60" y="73" text-anchor="middle" font-family="Bodoni Moda,serif" font-weight="600" font-size="29" fill="#1A1730">14</text>
+          </svg>
+        </div>
+        <div class="sui" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span><span class="acc"><span class="av">R°</span>RUE° <em>· ממומן</em></span></div>
+        <div class="lh" aria-hidden="true"><span class="plate brand">RUE<i>°</i></span><span class="date">רמת גן, דצמבר 2026</span></div>
+        <div class="copy">
+          <span class="plate brand">RUE<i>°</i></span>
+          <p class="to">לדיירי הדקל 14, שלום רב.</p>
+          <h3>הכתובת<br><em>לא זזה.</em></h3>
+          <p class="sub">הדקל 14, רמת גן. אותו רחוב, אותו פיקוס בכניסה, ובית חדש.</p>
+          <p class="body">הבניין יוצא לדרך, ואתם לא זזים רחוק. בזמן הבנייה נמצא לכם דירה במרחק של עד 800 מטר, ליד המכולת, הגן והתחנה, כי מי שחוזר לאותה כתובת חוזר גם אליהם.</p>
+          <p class="act">מה המספר של הבניין שלכם? <span aria-hidden="true">←</span></p>
+          <p class="sign"><span>נועה, המלווה של הדקל 14</span><i>Noa</i></p>
+        </div>
+        <div class="board" aria-hidden="true"><span class="plate">14</span><span>כאן נבנה <b>הדקל 14</b></span><span class="sep">·</span><span>אותו רחוב, בית חדש</span><span class="sep">·</span><span>מסירה 2029</span><span class="dev">RUE°</span></div>
+      </article>
+    </div>
+    <p class="ads-note rv"><b>בכל מקום משתנות המילים. ההבטחה לא.</b> את העדשה אפשר לגרור על הבניין.</p>
+  </div>
+</section>
+
+<!-- 10 · the plan -->
+<section class="tochnit" id="tochnit" aria-labelledby="tochnitTitle">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kick"><span class="plate">10</span>התוכנית<i>The Plan</i></p>
+      <h2 class="t" id="tochnitTitle">קודם קווים.<br><em>אחר כך בית.</em></h2>
+      <p class="lede">דירה 4 בהדקל 14, קומה שלישית, כמו שהיא מוצגת לדייר באספה. הרימו את הקירות, והתוכנית הופכת לדירה שאפשר להסתכל לתוכה.</p>
+      <div class="lift">
+        <button class="go" id="liftBtn" type="button" aria-pressed="false">להרים את הקירות <span aria-hidden="true">←</span></button>
+        <label class="slide"><span>תוכנית</span><input type="range" id="liftRange" min="0" max="100" value="0" step="1" aria-label="מתוכנית שטוחה לדירה בתלת־ממד"><span>תלת־ממד</span></label>
+      </div>
+    </div>
+    <div class="stage3d rv" id="stage3d" role="img" aria-label="תוכנית דירה 4 בהדקל 14: סלון ופינת אוכל, מטבח, חדר הורים, ממ״ד, חדר ילדים, חדר רחצה ומרפסת. הקירות עולים והתוכנית הופכת לדגם תלת־ממדי" style="--t:0;--d:.1s"><div class="scaler" id="scaler"><div class="floor" id="floor"></div></div><span class="plate apt">דירה 4 · 93 מ״ר</span></div>
+    <div class="side rv" style="--d:.16s">
+      <ul class="prooms" id="prooms">
+        <li><button type="button" aria-pressed="true" data-k="living">סלון ופינת אוכל<span><b>32</b> מ״ר</span></button></li>
+        <li><button type="button" aria-pressed="false" data-k="kitchen">מטבח<span><b>16</b> מ״ר</span></button></li>
+        <li><button type="button" aria-pressed="false" data-k="balcony">מרפסת<span><b>14</b> מ״ר</span></button></li>
+        <li><button type="button" aria-pressed="false" data-k="master">חדר הורים<span><b>16</b> מ״ר</span></button></li>
+        <li><button type="button" aria-pressed="false" data-k="mamad">ממ״ד<span><b>10</b> מ״ר</span></button></li>
+        <li><button type="button" aria-pressed="false" data-k="kids">חדר ילדים<span><b>11</b> מ״ר</span></button></li>
+        <li><button type="button" aria-pressed="false" data-k="bath">רחצה<span><b>6.5</b> מ״ר</span></button></li>
+      </ul>
+      <div class="peek" id="peek" aria-live="polite"><img id="peekImg" src="assets/23-living.webp" width="1168" height="880" alt="הסלון בדירה החדשה" loading="lazy"><p id="peekCap">אור משני כיוונים, ויציאה רחבה אל המרפסת. השולחן לשישה עומד מול החלון.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · the house -->
 <section class="maison" id="maison" aria-labelledby="maisonTitle">
   <div class="wrap">
     <div class="pic rv"><img src="assets/15-street.webp" width="2400" height="1029" alt="רחוב מגורים מחודש בשעת ערב: בניינים חדשים, עצי פיקוס ותיקים ואנשים הולכים על המדרכה" loading="lazy"></div>
     <div class="txt">
-      <p class="kick rv"><span class="plate">09</span>הבית<i>The House</i></p>
+      <p class="kick rv"><span class="plate">11</span>הבית<i>The House</i></p>
       <h2 class="t rv" id="maisonTitle" style="--d:.06s">התחלנו<br><em>מרחוב אחד.</em></h2>
       <p class="rv" style="--d:.12s"><span dir="ltr">RUE°</span>&lrm; נולדה ברחוב הדקל, מבניין אחד שהדיירים שלו ביקשו דבר פשוט: לחזור לאותו מקום. מאז אנחנו עובדים כך בכל עיר. קודם מכירים את הרחוב, אחר כך מתכננים את הבניין.</p>
       <ul class="ledger rv" style="--d:.18s">
@@ -853,12 +1281,12 @@ footer.studio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
   </div>
 </section>
 
-<!-- 10 · the horizon -->
+<!-- 12 · the horizon -->
 <section class="parlons" id="parlons" aria-labelledby="parlonsTitle">
   <div class="wrap">
     <div class="card rv">
       <div>
-        <p class="kick"><span class="plate">10</span>נדבר<i>Let's Talk</i></p>
+        <p class="kick"><span class="plate">12</span>נדבר<i>Let's Talk</i></p>
         <h2 class="t" id="parlonsTitle">מה המספר<br><em>של הבניין שלכם?</em></h2>
         <p class="lede">נציגות דיירים, בעלי קרקע או רוכשים: כתבו לנו את הכתובת, ונחזור אליכם לפגישת היכרות ברחוב שלכם.</p>
         <div class="mine" aria-live="polite"><span class="plate" id="myNo">?</span><p><span id="myLab">הקלידו את הכתובת, והשלט יתמלא.</span><b id="myName"></b></p></div>
@@ -907,6 +1335,7 @@ footer.studio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
     <p><b>שלוש תמונות של אותה הבטחה.</b> התהליך בנוי כחמש מדרגות שעולות, והאחרונה נדלקת: היא נושאת את מספר הבית. במפת השכונה הסיכה היא השלט עצמו, והדרכים יוצאות ממנו אל המכולת, הגן והתחנה, כי מי שחוזר לאותה כתובת חוזר גם אליהם. והדירה נפתחת כמניפה מעל שמש שוקעת, מהרחוב ועד המרפסת, באותה שעה של כל העולם הזה.</p>
     <p><b>והאנגלית: תפאורה.</b> העולם מדבר עברית, אבל חברת יזמות נמדדת גם מול משקיעים ואדריכלים מחו״ל. לכן האנגלית לא מתרגמת את העמוד. היא עומדת מאחוריו באותיות קו גדולות, כמו שלט על חזית: Same address. Another standard. The future is already here.</p>
     <p><b>ומה מוכרים בסוף: מחר.</b> חצי מההבטחה הוא מה שנשאר, והחצי השני הוא מה שמשתפר. לכן לפני הסיום העמוד מראה את אותו בניין משלוש נקודות מבט, של מי שחוזר, של מי שמצטרף ושל הרחוב כולו, ובכל אחת המספרים זזים מהיום אל 2029. יזם שמדבר רק אל הדיירים מקבל חתימות. יזם שמדבר גם אל הקונים ואל השכונה מוכר את הבניין.</p>
+    <p><b>ובחוץ: אותה שפה בכל מודעה.</b> מעולם הפרסום של הנדל״ן לקחנו ארבעה רעיונות מוכרים, מפתח, מראה, זכוכית מגדלת וסיכה במפה, ותרגמנו כל אחד לאלמנט של העולם. המפתח תלוי על שלט מספר הבית, במראה נשאר הבניין של 1964, העדשה חושפת את 2029 מאותה נקודה על המדרכה, והסיכה היא השלט עצמו. כל מודעה עוברת בין פיד, סטורי, גדר האתר ומכתב לדיירים, והמילים מתאימות את עצמן למקום. אחריהן באה התוכנית: דירה 4 מוצגת קודם כקווים, כמו באספה, והקירות עולים עד שהיא הופכת לבית.</p>
     <div class="rules">
       <h3>שלושה כללים שמחזיקים את העולם</h3>
       <p><b>מה אף פעם לא משתנה:</b> שם הפרויקט הוא הכתובת, השלט הוא הצורה היחידה, וההדמיה תמיד בשעת דמדומים.</p>
@@ -1188,6 +1617,159 @@ footer.studio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
     e.preventDefault(); const n = (whoCur + d + whoTabs.length) % whoTabs.length; who(n); whoTabs[n].focus();
   });
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); count(gains[whoCur]); } }), { threshold: .35 }).observe(gains[0]);
+
+  // 09 · the campaign: one set of ads, four places to hang them
+  const fmtTabs = [...document.querySelectorAll('#fmt button')], ads = document.getElementById('ads');
+  let fmtCur = 0;
+  function fmt(i) {
+    fmtCur = i;
+    fmtTabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+    ads.dataset.f = fmtTabs[i].dataset.f; ads.setAttribute('aria-labelledby', fmtTabs[i].id);
+    ads.classList.remove('sw'); void ads.offsetWidth; ads.classList.add('sw');
+    if (ads.scrollLeft) ads.scrollTo({ left: 0, behavior: 'auto' });
+  }
+  fmtTabs.forEach((t, i) => t.addEventListener('click', () => fmt(i)));
+  document.getElementById('fmt').addEventListener('keydown', e => {
+    const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); const n = (fmtCur + d + fmtTabs.length) % fmtTabs.length; fmt(n); fmtTabs[n].focus();
+  });
+
+  // the lens drifts over 1964 until a hand takes it
+  const lv = document.getElementById('lensVis');
+  let lx = 58, ly = 36, held = false, touched = 0, lensOn = false;
+  const putLens = (x, y) => { lx = Math.max(14, Math.min(86, x)); ly = Math.max(16, Math.min(62, y)); lv.style.setProperty('--lx', lx.toFixed(2) + '%'); lv.style.setProperty('--ly', ly.toFixed(2) + '%'); };
+  const fromEvent = e => { const r = lv.getBoundingClientRect(); putLens((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); touched = performance.now(); };
+  lv.addEventListener('pointerdown', e => { held = true; fromEvent(e); if (e.pointerType === 'mouse') lv.setPointerCapture(e.pointerId); });
+  lv.addEventListener('pointermove', e => { if (held || e.pointerType === 'mouse') fromEvent(e); });
+  ['pointerup', 'pointercancel'].forEach(n => lv.addEventListener(n, () => { held = false; }));
+  lv.addEventListener('keydown', e => {
+    const m = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (!m) return;
+    e.preventDefault(); putLens(lx + m[0], ly + m[1]); touched = performance.now();
+  });
+  new IntersectionObserver(es => es.forEach(e => { lensOn = e.isIntersecting; if (lensOn && !reduce) requestAnimationFrame(drift); }), { threshold: .2 }).observe(lv);
+  function drift(now) {
+    if (!lensOn) return;
+    if (!held && now - touched > 2600) {
+      const s = now / 1000, tx = 56 + Math.sin(s * .45) * 20, ty = 36 + Math.sin(s * .7 + 1) * 8;
+      putLens(lx + (tx - lx) * .04, ly + (ty - ly) * .04);
+    }
+    requestAnimationFrame(drift);
+  }
+
+  // 10 · the plan: walls rise out of the drawing
+  const stage3 = document.getElementById('stage3d'), floor = document.getElementById('floor'), scaler = document.getElementById('scaler');
+  const H = 84, X = 10, I = 6;
+  const ROOMS = {
+    living:  { r: [200, 183, 390, 197], n: 'סלון ופינת אוכל', a: '32', img: 'assets/23-living.webp', alt: 'הסלון בדירה החדשה', cap: 'אור משני כיוונים, ויציאה רחבה אל המרפסת. השולחן לשישה עומד מול החלון.' },
+    kitchen: { r: [10, 183, 190, 197], n: 'מטבח', a: '16', img: 'assets/20-kitchen.webp', alt: 'המטבח בדירה החדשה', cap: 'מטבח פתוח עם אי וחלון אל הרחוב. אבן גיר, אלון מעושן ופליז, בדיוק כמו בדירה שנמכרת.' },
+    balcony: { r: [250, 390, 310, 96], n: 'מרפסת', a: '14', img: 'assets/21-balcony.webp', alt: 'המרפסת בשעת ערב', cap: '14 מ״ר מול הפיקוס, עם שולחן לשישה ויציאה ישירה מהסלון.' },
+    master:  { r: [10, 10, 207, 167], n: 'חדר הורים', a: '16', cap: 'חדר שינה עם ארון לכל אורך הקיר, וחלון אל החצר.' },
+    mamad:   { r: [316, 10, 128, 165], n: 'ממ״ד', a: '10', cap: 'ממ״ד שהוא גם חדר עבודה: ספה נפתחת, שולחן, וחלון אמיתי.' },
+    kids:    { r: [456, 10, 134, 167], n: 'חדר ילדים', a: '11', cap: 'שולחן מול החלון, ומקום למיטה שנייה כשהמשפחה גדלה.' },
+    bath:    { r: [223, 10, 81, 167], n: 'רחצה', a: '6.5', cap: 'אמבטיה מלאה, אבן גיר ופליז, אותו חומר כמו במטבח.' }
+  };
+  // [x, y, w, d, h, class, z]
+  const win = (x, y, w, d) => [[x, y, w, d, 24, 'wall'], [x + (d < w ? 0 : 2), y + (d < w ? 2 : 0), d < w ? w : 6, d < w ? 6 : d, 46, 'glass', 24], [x, y, w, d, 14, 'wall', 70]];
+  const door = (x, y, w, d) => [[x, y, w, d, 18, 'wall', 66]];
+  const BOXES = [
+    [0, 0, 60, X, H, 'wall'], ...win(60, 0, 100, X), [160, 0, 180, X, H, 'wall'], ...win(340, 0, 70, X), [410, 0, 80, X, H, 'wall'], ...win(490, 0, 80, X), [570, 0, 30, X, H, 'wall'],
+    [0, X, X, 220, H, 'wall'], ...win(0, 230, X, 100), [0, 330, X, 50, H, 'wall'],
+    [590, X, X, 220, H, 'wall'], ...win(590, 230, X, 100), [590, 330, X, 50, H, 'wall'],
+    [0, 380, 60, X, H, 'wall'], ...win(60, 380, 120, X), [180, 380, 90, X, H, 'wall'], [270, 382, 270, 6, 70, 'glass'], [270, 380, 270, X, 14, 'wall', 70], [540, 380, 60, X, H, 'wall'],
+    [X, 177, 140, I, H, 'wall'], ...door(150, 177, 50, I), [200, 177, 30, I, H, 'wall'], ...door(230, 177, 50, I), [280, 177, 30, I, H, 'wall'],
+    [310, 175, 20, 12, H, 'wall'], ...door(330, 175, 45, 12), [375, 175, 75, 12, H, 'wall'], [450, 177, 50, I, H, 'wall'], ...door(500, 177, 50, I), [550, 177, 40, I, H, 'wall'],
+    [217, X, I, 167, H, 'wall'], [304, X, 12, 165, H, 'wall'], [444, X, 12, 165, H, 'wall'],
+    [250, 486, 310, 6, 32, 'glass'], [250, 390, 6, 96, 32, 'glass'], [554, 390, 6, 96, 32, 'glass'],
+    // furniture
+    [16, 46, 110, 96, 20, 'f bed'], [20, 52, 24, 38, 7, 'f pillow', 20], [20, 98, 24, 38, 7, 'f pillow', 20], [58, 46, 68, 96, 4, 'f rose', 20], [10, 40, 6, 108, 46, 'f wood'],
+    [14, 16, 26, 22, 24, 'f wood'], [14, 150, 26, 22, 24, 'f wood'], [178, 16, 36, 120, 76, 'f wood'],
+    [228, 16, 72, 40, 26, 'f white'], [228, 128, 32, 44, 40, 'f white'], [274, 140, 24, 30, 20, 'f white'],
+    [324, 118, 112, 48, 20, 'f fabric'], [324, 160, 112, 8, 36, 'f fabric'], [396, 20, 42, 56, 38, 'f wood'],
+    [538, 100, 48, 70, 20, 'f bed'], [542, 104, 40, 16, 7, 'f pillow', 20], [462, 16, 72, 30, 38, 'f wood'],
+    [12, 192, 36, 42, 80, 'f white'], [12, 238, 36, 136, 44, 'f stonef'], [96, 252, 80, 44, 44, 'f stonef'],
+    [236, 228, 92, 58, 36, 'f wood'], [248, 212, 20, 14, 24, 'f fabric'], [296, 212, 20, 14, 24, 'f fabric'], [248, 288, 20, 14, 24, 'f fabric'], [296, 288, 20, 14, 24, 'f fabric'],
+    [402, 318, 168, 44, 18, 'f fabric'], [402, 356, 168, 10, 38, 'f fabric'], [402, 318, 12, 44, 28, 'f fabric'], [558, 318, 12, 44, 28, 'f fabric'],
+    [452, 262, 70, 36, 16, 'f wood'], [424, 189, 140, 16, 26, 'f wood'], [444, 194, 100, 4, 40, 'f dark', 30], [570, 194, 16, 16, 54, 'f plant'],
+    [350, 410, 100, 50, 34, 'f wood'], [480, 406, 50, 64, 14, 'f fabric'], [262, 400, 16, 16, 44, 'f plant']
+  ];
+  const tz = z => `translateZ(calc(var(--t) * ${z}px))`;
+  function box([x, y, w, d, h, cls, z = 0]) {
+    const f = (c, css) => `<i class="${c}" style="${css}"></i>`;
+    return `<div class="bx ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${d}px">` +
+      f('n', `left:0;top:${-h}px;width:${w}px;height:${h}px;transform-origin:50% 100%;transform:${tz(z)} rotateX(-90deg) scaleY(var(--t))`) +
+      f('s', `left:0;top:${d - h}px;width:${w}px;height:${h}px;transform-origin:50% 100%;transform:${tz(z)} rotateX(-90deg) scaleY(var(--t))`) +
+      f('w', `left:${-h}px;top:0;width:${h}px;height:${d}px;transform-origin:100% 50%;transform:${tz(z)} rotateY(90deg) scaleX(var(--t))`) +
+      f('e', `left:${w}px;top:0;width:${h}px;height:${d}px;transform-origin:0 50%;transform:${tz(z)} rotateY(-90deg) scaleX(var(--t))`) +
+      f('t', `transform:translateZ(calc(var(--t) * ${z + h}px + .6px))`) + '</div>';
+  }
+  const rect = ([x, y, w, h], a) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${a}/>`;
+  const rooms = Object.entries(ROOMS);
+  const wet = ['kitchen', 'bath'];
+  floor.innerHTML = `<svg viewBox="0 0 600 492" aria-hidden="true">
+    <defs>
+      <pattern id="pWood" width="96" height="16" patternUnits="userSpaceOnUse"><rect width="96" height="16" fill="#C49770"/><rect width="60" height="8" fill="#BE8F66"/><rect x="40" y="8" width="56" height="8" fill="#CBA07A"/><path d="M0,8H96M0,16H96M60,0V8M40,8V16" stroke="#A97E57" stroke-width=".7"/></pattern>
+      <pattern id="pTile" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#E9E1D4"/><path d="M30,0V30H0" fill="none" stroke="#CFC4B3" stroke-width=".8"/></pattern>
+      <pattern id="pDeck" width="14" height="96" patternUnits="userSpaceOnUse"><rect width="14" height="96" fill="#8F6B4C"/><path d="M14,0V96" stroke="#6E5038" stroke-width="1.2"/></pattern>
+      <radialGradient id="gDusk" cx=".62" cy="1" r=".9"><stop offset="0" stop-color="#F2A977" stop-opacity=".5"/><stop offset="1" stop-color="#F2A977" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="paper">
+      ${rect([0, 0, 600, 390], 'fill="#F4EEE4"')}${rect([250, 390, 310, 102], 'fill="#ECE3D5"')}
+      <g fill="none" stroke="#1A1730" stroke-width=".9" stroke-opacity=".7">
+        <path d="M150,177 V127 A50,50 0 0 1 200,177"/><path d="M280,177 V127 A50,50 0 0 0 230,177"/><path d="M330,175 V130 A45,45 0 0 1 375,175"/><path d="M550,177 V127 A50,50 0 0 0 500,177"/>
+        <path d="M270,386 H405 M405,383 H540" stroke-width="1.2"/>
+      </g>
+      <g fill="#1A1730" fill-opacity=".45" font-family="Bodoni Moda,serif" font-size="11" text-anchor="middle"><text x="300" y="-10">12.00</text><text x="-14" y="195" transform="rotate(-90 -14 195)">7.80</text></g>
+    </g>
+    <g class="finish">
+      ${rooms.map(([k, o]) => rect(o.r, `fill="url(#${k === 'balcony' ? 'pDeck' : wet.includes(k) ? 'pTile' : 'pWood'})"`)).join('')}
+      ${rect([410, 220, 150, 120], 'rx="4" fill="#EFE6D8" fill-opacity=".85"')}
+      ${rect([0, 0, 600, 390], 'fill="url(#gDusk)"')}${rect([250, 390, 310, 102], 'fill="#F2A977" fill-opacity=".28"')}
+    </g>
+    ${rooms.map(([k, o]) => rect(o.r, `class="hl" data-k="${k}"`)).join('')}
+    <g class="lbl" fill="#1A1730" text-anchor="middle" font-family="Heebo,sans-serif">
+      ${rooms.map(([k, o]) => { const [x, y, w, h] = o.r, cx = x + w / 2, cy = y + h / 2 + (k === 'living' ? 30 : k === 'master' ? 40 : k === 'kids' ? -20 : k === 'mamad' ? -26 : k === 'bath' ? 20 : 0); return `<text x="${cx}" y="${cy}" font-size="${w < 100 ? 11 : 14}" font-weight="500" direction="rtl">${o.n}</text><text x="${cx}" y="${cy + 16}" font-size="11" font-family="Bodoni Moda,serif" fill-opacity=".7" direction="rtl">${o.a} מ״ר</text>`; }).join('')}
+    </g>
+  </svg>` + BOXES.map(box).join('');
+
+  const hls = [...floor.querySelectorAll('.hl')], roomBtns = [...document.querySelectorAll('#prooms button')];
+  const peek = document.getElementById('peek'), peekImg = document.getElementById('peekImg'), peekCap = document.getElementById('peekCap');
+  function room(k) {
+    const o = ROOMS[k];
+    roomBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    hls.forEach(h => h.classList.toggle('on', h.dataset.k === k));
+    if (o.img) { peekImg.src = o.img; peekImg.alt = o.alt; peekImg.hidden = false; } else { peekImg.hidden = true; peekImg.alt = ''; }
+    peekCap.textContent = o.cap;
+    peek.classList.remove('sw'); void peek.offsetWidth; peek.classList.add('sw');
+  }
+  roomBtns.forEach(b => b.addEventListener('click', () => room(b.dataset.k)));
+  hls[0].classList.add('on');
+
+  const fit = () => scaler.style.setProperty('--s', Math.min(1.05, stage3.clientWidth / 760, stage3.clientHeight / 560).toFixed(3));
+  fit(); addEventListener('resize', fit);
+
+  const liftBtn = document.getElementById('liftBtn'), liftRange = document.getElementById('liftRange');
+  let lt = 0, tween = 0, liftedOnce = false;
+  function setT(v) {
+    lt = Math.max(0, Math.min(1, v));
+    stage3.style.setProperty('--t', lt.toFixed(4));
+    liftRange.value = Math.round(lt * 100);
+    const up = lt > .5;
+    liftBtn.setAttribute('aria-pressed', up);
+    liftBtn.firstChild.textContent = up ? 'לחזור לתוכנית ' : 'להרים את הקירות ';
+  }
+  function liftTo(to, ms = 2000) {
+    cancelAnimationFrame(tween); liftedOnce = true;
+    if (reduce) { setT(to); return; }
+    const from = lt, t0 = performance.now();
+    (function step(now) {
+      const p = Math.min(1, (now - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      setT(from + (to - from) * e);
+      if (p < 1) tween = requestAnimationFrame(step);
+    })(t0);
+  }
+  liftBtn.addEventListener('click', () => liftTo(lt > .5 ? 0 : 1));
+  liftRange.addEventListener('input', () => { cancelAnimationFrame(tween); liftedOnce = true; setT(liftRange.value / 100); });
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); if (!liftedOnce) setTimeout(() => { if (!liftedOnce) liftTo(1, 2600); }, 700); } }), { threshold: .45 }).observe(stage3);
 
   // the English scenery drifts a little as the page moves
   const ghosts = [...document.querySelectorAll('.ghost')];
