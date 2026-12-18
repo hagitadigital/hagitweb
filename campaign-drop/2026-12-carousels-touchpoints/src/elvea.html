@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>ELVÉA° · קרוסלה · כולם רואים סרום</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Assistant:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="studio.css" rel="stylesheet">
 <style>
 :root{
   --cream:#F0EADD;--linen:#F7F3E9;--sand:#E5DBC8;--sage-soft:#DFE3CE;--sage:#B9C1A2;
@@ -127,20 +129,38 @@ figcaption{position:absolute;bottom:18px;right:18px;background:rgba(247,243,233,
 .s9 .cta{margin-top:70px;background:var(--olive-deep);color:var(--linen);border-radius:18px;padding:30px 40px;font-size:32px;line-height:1.45;font-weight:300}
 .s9 .cta b{font-weight:600;color:var(--nectar)}
 .s9 .disc{position:absolute;bottom:96px;right:64px;left:64px;font-size:21px;color:var(--ink-soft)}
+
+/* phone with the live site */
+.phone{position:relative;border-radius:54px;background:#1d1a18;padding:12px;box-shadow:0 24px 50px rgba(40,28,20,.28)}
+.phone img{border-radius:43px;width:100%;height:auto;display:block}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#1d1a18;z-index:2}
+.grid3 figure{position:relative;overflow:hidden;margin:0}
+.grid3 figure figcaption{position:absolute;bottom:18px;right:18px;background:rgba(255,253,249,.92);font-size:22px;padding:6px 16px;border-radius:30px}
+.sitecell{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sitecell figcaption{position:absolute;bottom:18px;right:18px;border-radius:30px;font-size:22px;padding:6px 16px}
+.s1 .st-win .copy{bottom:56px;right:56px;left:56px}
+.s1.st h1{font-size:104px}
+.s3 .grid3{position:absolute;top:0;right:0;left:0;height:930px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 420px;grid-template-rows:minmax(0,1fr);gap:10px}
+.s3 .grid3 .sitecell{background:var(--sage-soft)}
+.s3 .grid3 .sitecell figcaption{background:rgba(247,243,233,.92);color:var(--olive-deep)}
+.s3 .grid3 .phone{width:350px}
 </style>
 </head>
 <body>
 
-<!-- 01 · OPENER (realism) -->
-<section class="slide s1 on-photo" data-n="01">
-  <div class="photo"><img src="img/elvea/blade-sign.webp" alt=""></div>
-  <div class="shade"></div>
-  <div class="tag"><span class="no">No.14</span><span class="w ltr">ELVÉA°</span></div>
-  <div class="copy">
-    <h1>כולם רואים סרום.<span class="l2">אני רואה עולם מותג.</span></h1>
-    <p class="lead">עלה, טיפה, ונקודה אחת ביניהם. ומשם, כל נקודת מגע.</p>
+<!-- 01 · OPENER (studio frame + realism) -->
+<section class="slide s1 st" data-n="01">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win">
+    <div class="photo"><img src="img/elvea/blade-sign.webp" alt="" style="object-position:50% 40%"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <h1>כולם רואים סרום.<span class="l2">אני רואה עולם מותג.</span></h1>
+      <p class="lead">עלה, טיפה, ונקודה אחת ביניהם. ומשם, כל נקודת מגע.</p>
+    </div>
   </div>
-  <div class="foot"><span>Brand Worlds Studio · חגית אנטבי</span><span class="pg ltr">01 / 09</span></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">01 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
 </section>
 
 <!-- 02 · REALISM: street -->
@@ -157,16 +177,17 @@ figcaption{position:absolute;bottom:18px;right:18px;background:rgba(247,243,233,
   <div class="foot"><svg class="fil" viewBox="0 0 240 24"><path d="M2,14 C80,14 150,6 232,12"/><circle cx="232" cy="12" r="4"/></svg><span class="pg ltr">02 / 09</span></div>
 </section>
 
-<!-- 03 · REALISM: bag to bathroom -->
+<!-- 03 · REALISM: bag to screen -->
 <section class="slide s3" data-n="03">
-  <div class="pair">
+  <div class="grid3">
     <figure><img src="img/elvea/bag-walking.webp" alt="" style="object-position:40% 50%"><figcaption>השקית</figcaption></figure>
     <figure><img src="img/elvea/bathroom.webp" alt="" style="object-position:50% 50%"><figcaption>המדף באמבטיה</figcaption></figure>
+    <div class="sitecell"><div class="phone"><img src="img/elvea/site.webp" alt=""></div><figcaption>האתר</figcaption></div>
   </div>
   <div class="txt">
-    <div class="kicker ltr" style="text-align:right">À la maison</div>
-    <h2>מהשקית ועד המדף: <b>הקו לא נשבר.</b></h2>
-    <p class="body">אותו קו של עלה על השקית ביד, ועל הבקבוק שנשאר ליד הכיור. היא לא צריכה לקרוא את השם כדי לדעת.</p>
+    <div class="kicker ltr" style="text-align:right">À la maison · à l'écran</div>
+    <h2>מהשקית ועד המסך: <b>הקו לא נשבר.</b></h2>
+    <p class="body">אותו קו של עלה על השקית ביד, על הבקבוק ליד הכיור, ובאתר שנפתח בפרח. היא לא צריכה לקרוא את השם כדי לדעת.</p>
   </div>
   <div class="foot"><svg class="fil" viewBox="0 0 240 24"><path d="M2,14 C80,14 150,6 232,12"/><circle cx="232" cy="12" r="4"/></svg><span class="pg ltr">03 / 09</span></div>
 </section>
@@ -259,16 +280,22 @@ figcaption{position:absolute;bottom:18px;right:18px;background:rgba(247,243,233,
   <div class="foot" style="right:auto;width:440px"><span class="pg ltr">08 / 09</span></div>
 </section>
 
-<!-- 09 · CLOSE -->
-<section class="slide s9" data-n="09">
-  <div class="strip"><img src="img/elvea/collection-lineup.webp" alt=""></div>
-  <div class="inner">
-    <h2>זה עולם <b>מספר 14.</b></h2>
+<!-- 09 · CLOSE (studio frame) -->
+<section class="slide s9 st st-close" data-n="09">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world">כולם רואים. אני רואה עולם.</span></div>
+  <div class="head">
+    <div class="w"><span class="ltr">ELVÉA°</span> · עולם מותג 14</div>
+    <h2>זה עולם מספר 14.</h2>
     <div class="q">מה יהיה העולם שלכם?</div>
-    <div class="cta">כתבו <b>"עולם"</b> בתגובות, ואשלח לכן את ספר המותג המקוצר: איך מנסחים החלטה אחת שחוזרת בכל נקודת מגע.</div>
   </div>
-  <div class="disc"><span class="ltr">ELVÉA°</span> הוא מותג קונספט בדיוני של Brand Worlds Studio. התמונות הן הדמיות AI.</div>
-  <div class="foot"><span>Brand Worlds Studio · חגית אנטבי</span><span class="pg ltr">09 / 09</span></div>
+  <div class="pic"><img src="img/elvea/collection-lineup.webp" alt="" style="object-position:50% 55%"></div>
+  <div class="pcrop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-cta">
+    <div class="btn"><b>כתבו "עולם" בתגובות</b><span>ואשלח לכן את ספר המותג המקוצר</span></div>
+    <div class="alt">או: אבחון פער המותג · 30 דק׳ · בלי עלות</div>
+    <div class="st-disc"><span class="ltr">ELVÉA°</span> הוא מותג קונספט בדיוני של הסטודיו. התמונות הן הדמיות AI.</div>
+  </div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">09 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
 </section>
 
 </body>
