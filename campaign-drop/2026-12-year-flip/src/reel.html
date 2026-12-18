@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="he"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Heebo:wght@300;400;700&display=swap">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Year Flip 3D: 2026 where every digit is a window into a brand world in motion,
+   then the 6 turns over into an empty 7 kept for the next client's world.
+   render(t) draws one frame at time t (seconds); render.js scrubs it. */
+const W = 1080, H = 1920, D = 22;
+const C = { cream: '#f8f2ea', peach: '#f4d9c8', copper: '#b4765a', ink: '#3a2e28', paper: '#fbf6ef' };
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const R = '../../../';
+const pad = (n, k) => String(n).padStart(k, '0');
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+const WORLDS = [
+  { name: 'CHASEN°', no: 'No.22', line: 'מאצ׳ה לא מזמינים. מרכיבים.', fps: 12, ping: false,
+    files: range(1, 167).map(i => `assets/chasen/m${pad(i, 3)}.jpg`), mx: .12, my: .08, zoom: 1.05 },
+  { name: 'ELVÉA°', no: 'No.14', line: 'בטבע, שום דבר לא פועל לבד.', fps: 18, ping: true,
+    files: range(1, 80).map(i => `${R}elvea/assets/seq/f_${pad(i, 3)}.webp`), mx: -.27, my: .02, zoom: 1.75 },
+  { name: 'VELUNE°', no: 'No.25', line: 'בושם הוא לא ריח. הוא מקום.', fps: 16, ping: true,
+    files: [...range(1, 40).map(i => `${R}velune/assets/porte/d${pad(i, 2)}.webp`),
+            ...range(1, 40).map(i => `${R}velune/assets/porte/e${pad(i, 2)}.webp`)], mx: 0, my: 0, zoom: 1.0 },
+  { name: 'MIEL°', no: 'No.27', line: 'רומנטיקה מתחילה מבפנים.', fps: 12, ping: true,
+    files: range(1, 41).map(i => `${R}miel/assets/b/f${pad(i, 3)}.webp`), mx: -.2, my: .1, zoom: 1.35 },
+];
+const HAGIT = { stand: 'assets/hagit/balance.png', sit: 'assets/hagit/sit.png', jump: 'assets/hagit/jump.png' };
+
+const img = {};
+function load(src) { return new Promise(r => { const i = new Image(); i.onload = () => { img[src] = i; r(); }; i.onerror = () => { console.warn('missing', src); r(); }; i.src = src; }); }
+
+/* ---------- easing / timing ---------- */
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const fade = (t, a, b, len = .45) => clamp((t - a) / len) * (1 - clamp((t - b) / len));
+
+function frameOf(w, t) {
+  const n = w.files.length; let f = Math.floor(t * w.fps);
+  if (w.ping) { const p = 2 * (n - 1); f = f % p; if (f >= n) f = p - f; } else f = f % n;
+  return img[w.files[f]];
+}
+
+/* ---------- glyph geometry ---------- */
+const FS = 600;                // digit font size in scene px
+const GAP = 14;
+let G = {};                    // char -> {w, h, asc, mask}
+function glyph(ch) {
+  if (G[ch]) return G[ch];
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = `${FS}px Anton`;
+  const me = m.measureText(ch);
+  const w = Math.ceil(me.actualBoundingBoxLeft + me.actualBoundingBoxRight) + 8;
+  const asc = Math.ceil(me.actualBoundingBoxAscent), h = asc + Math.ceil(me.actualBoundingBoxDescent) + 8;
+  const k = document.createElement('canvas'); k.width = w; k.height = h;
+  const x = k.getContext('2d'); x.font = m.font; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
+  x.fillText(ch, me.actualBoundingBoxLeft + 4, asc + 4);
+  return (G[ch] = { w, h, mask: k, ox: me.actualBoundingBoxLeft + 4, base: asc + 4 });
+}
+function tinted(ch, color) {
+  const key = ch + color; if (G[key]) return G[key];
+  const g = glyph(ch), k = document.createElement('canvas'); k.width = g.w; k.height = g.h;
+  const x = k.getContext('2d'); x.drawImage(g.mask, 0, 0); x.globalCompositeOperation = 'source-in';
+  x.fillStyle = color; x.fillRect(0, 0, g.w, g.h);
+  return (G[key] = k);
+}
+const face = document.createElement('canvas'), fx = face.getContext('2d');
+
+/* draw a 3D digit centred at (cx, cy) in scene space.
+   yaw: camera sway (radians), phi: flip angle (0..PI), mode 'media' | 'empty' */
+function drawDigit(ch, cx, cy, yaw, phi, mode, media, t, wash, w) {
+  const g = glyph(ch);
+  const sx = Math.cos(phi);                       // horizontal squash while turning
+  const side = Math.sin(phi) + Math.sin(yaw) * .9; // how much of the side wall shows
+  const depth = 46, N = 30;
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  // ground shadow
+  ctx.save(); ctx.translate(0, g.h / 2 + 10); ctx.scale(Math.max(Math.abs(sx), .25), 1);
+  const sh = ctx.createRadialGradient(0, 0, 10, 0, 0, g.w * .75);
+  sh.addColorStop(0, 'rgba(90,55,35,.28)'); sh.addColorStop(1, 'rgba(90,55,35,0)');
+  ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(0, 0, g.w * .75, 34, 0, 0, 7); ctx.fill(); ctx.restore();
+
+  // extrusion: layers from back to front, darker at the back
+  for (let i = N; i >= 1; i--) {
+    const d = i / N;
+    const ox = side * depth * d * 1.15, oy = depth * d * .55;
+    const shade = Math.round(lerp(0, 100, d)) ;
+    ctx.save(); ctx.translate(ox, oy); ctx.scale(Math.abs(sx) < .02 ? .02 : Math.abs(sx), 1);
+    ctx.drawImage(tinted(ch, i === N ? '#8e5a43' : `hsl(20,${38 - d * 8}%,${70 - d * 22}%)`), -g.w / 2, -g.h / 2);
+    ctx.restore();
+  }
+
+  // front face
+  face.width = g.w; face.height = g.h;
+  fx.clearRect(0, 0, g.w, g.h);
+  fx.globalCompositeOperation = 'source-over';
+  fx.drawImage(g.mask, 0, 0);
+  fx.globalCompositeOperation = 'source-in';
+  if (mode === 'media' && media) {
+    // cover-fit, slightly oversized so the picture drifts against the frame (parallax)
+    const s = Math.max(g.w / media.width, g.h / media.height) * 1.12 * (w.zoom || 1);
+    const mw = media.width * s, mh = media.height * s;
+    const px = -Math.sin(yaw) * 40 - Math.sin(phi) * 40 + (w.mx || 0) * g.w;
+    fx.drawImage(media, (g.w - mw) / 2 + px, (g.h - mh) / 2 + (w.my || 0) * g.h);
+  } else {
+    fx.fillStyle = C.paper; fx.fillRect(0, 0, g.w, g.h);
+    fx.globalCompositeOperation = 'source-atop';
+    const pulse = .5 + .5 * Math.sin(t * 2.4);
+    const gl = fx.createRadialGradient(g.w / 2, g.h * .35, 10, g.w / 2, g.h * .35, g.h * .6);
+    gl.addColorStop(0, `rgba(246,214,192,${.18 + .2 * pulse})`); gl.addColorStop(1, 'rgba(246,214,192,0)');
+    fx.fillStyle = gl; fx.fillRect(0, 0, g.w, g.h);
+  }
+  // light: soft top highlight, darker foot
+  fx.globalCompositeOperation = 'source-atop';
+  const lg = fx.createLinearGradient(0, 0, 0, g.h);
+  lg.addColorStop(0, mode === 'empty' ? 'rgba(255,255,255,0)' : 'rgba(255,255,255,.22)'); lg.addColorStop(.35, 'rgba(255,255,255,0)');
+  lg.addColorStop(.8, 'rgba(60,30,20,0)'); lg.addColorStop(1, mode === 'empty' ? 'rgba(60,30,20,.06)' : 'rgba(60,30,20,.18)');
+  fx.fillStyle = lg; fx.fillRect(0, 0, g.w, g.h);
+  fx.globalCompositeOperation = 'source-over';
+  if (wash > 0) { fx.globalCompositeOperation = 'source-atop'; fx.fillStyle = `rgba(248,242,234,${wash})`; fx.fillRect(0, 0, g.w, g.h); }
+  // rim
+  fx.font = `${FS}px Anton`; fx.textBaseline = 'alphabetic';
+  if (mode === 'empty') {
+    fx.save(); fx.beginPath(); fx.rect(0, 0, g.w, g.h); fx.clip();
+    fx.setLineDash([26, 18]); fx.lineDashOffset = -t * 60;
+    fx.lineWidth = 9; fx.strokeStyle = C.copper; fx.globalCompositeOperation = 'source-atop';
+    fx.strokeText(ch, g.ox, g.base); fx.restore();
+  } else {
+    fx.globalCompositeOperation = 'source-atop';
+    fx.lineWidth = 5; fx.strokeStyle = 'rgba(255,250,244,.55)'; fx.strokeText(ch, g.ox, g.base);
+  }
+  fx.globalCompositeOperation = 'source-over';
+  ctx.scale(Math.abs(sx) < .02 ? .02 : Math.abs(sx), 1);
+  ctx.drawImage(face, -g.w / 2, -g.h / 2);
+  ctx.restore();
+}
+
+/* ---------- scene layout ---------- */
+let LAY, fit0, zoomOut = 1;
+function layout() {
+  const chars = ['2', '0', '2', '6'];
+  const ws = chars.map(c => glyph(c).w);
+  const total = ws.reduce((a, b) => a + b, 0) + GAP * 3;
+  let x = -total / 2; const cxs = [];
+  ws.forEach(w => { cxs.push(x + w / 2); x += w + GAP; });
+  LAY = { cxs, h: glyph('2').h, total };
+}
+// scene origin is the centre of the 2026 row; camera maps it to the screen
+const BASE = { x: W / 2, y: 900, s: (W - 70) / 1 };
+
+/* camera keyframes: [time, focus index (-1 = overview), zoom] */
+const CAM = [[0, -1], [2.5, -1], [3.2, 0], [5.0, 0], [5.7, 1], [7.5, 1], [8.2, 2], [10.0, 2], [10.7, 3], [12.5, 3], [13.4, -1], [D, -1]];
+function camAt(t) {
+  const fit = (W - 80) / LAY.total;
+  const pose = i => i < 0 ? { x: 0, y: 0, s: fit } : { x: LAY.cxs[i], y: -70, s: 1.25 };
+  for (let k = 0; k < CAM.length - 1; k++) {
+    const [t0, a] = CAM[k], [t1, b] = CAM[k + 1];
+    if (t >= t0 && t <= t1) { const e = ease((t - t0) / (t1 - t0)); const p = pose(a), q = pose(b);
+      return { x: lerp(p.x, q.x, e), y: lerp(p.y, q.y, e), s: lerp(p.s, q.s, e), focus: e < .5 ? a : b, fk: a === b ? 1 : Math.abs(e - .5) * 2 }; }
+  }
+  return { ...pose(-1), focus: -1, fk: 1 };
+}
+// focus weight of digit i at time t (1 = in focus), used to dim the others
+function focusW(i, t) {
+  let w = 0;
+  for (let k = 0; k < CAM.length - 1; k++) {
+    const [t0, a] = CAM[k], [t1, b] = CAM[k + 1];
+    if (t >= t0 && t <= t1) { const e = ease((t - t0) / (t1 - t0)); const fa = a < 0 ? 1 : (a === i ? 1 : 0), fb = b < 0 ? 1 : (b === i ? 1 : 0); w = lerp(fa, fb, e); }
+  }
+  return w;
+}
+
+/* Hagit's perch: which digit she stands on, with hops between them */
+const PERCH = [[0, 0], [5.15, 1], [7.65, 2], [10.15, 3]]; // [time she leaves, target]
+function topOf(i, ch) { const g = glyph(ch); return { x: LAY.cxs[i] + (ch === '2' ? -g.w * .02 : 0), y: -g.h / 2 + (ch === '6' ? 8 : ch === '7' ? 2 : ch === '2' ? 10 : 6) }; }
+function hagitAt(t, chars) {
+  const hop = .55;
+  let from = 0, to = 0, k = 1;
+  for (let j = 1; j < PERCH.length; j++) {
+    const [ts, tgt] = PERCH[j];
+    if (t >= ts) { from = tgt; to = tgt; k = 1; }
+    if (t >= ts && t < ts + hop) { from = PERCH[j - 1][1]; to = tgt; k = (t - ts) / hop; }
+  }
+  const a = topOf(from, chars[from]), b = topOf(to, chars[to]);
+  let x = lerp(a.x, b.x, ease(k)), y = lerp(a.y, b.y, k) - Math.sin(Math.PI * k) * 170;
+  // the big jump while the 6 turns into a 7
+  const j0 = 14.55, j1 = 15.75;
+  if (t > j0 && t < j1) { const q = (t - j0) / (j1 - j0); y -= Math.sin(Math.PI * q) * 240; }
+  return { x, y, air: k < 1 || (t > j0 && t < j1) };
+}
+
+/* ---------- text helpers ---------- */
+function text(s, x, y, font, color, alpha, align = 'center', rtl = false, track = 0) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align;
+  ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.letterSpacing = track + 'px'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(s, x, y); ctx.restore();
+}
+const rise = (t, a, len = .6) => (1 - easeOut((t - a) / len)) * 26;
+
+/* ---------- frame ---------- */
+function render(t) {
+  // background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, C.peach); bg.addColorStop(.42, C.cream); bg.addColorStop(1, '#f7f0e7');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  const cam = camAt(t);
+  const FLIP0 = 14.6, FLIP1 = 15.7;
+  const phi = Math.PI * ease((t - FLIP0) / (FLIP1 - FLIP0));
+  const chars = ['2', '0', '2', phi > Math.PI / 2 ? '7' : '6'];
+  const yaw = Math.sin(t * .7) * .32 + (cam.focus >= 0 ? 0 : 0);
+
+  ctx.save();
+  ctx.translate(BASE.x, BASE.y + 120 * (cam.s - (W - 80) / LAY.total) / (1.55 - (W - 80) / LAY.total) * 0);
+  ctx.scale(cam.s, cam.s);
+  ctx.translate(-cam.x, -cam.y);
+
+  // digits: draw the ones that are further from the camera first
+  fit0 = (W - 80) / LAY.total; zoomOut = clamp(1 - (cam.s - fit0) / (1.25 - fit0) * 1.6);
+  const order = [0, 1, 2, 3];
+  for (const i of order) {
+    let ch = chars[i], p = 0, mode = 'media';
+    if (i === 3) { p = phi > Math.PI / 2 ? phi - Math.PI : phi; if (phi > Math.PI / 2) mode = 'empty'; }
+    const dim = .28 + .72 * focusW(i, t);
+    const localYaw = yaw + (LAY.cxs[i] - cam.x) / 2600;
+    drawDigit(ch, LAY.cxs[i], 0, localYaw, p, mode, frameOf(WORLDS[i], t + i * 1.3), t, (1 - dim) * .8, WORLDS[i]);
+    // label under each digit
+    const lbl = i === 3 && phi > Math.PI / 2 ? 'העולם שלך' : WORLDS[i].name;
+    const lf = i === 3 ? 1 - clamp(Math.abs(phi - Math.PI / 2) < .9 ? 1 - Math.abs(phi - Math.PI / 2) / .9 : 0) : 1;
+    const isHe = i === 3 && phi > Math.PI / 2;
+    text(lbl, LAY.cxs[i], LAY.h / 2 + 92, isHe ? '700 40px Heebo' : '500 40px "Cormorant Garamond"', isHe ? C.copper : C.ink,
+      dim * lf * zoomOut, 'center', isHe, isHe ? 0 : 6);
+  }
+
+  // Hagit
+  const hg = hagitAt(t, chars);
+  const SIT = 16.05;
+  const pose = t >= SIT ? 'sit' : hg.air ? 'jump' : 'stand';
+  const him = img[HAGIT[pose]];
+  if (him) {
+    const zb = 1 - zoomOut, hh = (pose === 'sit' ? 330 : 380) - 60 * zb, hw = him.width * hh / him.height;
+    const seat = pose === 'sit' ? .55 : 1;           // which height of the picture rests on the digit
+    let sq = 1;                                       // small squash when she lands or sits down
+    const land = [5.15, 7.65, 10.15, 15.75].map(x => x + .55).concat([SIT]);
+    for (const l of land) if (t >= l - (l === SIT ? 0 : .55) && t < l + .25 && t >= l) sq = 1 - .07 * Math.sin(Math.PI * (t - l) / .25);
+    ctx.save(); ctx.translate(hg.x, hg.y + 4);
+    if (!hg.air) { ctx.fillStyle = 'rgba(70,40,25,.2)'; ctx.beginPath(); ctx.ellipse(0, 0, hw * (pose === 'sit' ? .48 : .22), 9, 0, 0, 7); ctx.fill(); }
+    ctx.scale(1 / Math.sqrt(sq), sq);
+    ctx.drawImage(him, -hw / 2, -hh * seat, hw, hh);
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // ---- screen text ----
+  text('BRAND WORLDS STUDIO', W / 2, 150, '500 34px "Cormorant Garamond"', C.copper, zoomOut, 'center', false, 9);
+
+  // opening line
+  const a1 = fade(t, -1, 2.6, .4);
+  text('שנה של עולמות שיצרתי', W / 2, 1500 + rise(t, -1), '700 74px Heebo', C.ink, a1, 'center', true);
+  text('2026', W / 2, 1580, 'italic 500 46px "Cormorant Garamond"', C.copper, a1, 'center', false, 4);
+
+  // world captions while zoomed in
+  const caps = [[3.3, 5.0], [5.8, 7.5], [8.3, 10.0], [10.8, 12.5]];
+  caps.forEach(([a, b], i) => {
+    const al = fade(t, a, b, .35), w = WORLDS[i];
+    text(w.no, W / 2, 1478 + rise(t, a), 'italic 500 44px "Cormorant Garamond"', C.copper, al, 'center', false, 3);
+    text(w.name, W / 2, 1580 + rise(t, a), '500 104px "Cormorant Garamond"', C.ink, al, 'center', false, 8);
+    text(w.line, W / 2, 1660 + rise(t, a), '400 44px Heebo', C.ink, al, 'center', true);
+  });
+
+  // after the flip
+  const a2 = fade(t, 16.2, D + 5, .5);
+  text('איזה עולם נבנה יחד?', W / 2, 1500 + rise(t, 16.2), '700 76px Heebo', C.ink, a2, 'center', true);
+  const a3 = fade(t, 17.0, D + 5, .5);
+  text('ה־7 של 2027 שמור לעולם שלך', W / 2, 1585 + rise(t, 17.0), '400 46px Heebo', C.ink, a3, 'center', true);
+  const a4 = fade(t, 18.0, D + 5, .5);
+  text('HAGITANTEBI.CO.IL', W / 2, 1790, '500 34px "Cormorant Garamond"', C.copper, a4, 'center', false, 8);
+  const a5 = fade(t, -1, 15.8, .4);
+  text('HAGIT ANTEBI', W / 2, 1790, '500 30px "Cormorant Garamond"', C.ink, a5 * .7, 'center', false, 8);
+}
+
+async function boot() {
+  await document.fonts.load(`${FS}px Anton`); await document.fonts.load('700 40px Heebo');
+  await document.fonts.load('500 40px "Cormorant Garamond"'); await document.fonts.load('italic 500 40px "Cormorant Garamond"');
+  await document.fonts.load('400 40px Heebo');
+  const all = [...WORLDS.flatMap(w => w.files), ...Object.values(HAGIT)];
+  for (let i = 0; i < all.length; i += 40) await Promise.all(all.slice(i, i + 40).map(load));
+  layout(); render(0);
+  window.D = D; window.render = render; window.ready = true;
+}
+boot();
+</script>
+</body></html>
