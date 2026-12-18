@@ -436,6 +436,25 @@
     .femme .f-photos{order:2;margin-top:10px}
   }
 
+  /* ═══════════ DANS LA RUE: the world outside the screen ═══════════ */
+  .rue{background:var(--linen);padding:100px 24px 96px}
+  .rue .r-head{text-align:center;max-width:620px;margin:0 auto 44px}
+  .rue .r-head .kicker{margin-bottom:12px}
+  .rue .r-head h2{font-size:clamp(26px,3vw,40px);font-weight:300}
+  .rue .r-head h2 b{font-weight:600;color:var(--olive)}
+  .rue .r-head .sub{font-weight:300;color:var(--ink-soft);margin-top:12px}
+  .rue .r-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px)}
+  .rue figure{margin:0}
+  .rue figure.r-wide{grid-column:1/-1}
+  .rue figure img{display:block;width:100%;height:auto;border-radius:4px;background:var(--sage-soft)}
+  .rue figcaption{margin-top:10px;font-size:14px;font-weight:400;color:var(--ink-soft)}
+  .rue .fine{max-width:1180px;margin:30px auto 0;font-size:14px;font-weight:400;color:var(--ink-soft)}
+  @media(max-width:700px){
+    .rue{padding:72px 16px 68px}
+    .rue .r-grid{grid-template-columns:repeat(2,1fr)}
+    .rue figure.r-last{grid-column:1/-1}
+  }
+
   /* ═══════════ CTA ═══════════ */
   .invite{
     text-align:center;padding:110px 24px;
@@ -823,6 +842,23 @@ document.addEventListener('DOMContentLoaded', function () {
         sizes="(max-width:900px) 46vw, 26vw" alt="אשת ELVÉA יוצאת מהחנות עם שקיות המותג" loading="lazy">
     </div>
   </div>
+</section>
+
+<!-- ═══════════ DANS LA RUE ═══════════ -->
+<section class="rue" id="street" aria-labelledby="streetH">
+  <div class="r-head">
+    <div class="kicker">Dans la rue</div>
+    <h2 id="streetH">אותו עלה, <b>גם ברחוב.</b></h2>
+    <p class="sub">העולם לא נגמר במסך. אותו קו של עלה ואותו ירוק זית ממשיכים אל חזית החנות, אל השלט, אל השקית ואל המדף באמבטיה.</p>
+  </div>
+  <div class="r-grid">
+    <figure class="r-wide"><img src="assets/street/shopfront.webp" srcset="assets/street/shopfront-m.webp 800w, assets/street/shopfront.webp 1400w" sizes="(max-width:1228px) 100vw, 1180px" width="1400" height="860" loading="lazy" decoding="async" alt="חזית חנות ELVÉA באבן בהירה, אותיות המותג מעל חלון ראווה רחב, ובפנים דלפק מעוגל וסמל העלה על הקיר"><figcaption>החזית</figcaption></figure>
+    <figure><img src="assets/street/blade-sign.webp" width="800" height="1000" loading="lazy" decoding="async" alt="שלט עגול בירוק זית על קיר אבן, ועליו סמל העלה של ELVÉA בקו שמנת אחד"><figcaption>השלט</figcaption></figure>
+    <figure><img src="assets/street/bag-walking.webp" width="800" height="1000" loading="lazy" decoding="async" alt="אישה בחולצת פשתן הולכת ברחוב עם שקית נייר בירוק זית, סמל העלה של ELVÉA מוטבע עליה"><figcaption>השקית</figcaption></figure>
+    <figure class="r-last"><img src="assets/street/bathroom.webp" width="800" height="1000" loading="lazy" decoding="async" alt="קרם פתוח ובקבוק משאבה של ELVÉA על משטח אבן באמבטיה ביתית, ומאחוריהם השתקפות של אישה במראה"><figcaption>המדף באמבטיה</figcaption></figure>
+    <figure class="r-wide"><img src="assets/street/billboard.webp" srcset="assets/street/billboard-m.webp 800w, assets/street/billboard.webp 1400w" sizes="(max-width:1228px) 100vw, 1180px" width="1400" height="788" loading="lazy" decoding="async" alt="שלט חוצות של ELVÉA Botanical Skin Science מעל כביש חוף: בקבוק הסרום ליד פרח קמליה לבן"><figcaption>שלט החוצות</figcaption></figure>
+  </div>
+  <p class="fine"><span dir="ltr">ELVÉA°</span>&lrm; הוא מותג קונספט בדיוני. התמונות הן הדמיות AI, והחנות ברחוב לא קיימת.</p>
 </section>
 
 <!-- ═══════════ CTA ═══════════ -->
