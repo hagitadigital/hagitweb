@@ -296,6 +296,18 @@ document.addEventListener('DOMContentLoaded', function () {
   @media(max-width:900px){.shelf{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:480px){.shelf{grid-template-columns:1fr 1fr;gap:10px 12px}.p-card .pic{height:190px}.p-card .role{font-size:13px}.p-card .add{padding:10px 18px;font-size:14px}}
 
+  /* ---------- street: the world outside the screen ---------- */
+  #street{background:#DCE3EB;color:#1E2A38;padding:clamp(90px,14vh,160px) 0 clamp(80px,12vh,140px)}
+  #street h2{font-size:clamp(32px,4vw,58px);margin-bottom:12px}
+  #street .eyebrow{color:#6E8399}
+  #street .intro{max-width:56ch;margin-bottom:48px}
+  #street .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
+  #street figure{margin:0}
+  #street figure img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:var(--poudre)}
+  #street figcaption{margin-top:10px;font-size:14.5px;color:#56697D}
+  #street .fine{margin-top:clamp(24px,4vw,36px);font-size:14px;color:#56697D}
+  @media(max-width:860px){#street .grid{grid-template-columns:repeat(2,1fr)}}
+
   /* ---------- brand footer ---------- */
   footer.brand{background:var(--nuit);color:#E6E1EA;padding:64px var(--gutter) 28px}
   footer.brand .cols{max-width:1240px;margin:0 auto 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -579,13 +591,34 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </section>
 
+<section id="street" aria-labelledby="streetH">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Dans la rue</span>
+      <h2 id="streetH">אותה דלת, גם ברחוב.</h2>
+      <p class="intro">העולם לא נגמר במסך. כך <span dir="ltr">VELUNE°</span>&lrm; נראה ברחוב ובבית: חזית, שלט, שקית, מארז על סף הדלת, שידה בחדר השינה. החלטה אחת חוזרת בכולם: הקשת שנפתחת, אבן כחלחלה ונגיעה אחת של אדום ליצ׳י.</p>
+    </div>
+    <div class="grid">
+      <figure><img src="assets/street/shopfront.webp" width="720" height="1280" loading="lazy" decoding="async" alt="חזית הבוטיק של VELUNE באבן כחלחלה בהירה: קשת אחת גבוהה, דלת כפולה פתוחה למחצה ומאחוריה גן עם מים ועץ ליצ׳י"><figcaption>החזית</figcaption></figure>
+      <figure><img src="assets/street/blade-sign.webp" width="720" height="1280" loading="lazy" decoding="async" alt="שלט תלוי של VELUNE באבן כחלחלה בצורת קשת, שם המותג חרוט ונקודה אחת באדום ליצ׳י, על קיר אבן בסמטה"><figcaption>השלט</figcaption></figure>
+      <figure><img src="assets/street/bag-walking.webp" width="720" height="1280" loading="lazy" decoding="async" alt="אישה בשמלת פשתן הולכת ברחוב עם שקית בכחול אבקה, קשת מוטבעת עליה וסרט באדום ליצ׳י על הידית"><figcaption>השקית</figcaption></figure>
+      <figure><img src="assets/street/doorstep-box.webp" width="720" height="1280" loading="lazy" decoding="async" alt="קופסת האבן של VELUNE, שתי דלתות וקשת מוטבעת, עומדת על שטיח הכניסה לדירה ולידה ענף אקליפטוס"><figcaption>המארז על סף הדלת</figcaption></figure>
+      <figure><img src="assets/street/unboxing.webp" width="720" height="1280" loading="lazy" decoding="async" alt="ידיים פותחות את שתי הדלתות של קופסת VELUNE על מיטה: קטיפה באדום ליצ׳י ובקבוק בושם ורדרד בגומחה"><figcaption>הפתיחה</figcaption></figure>
+      <figure><img src="assets/street/dresser.webp" width="720" height="1280" loading="lazy" decoding="async" alt="בקבוק Crépuscule של VELUNE על שידת שיש בחדר שינה באור דמדומים סגול, ליד מגש כסף עם טבעות ופרח איריס יבש"><figcaption>על השיש בבית</figcaption></figure>
+      <figure><img src="assets/street/morning-spray.webp" width="720" height="1280" loading="lazy" decoding="async" alt="יד אחת מחזיקה את בקבוק Aube של VELUNE ומתיזה ליד חלון עם וילון לבן, באור בוקר כחלחל, והכתף רכה ברקע"><figcaption>ריח על העור</figcaption></figure>
+      <figure><img src="assets/street/poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="כרזה מוארת של VELUNE בתחנת אוטובוס בשעת ערב: שלושה בקבוקים תחת שלוש קשתות בשלוש שעות של היום"><figcaption>הכרזה</figcaption></figure>
+    </div>
+    <p class="fine"><span dir="ltr">VELUNE°</span>&lrm; הוא מותג קונספט בדיוני. התמונות הן הדמיות AI, והבוטיק ברחוב לא קיים.</p>
+  </div>
+</section>
+
 <footer class="brand" aria-label="VELUNE footer">
   <div class="cols">
     <div>
       <a class="logo" href="#top">VELUNE°<small>MAISON DE PARFUM</small></a>
       <p style="margin-top:16px;max-width:34ch">בושם הוא לא ריח. הוא מקום.<br>גן אחד, דלת אחת, שלוש שעות ביום.</p>
     </div>
-    <div><h4>Navigation</h4><ul><li><a href="#allee">הגן</a></li><li><a href="#fruit">הפרי</a></li><li><a href="#heures">השעות</a></li><li><a href="#muse">המוזה</a></li><li><a href="#ecrin">הקופסה</a></li><li><a href="#boutique">הבוטיק</a></li></ul></div>
+    <div><h4>Navigation</h4><ul><li><a href="#allee">הגן</a></li><li><a href="#fruit">הפרי</a></li><li><a href="#heures">השעות</a></li><li><a href="#muse">המוזה</a></li><li><a href="#ecrin">הקופסה</a></li><li><a href="#boutique">הבוטיק</a></li><li><a href="#street">ברחוב</a></li></ul></div>
     <div><h4>Les Trois Heures</h4><ul><li><a href="#boutique">AUBE · שחר</a></li><li><a href="#boutique">FLORAISON · פריחה</a></li><li><a href="#boutique">CRÉPUSCULE · דמדומים</a></li><li><a href="#boutique">Le Coffret des Trois Heures</a></li></ul></div>
     <div><h4>La Maison</h4><ul><li>שדרות בן גוריון 12, חיפה</li><li>ראשון–חמישי 10:00–19:00</li><li>שישי 10:00–14:00</li><li>הבוטיק פתוח לביקור בלי תיאום</li></ul></div>
   </div>
