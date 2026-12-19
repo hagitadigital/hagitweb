@@ -805,6 +805,36 @@
   .world-presenter img{border-radius:26px;filter:none;margin-bottom:88px;
       box-shadow:0 40px 70px -30px rgba(0,0,0,.65)}
   @media(max-width:880px){.world-presenter img{margin-bottom:56px}}
+  /* IL MONDO gallery */
+  .mondo{max-width:1240px;margin:0 auto;padding:110px 5vw 40px}
+  .mondo-head{text-align:center;margin-bottom:56px}
+  .mondo-head h2{font-family:var(--display);font-size:clamp(38px,6.4vw,78px);font-weight:500;line-height:1.05;margin-top:10px}
+  .mondo-head h2 .soft{font-weight:300;color:var(--gold)}
+  .mondo-head p{margin-top:14px;color:var(--ink-soft);font-size:17px;max-width:500px;margin-inline:auto;line-height:1.6}
+  .mondo-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,13vw,170px);gap:14px;direction:ltr}
+  .mondo-item{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#2D1912}
+  .mondo-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .mondo-item:hover img{transform:scale(1.04)}
+  .mondo-item figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 16px;direction:rtl;text-align:right;
+        color:var(--cream);font-size:15px;line-height:1.4;background:linear-gradient(180deg,transparent,rgba(26,13,8,.72))}
+  .mondo-item figcaption .k{display:block;font-family:var(--italic);font-style:italic;font-size:17px;color:var(--gold-soft);direction:ltr;text-align:right}
+  .m-a{grid-column:1/9;grid-row:1/3}
+  .m-b{grid-column:9/13;grid-row:1/4}
+  .m-c{grid-column:1/5;grid-row:3/5}
+  .m-d{grid-column:5/9;grid-row:3/7}
+  .m-e{grid-column:9/13;grid-row:4/7}
+  .m-f{grid-column:1/5;grid-row:5/7}
+  .m-f img{object-position:50% 70%}
+  @media (max-width:680px){
+    .mondo{padding:78px 5vw 20px}
+    .mondo-head{margin-bottom:36px}
+    .mondo-grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px;grid-auto-flow:dense}
+    .mondo-item{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5;border-radius:16px}
+    .m-a{grid-column:1/3!important;aspect-ratio:16/10}
+    .m-c{grid-column:1/3!important;aspect-ratio:1/1}
+    .mondo-item figcaption{font-size:13px;padding:34px 12px 11px}
+    .mondo-item figcaption .k{font-size:15px}
+  }
         :where(img[width][height]){height:auto}
     </style>
 
@@ -867,7 +897,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <a href="#rituale">Il Rituale</a>
       <a href="#collection">La Collezione</a>
       <a href="#scatola">La Scatola</a>
-      <a href="#world">Il Mondo</a>
+      <a href="#mondo">Il Mondo</a>
     </div>
   </nav>
 
@@ -1245,6 +1275,41 @@ document.addEventListener('DOMContentLoaded', function () {
   </section>
 
   <!-- WORLD — closing campaign frame -->
+  <!-- IL MONDO — realistic editorial gallery -->
+  <section class="mondo" id="mondo">
+    <div class="mondo-head reveal">
+      <div class="kicker">Il Mondo · <span class="italic">Life with MELTÉ°</span></div>
+      <h2>העולם <span class="soft">מחוץ לכוס.</span></h2>
+      <p>ככה MELTÉ° חי ביום יום: בבית קפה במילאנו, על אדן חלון בחורף ובשולחן קיץ בגינה.</p>
+    </div>
+    <div class="mondo-grid">
+      <figure class="mondo-item m-a reveal">
+        <img src="images/melte/mondo-5.webp" srcset="images/melte/mondo-5-m.webp 760w, images/melte/mondo-5.webp 1400w" sizes="(max-width:680px) 100vw, 45vw" width="1400" height="788" alt="דלפק בוטיק שוקולד איטלקי מעץ אגוז ופליז, ועליו חמש כוסות MELTÉ° בחמשת הגוונים" loading="lazy" decoding="async">
+        <figcaption><span class="k">La Bottega</span>הדלפק, בשורה אחת.</figcaption>
+      </figure>
+      <figure class="mondo-item m-b reveal">
+        <img src="images/melte/mondo-1.webp" srcset="images/melte/mondo-1-m.webp 760w, images/melte/mondo-1.webp 1400w" sizes="(max-width:680px) 100vw, 45vw" width="1120" height="1400" alt="יד מחזיקה כוס Dark Velvet ליד שולחן שיש בבית קפה במילאנו, אספרסו ועיתון ברקע, באור בוקר" loading="lazy" decoding="async">
+        <figcaption><span class="k">Milano, 8:40</span>בוקר אחד, כוס אחת.</figcaption>
+      </figure>
+      <figure class="mondo-item m-c reveal">
+        <img src="images/melte/mondo-3.webp" srcset="images/melte/mondo-3-m.webp 760w, images/melte/mondo-3.webp 1400w" sizes="(max-width:680px) 100vw, 45vw" width="1400" height="1400" alt="צילום מלמעלה של חמש כוסות MELTÉ° על משטח אבן, וסביב כל אחת המרכיבים שלה: קקאו, קרמל ומלח, פירות יער, שוקולד חלב ופיסטוק" loading="lazy" decoding="async">
+        <figcaption><span class="k">Gli Ingredienti</span>כל כוס והמרכיבים שלה.</figcaption>
+      </figure>
+      <figure class="mondo-item m-d reveal">
+        <img src="images/melte/mondo-2.webp" srcset="images/melte/mondo-2-m.webp 760w, images/melte/mondo-2.webp 1400w" sizes="(max-width:680px) 100vw, 45vw" width="1120" height="1400" alt="קופסת מתנה חומה עם סרט זהב ובתוכה חמש כוסות MELTÉ°, על שיש לבן באור יום" loading="lazy" decoding="async">
+        <figcaption><span class="k">La Scatola</span>חמישה טעמים בקופסה אחת.</figcaption>
+      </figure>
+      <figure class="mondo-item m-e reveal">
+        <img src="images/melte/mondo-4.webp" srcset="images/melte/mondo-4-m.webp 760w, images/melte/mondo-4.webp 1400w" sizes="(max-width:680px) 100vw, 45vw" width="1120" height="1400" alt="כוס Golden Caramel על אדן חלון מעץ ליד שרוול מעיל צמר, שלג מאחורי הזכוכית" loading="lazy" decoding="async">
+        <figcaption><span class="k">Inverno</span>קרמל ליד החלון.</figcaption>
+      </figure>
+      <figure class="mondo-item m-f reveal">
+        <img src="images/melte/mondo-6.webp" srcset="images/melte/mondo-6-m.webp 760w, images/melte/mondo-6.webp 1400w" sizes="(max-width:680px) 100vw, 45vw" width="1120" height="1400" alt="כוס פיסטוק על שולחן פשתן בגינה איטלקית, ליד ספר פתוח ומשקפי קריאה, באור קיץ מסונן" loading="lazy" decoding="async">
+        <figcaption><span class="k">Estate</span>פיסטוק, ספר וצל.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="world" id="world">
     <div class="world-grid">
       <div class="world-text reveal">
