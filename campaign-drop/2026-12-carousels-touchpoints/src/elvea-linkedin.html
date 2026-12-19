@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ELVÉA° · קרוסלה · כולם רואים סרום</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Assistant:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="studio.css" rel="stylesheet">
+<style>
+:root{
+  --cream:#F0EADD;--linen:#F7F3E9;--sand:#E5DBC8;--sage-soft:#DFE3CE;--sage:#B9C1A2;
+  --olive:#55613F;--olive-deep:#3E4930;--ink:#2E3526;--ink-soft:#5D6550;--nectar:#E9DABC;
+  --lat:'Cormorant Garamond',serif;--he:'Assistant',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfd1c3;font-family:var(--he);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--linen)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+img{display:block;width:100%;height:100%;object-fit:cover}
+figure{position:relative;overflow:hidden}
+
+.tag{position:absolute;top:44px;right:52px;z-index:5;display:flex;gap:14px;align-items:center;font-family:var(--lat);font-size:30px;letter-spacing:.14em;color:var(--olive-deep)}
+.tag .no{border:1.5px solid currentColor;border-radius:40px;padding:4px 20px 2px;font-weight:500}
+.tag .w{letter-spacing:.32em;font-size:24px}
+.foot{position:absolute;bottom:40px;left:52px;right:52px;z-index:5;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--ink-soft)}
+.foot .pg{font-family:var(--lat);font-size:26px;letter-spacing:.12em}
+.on-photo .tag,.on-photo .foot{color:var(--linen);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.fil{width:240px;height:24px}
+.fil path{fill:none;stroke:var(--olive);stroke-width:2}
+.fil circle{fill:var(--olive)}
+
+.kicker{font-size:28px;font-weight:600;letter-spacing:.06em;color:var(--olive)}
+.kicker.ltr{font-family:var(--lat);font-weight:500;font-style:italic;font-size:34px;letter-spacing:.04em}
+h1,h2{font-family:var(--he);font-weight:300;line-height:1.12;color:var(--ink)}
+h2{font-size:72px}
+h2 b{font-weight:600;color:var(--olive-deep)}
+p.body{font-size:34px;line-height:1.5;font-weight:300}
+figcaption{position:absolute;bottom:18px;right:18px;background:rgba(247,243,233,.92);color:var(--olive-deep);font-size:22px;padding:6px 16px;border-radius:30px}
+
+/* 01 opener */
+.s1 .photo{position:absolute;inset:0}
+.s1 .photo img{object-position:50% 40%}
+.s1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,36,24,.35) 0%,rgba(30,36,24,0) 20%,rgba(30,36,24,.1) 40%,rgba(30,36,24,.9) 100%)}
+.s1 .copy{position:absolute;right:64px;left:64px;bottom:150px;z-index:4}
+.s1 h1{color:var(--linen);font-size:112px;line-height:1.06;font-weight:300}
+.s1 h1 .l2{display:block;font-weight:600;color:var(--nectar)}
+.s1 .lead{margin-top:30px;font-size:34px;font-weight:300;color:var(--linen)}
+
+/* 02 stacked landscapes */
+.stack{position:absolute;top:0;left:0;right:0;height:930px;display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.txt{position:absolute;top:985px;right:64px;left:64px}
+.txt h2{font-size:66px;margin-top:12px}
+.txt p.body{margin-top:20px}
+
+/* 03 pair */
+.pair{position:absolute;top:0;left:0;right:0;height:930px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* 04 language */
+.s4 .st-inner{background:var(--cream)}
+.s4 .sym{position:absolute;top:140px;left:60px;width:470px;height:500px}
+.s4 .sym path{fill:none;stroke:var(--olive);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.s4 .sym circle{fill:var(--olive-deep)}
+.s4 .side{position:absolute;top:150px;right:64px;width:470px}
+.s4 .big{font-size:62px;font-weight:300;line-height:1.15;margin-top:20px}
+.s4 .big b{font-weight:600;color:var(--olive-deep)}
+.s4 .legend{position:absolute;top:690px;right:64px;left:64px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.s4 .legend div{border-top:2px solid var(--olive);padding-top:16px}
+.s4 .legend .n{font-family:var(--lat);font-style:italic;font-size:30px;color:var(--olive)}
+.s4 .legend .t{font-size:42px;font-weight:600;margin-top:4px}
+.s4 .legend .d{font-size:27px;color:var(--ink-soft);margin-top:2px}
+.s4 .fr{position:absolute;top:960px;right:64px;left:64px;display:flex;justify-content:space-between;font-family:var(--lat);font-style:italic;font-size:40px;color:var(--olive-deep);border-top:1px solid rgba(46,53,38,.2);border-bottom:1px solid rgba(46,53,38,.2);padding:20px 0}
+.s4 .sw{position:absolute;top:1090px;right:64px;display:flex;gap:16px}
+.s4 .sw span{width:90px;height:54px;border-radius:6px;border:1px solid rgba(46,53,38,.15)}
+.s4 .swn{position:absolute;top:1152px;right:64px;display:flex;gap:16px}
+.s4 .swn span{width:90px;text-align:center;font-size:20px;color:var(--ink-soft)}
+
+/* 05 strategy */
+.s5 .photo{position:absolute;top:0;left:0;right:0;height:640px}
+.s5 .photo img{object-position:60% 50%}
+.s5 .block{position:absolute;top:700px;right:64px;left:64px}
+.s5 .promise{font-size:64px;font-weight:300;line-height:1.18;margin-top:16px}
+.s5 .promise b{font-weight:600;color:var(--olive-deep)}
+.s5 .en{font-family:var(--lat);font-style:italic;font-size:38px;color:var(--olive);margin-top:16px}
+.s5 .row{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px;border-top:1px solid rgba(46,53,38,.2);padding-top:26px}
+.s5 .row .k{font-size:26px;font-weight:600;color:var(--olive)}
+.s5 .row .v{font-size:30px;line-height:1.45;margin-top:6px;font-weight:300}
+
+/* 06 experience */
+.s6 .top{position:absolute;top:0;left:0;right:0;height:500px}
+.s6 .duo{position:absolute;top:510px;left:0;right:0;height:330px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.s6 .txt{top:885px}
+.s6 ol{list-style:none;display:flex;gap:28px;margin-top:26px}
+.s6 ol li{flex:1;font-size:27px;line-height:1.4;font-weight:300;border-top:2px solid var(--sage);padding-top:12px}
+.s6 ol li b{display:block;font-family:var(--lat);font-style:italic;font-size:32px;font-weight:500;color:var(--olive)}
+
+/* 07 emotion */
+.s7 .st-inner{background:var(--olive-deep)}
+.s7 .photo{position:absolute;top:0;left:0;right:0;height:760px}
+.s7 .photo img{object-position:50% 40%}
+.s7 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(62,73,48,0) 55%,var(--olive-deep) 100%)}
+.s7 .inner{position:absolute;top:760px;right:64px;left:64px;color:var(--linen)}
+.s7 .kicker{color:var(--sage)}
+.s7 h2{color:var(--linen);font-size:62px;margin-top:14px}
+.s7 h2 b{color:var(--nectar)}
+.s7 ul{list-style:none;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}
+.s7 li{font-size:29px;font-weight:300;padding-right:26px;position:relative;color:var(--linen)}
+.s7 li::before{content:"";position:absolute;right:0;top:16px;width:10px;height:10px;border-radius:50%;background:var(--sage)}
+
+/* 08 rule */
+.s8 .photo{position:absolute;top:0;right:0;width:520px;height:100%}
+.s8 .photo img{object-position:42% 50%}
+.s8 .inner{position:absolute;top:150px;left:56px;width:450px}
+.s8 h2{font-size:56px;margin-top:18px}
+.rule{margin-top:40px;border-top:1px solid rgba(46,53,38,.2)}
+.rule div{padding:22px 0;border-bottom:1px solid rgba(46,53,38,.2)}
+.rule .k{font-size:24px;color:var(--ink-soft)}
+.rule .v{font-size:38px;font-weight:600;margin-top:6px;line-height:1.2;color:var(--olive-deep)}
+.rule .v small{display:block;font-size:25px;font-weight:300;color:var(--ink);margin-top:8px;line-height:1.4}
+.rule .v.bad{color:#8a5a3c}
+
+/* 09 close */
+.s9{background:var(--sage-soft)}
+.s9 .strip{position:absolute;top:0;left:0;right:0;height:430px}
+.s9 .strip img{object-position:50% 55%}
+.s9 .inner{position:absolute;top:520px;right:64px;left:64px}
+.s9 h2{font-size:88px;line-height:1.08;font-weight:300}
+.s9 h2 b{font-weight:600}
+.s9 .q{font-size:60px;font-weight:300;color:var(--olive-deep);margin-top:22px}
+.s9 .cta{margin-top:70px;background:var(--olive-deep);color:var(--linen);border-radius:18px;padding:30px 40px;font-size:32px;line-height:1.45;font-weight:300}
+.s9 .cta b{font-weight:600;color:var(--nectar)}
+.s9 .disc{position:absolute;bottom:96px;right:64px;left:64px;font-size:21px;color:var(--ink-soft)}
+
+/* phone with the live site */
+.phone{position:relative;border-radius:54px;background:#1d1a18;padding:12px;box-shadow:0 24px 50px rgba(40,28,20,.28)}
+.phone img{border-radius:43px;width:100%;height:auto;display:block}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#1d1a18;z-index:2}
+.grid3 figure{position:relative;overflow:hidden;margin:0}
+.grid3 figure figcaption{position:absolute;bottom:18px;right:18px;background:rgba(255,253,249,.92);font-size:22px;padding:6px 16px;border-radius:30px}
+.sitecell{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sitecell figcaption{position:absolute;bottom:18px;right:18px;border-radius:30px;font-size:22px;padding:6px 16px}
+.s1 .st-win .copy{bottom:56px;right:56px;left:56px}
+.s1.st h1{font-size:104px}
+.s3 .grid3{position:absolute;top:0;right:0;left:0;height:930px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 420px;grid-template-rows:minmax(0,1fr);gap:10px}
+.s3 .grid3 .sitecell{background:var(--sage-soft)}
+.s3 .grid3 .sitecell figcaption{background:rgba(247,243,233,.92);color:var(--olive-deep)}
+.s3 .grid3 .phone{width:350px}
+.st-inner{background:var(--linen)}
+.s1.st h1{font-size:96px}
+</style>
+</head>
+<body>
+
+<!-- 01 · OPENER (studio frame + realism) -->
+<section class="slide s1 st" data-n="01">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win">
+    <div class="photo"><img src="img/elvea/blade-sign.webp" alt="" style="object-position:50% 40%"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <h1>כולם רואים סרום.<span class="l2">אני רואה עולם מותג.</span></h1>
+      <p class="lead">עלה, טיפה, ונקודה אחת ביניהם. ומשם, כל נקודת מגע.</p>
+    </div>
+  </div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">01 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 02 · REALISM: street -->
+<section class="slide s2 st" data-n="02">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="stack">
+    <figure><img src="img/elvea/shopfront.webp" alt="" style="object-position:50% 45%"><figcaption>החזית</figcaption></figure>
+    <figure><img src="img/elvea/billboard.webp" alt="" style="object-position:50% 40%"><figcaption>שלט החוצות</figcaption></figure>
+  </div>
+  <div class="txt">
+    <div class="kicker ltr" style="text-align:right">Dans la rue</div>
+    <h2>ברחוב: <b>אותו עלה, אותו ירוק זית.</b></h2>
+    <p class="body">העולם לא נגמר במסך. הקו מהסמל ממשיך אל החזית, אל השלט ואל הכביש.</p>
+  </div>
+  <div class="foot"><svg class="fil" viewBox="0 0 240 24"><path d="M2,14 C80,14 150,6 232,12"/><circle cx="232" cy="12" r="4"/></svg><span class="pg ltr">02 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">02 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 03 · REALISM: bag to screen -->
+<section class="slide s3 st" data-n="03">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="grid3">
+    <figure><img src="img/elvea/bag-walking.webp" alt="" style="object-position:40% 50%"><figcaption>השקית</figcaption></figure>
+    <figure><img src="img/elvea/bathroom.webp" alt="" style="object-position:50% 50%"><figcaption>המדף באמבטיה</figcaption></figure>
+    <div class="sitecell"><div class="phone"><img src="img/elvea/site.webp" alt=""></div><figcaption>האתר</figcaption></div>
+  </div>
+  <div class="txt">
+    <div class="kicker ltr" style="text-align:right">À la maison · à l'écran</div>
+    <h2>מהשקית ועד המסך: <b>הקו לא נשבר.</b></h2>
+    <p class="body">אותו קו של עלה על השקית ביד, על הבקבוק ליד הכיור, ובאתר שנפתח בפרח. היא לא צריכה לקרוא את השם כדי לדעת.</p>
+  </div>
+  <div class="foot"><svg class="fil" viewBox="0 0 240 24"><path d="M2,14 C80,14 150,6 232,12"/><circle cx="232" cy="12" r="4"/></svg><span class="pg ltr">03 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">03 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 04 · LANGUAGE -->
+<section class="slide s4 st" data-n="04">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win"><div class="st-inner">
+  <svg class="sym" viewBox="30 20 360 380" aria-hidden="true">
+    <path d="M62,58 C152,50 196,118 201,198 C120,196 68,140 62,58 Z M74,70 C122,108 166,150 194,188"/>
+    <path d="M212,212 C244,252 266,282 266,312 A55,55 0 1 1 156,312 C156,282 178,252 212,212 Z"/>
+    <circle cx="206" cy="205" r="8"/>
+  </svg>
+  <div class="side">
+    <div class="kicker">השפה</div>
+    <div class="big">בטבע, <b>שום דבר לא פועל לבד.</b></div>
+    <p class="body" style="margin-top:22px;font-size:30px">הסמל הוא לא איור של ענף. הוא כל תפיסת המותג, בקו אחד רציף.</p>
+  </div>
+  <div class="legend">
+    <div><div class="n ltr" style="text-align:right">Ligne 01</div><div class="t">עלה</div><div class="d">המקור הבוטני</div></div>
+    <div><div class="n ltr" style="text-align:right">Ligne 02</div><div class="t">טיפה</div><div class="d">הפורמולה המדויקת</div></div>
+    <div><div class="n ltr" style="text-align:right">Le Point</div><div class="t">נקודת המפגש</div><div class="d">העור שלך</div></div>
+  </div>
+  <div class="fr ltr"><span>La Rencontre</span><span>Le Fil Vert</span><span>La Promesse</span></div>
+  <div class="sw"><span style="background:var(--olive-deep)"></span><span style="background:var(--olive)"></span><span style="background:var(--sage)"></span><span style="background:var(--nectar)"></span><span style="background:var(--linen)"></span></div>
+  <div class="swn"><span>זית עמוק</span><span>זית</span><span>מרווה</span><span>צוף</span><span>פשתן</span></div>
+  <div class="foot"><span>מילים בצרפתית, קול רגוע, בלי סימני קריאה.</span><span class="pg ltr">04 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">04 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 05 · STRATEGY -->
+<section class="slide s5 st" data-n="05">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="photo"><img src="img/elvea/serum-rock.webp" alt=""></div>
+  <div class="block">
+    <div class="kicker">האסטרטגיה</div>
+    <div class="promise">הבטחה אחת: <b>טבע ומדע נפגשים על העור שלך.</b></div>
+    <div class="en ltr" style="text-align:right">Botanical ingredients. Precisely connected.</div>
+    <div class="row">
+      <div><div class="k">המתח שהיא פותרת</div><div class="v">טיפוח טוב לא צריך לבחור בין טבע למדע. הטבע מתחיל את הסיפור, והפורמולה משלימה אותו.</div></div>
+      <div><div class="k">למה אי אפשר להשוות</div><div class="v">אי אפשר להשוות מפגש בין טבע למדע לאחוז של רכיב פעיל.</div></div>
+    </div>
+  </div>
+  <div class="foot"><svg class="fil" viewBox="0 0 240 24"><path d="M2,14 C80,14 150,6 232,12"/><circle cx="232" cy="12" r="4"/></svg><span class="pg ltr">05 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">05 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 06 · EXPERIENCE -->
+<section class="slide s6 st" data-n="06">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win"><div class="st-inner">
+  <figure class="top"><img src="img/elvea/boutique-wide.webp" alt="" style="object-position:50% 50%"><figcaption>הבוטיק</figcaption></figure>
+  <div class="duo">
+    <figure><img src="img/elvea/collection-lineup.webp" alt="" style="object-position:50% 55%"></figure>
+    <figure><img src="img/elvea/gift-set.webp" alt="" style="object-position:55% 55%"></figure>
+  </div>
+  <div class="txt">
+    <div class="kicker">החוויה</div>
+    <h2 style="font-size:60px">לא עשרה שלבים. <b>כמה מוצרים שסומכים עליהם.</b></h2>
+    <ol>
+      <li><b class="ltr">Le Sérum</b>המפגש עצמו, בבקבוק. טיפה אחת בבוקר.</li>
+      <li><b class="ltr">La Crème</b>עוטף את הסרום ונשאר איתך כל היום.</li>
+      <li><b class="ltr">Le Coffret</b>כל הטקס בקופסה אחת, בלי שלב מיותר.</li>
+    </ol>
+  </div>
+  <div class="foot"><svg class="fil" viewBox="0 0 240 24"><path d="M2,14 C80,14 150,6 232,12"/><circle cx="232" cy="12" r="4"/></svg><span class="pg ltr">06 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">06 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 07 · EMOTION -->
+<section class="slide s7 on-photo st" data-n="07">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="photo"><img src="img/elvea/muse-walking.webp" alt=""></div>
+  <div class="inner">
+    <div class="kicker">הרגש · <span class="ltr">La Femme ELVÉA</span></div>
+    <h2>היא רואה את העלה והטיפה נפגשים, <b>ויודעת שהמפגש הוא העור שלה.</b></h2>
+    <ul>
+      <li>רגועה, אבל לא שקטה מדי</li>
+      <li>מטופחת בלי להתאמץ</li>
+      <li>מחוברת לטבע, מאמינה במדע</li>
+      <li>קוראת לפני שהיא קונה</li>
+    </ul>
+  </div>
+  <div class="foot"><span>כל החלטה בעולם הזה נבחנה מולה.</span><span class="pg ltr">07 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">07 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 08 · THE RULE -->
+<section class="slide s8 st" data-n="08">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="photo"><img src="img/elvea/fil-01.webp" alt=""></div>
+  <div class="inner">
+    <div class="kicker">הכלל של העולם</div>
+    <h2>למה זה עולם, ולא סט תמונות.</h2>
+    <div class="rule">
+      <div><div class="k">מה אף פעם לא משתנה</div><div class="v">הקו הירוק.<small>בתווית, בשקית, בקרוסלה ובסטורי.</small></div></div>
+      <div><div class="k">מה מותר לשנות</div><div class="v">כל השאר.<small>מוצר, רכיב, עונה, צילום.</small></div></div>
+      <div><div class="k">מה היה שובר את העולם</div><div class="v bad">לבחור צד.<small>שדה פרחים עם "טבעי 100%", או מעבדה לבנה עם "מוכח קלינית".</small></div></div>
+    </div>
+  </div>
+  <div class="foot" style="right:auto;width:440px"><span class="pg ltr">08 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">08 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 09 · CLOSE (studio frame) -->
+<section class="slide s9 st st-close" data-n="09">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">ELVÉA°</span> · עולם מותג 14</span></div>
+  <div class="head">
+    <div class="w">כולם רואים מוצר. אני רואה עולם.</div>
+    <h2>זה עולם קונספט.</h2>
+    <div class="q">מה יהיה העולם שלכם?</div>
+  </div>
+  <div class="pic"><img src="img/elvea/collection-lineup.webp" alt="" style="object-position:50% 55%"></div>
+  <div class="pcrop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-cta">
+    <div class="btn"><b>כתבו "עולם" בתגובות</b><span>ואשלח את ספר המותג המקוצר</span></div>
+    <div class="alt">או: אבחון פער המותג · 30 דק׳ · בלי עלות</div>
+    <div class="st-disc"><span class="ltr">ELVÉA°</span> הוא מותג בדיוני שנבנה בסטודיו. התמונות הן הדמיות AI.</div>
+  </div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">09 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+</body>
+</html>

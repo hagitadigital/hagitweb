@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>UNERASED° · קרוסלה · כולם רואים מחק</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="studio.css" rel="stylesheet">
+<style>
+:root{
+  --blush:#F4E6E1;--blush-2:#EBD6CF;--cream:#FAF5EE;--paper:#FFFDF9;--stone:#E7DACB;
+  --ink:#3A2A30;--plum:#5C3F4A;--muted:#7A6670;--gold:#A8844E;--gold-2:#C9A86C;
+  --c1:#E2A9B5;--c2:#F0BE9F;--c3:#B6C6A2;--c4:#C2AEDA;--c5:#EEDDA8;
+  --lat:'Cormorant Garamond',serif;--he:'Frank Ruhl Libre',serif;--sans:'Heebo',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9cfc9;font-family:var(--sans);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--cream)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* fixed chrome */
+.tag{position:absolute;top:44px;right:52px;z-index:5;display:flex;gap:14px;align-items:center;font-family:var(--lat);font-size:30px;letter-spacing:.14em;color:var(--plum)}
+.tag .no{border:1.5px solid currentColor;border-radius:40px;padding:4px 20px 2px;font-weight:500}
+.tag .w{font-family:var(--lat);letter-spacing:.32em;font-size:24px}
+.foot{position:absolute;bottom:40px;left:52px;right:52px;z-index:5;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--muted);letter-spacing:.02em}
+.foot .pg{font-family:var(--lat);font-size:26px;letter-spacing:.12em}
+.on-photo .tag,.on-photo .foot{color:var(--paper)}
+.sleeve{display:flex;height:16px;width:220px;border-radius:3px;overflow:hidden}
+.sleeve i{flex:2;background:var(--paper)} .sleeve b{flex:1;background:var(--c1)}
+
+.kicker{font-family:var(--sans);font-size:28px;font-weight:500;letter-spacing:.06em;color:var(--gold)}
+.kicker.ltr{font-family:var(--lat);font-size:30px;font-weight:400;letter-spacing:.3em;text-transform:uppercase}
+h1,h2{font-family:var(--he);font-weight:500;line-height:1.12;color:var(--ink)}
+h2{font-size:76px}
+h2 b{font-weight:500;color:var(--plum)}
+p.body{font-size:34px;line-height:1.5;font-weight:300;color:var(--ink)}
+.cap{font-size:24px;color:var(--muted);font-weight:400}
+
+/* 01 opener */
+.s1 .photo{position:absolute;inset:0}
+.s1 .photo img{object-position:50% 40%}
+.s1 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,42,48,.42) 0%,rgba(58,42,48,0) 22%,rgba(58,42,48,0) 46%,rgba(40,28,33,.78) 100%)}
+.s1 .copy{position:absolute;right:64px;left:64px;bottom:150px;z-index:4;color:var(--paper)}
+.s1 h1{color:var(--paper);font-size:112px;line-height:1.06}
+.s1 h1 .l2{display:block;color:var(--blush)}
+.s1 .lead{margin-top:30px;font-size:34px;font-weight:300;color:var(--paper);opacity:.95}
+
+/* split photo + text */
+.pair{position:absolute;top:0;right:0;left:0;height:900px;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--cream)}
+.pair figure{position:relative;overflow:hidden}
+.pair figcaption,.quad figcaption{position:absolute;bottom:18px;right:18px;background:rgba(255,253,249,.92);color:var(--plum);font-size:22px;padding:6px 16px;border-radius:30px}
+.txt{position:absolute;top:960px;right:64px;left:64px}
+.txt h2{font-size:68px}
+.txt p.body{margin-top:22px}
+
+.quad{position:absolute;top:0;right:0;left:0;height:920px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.quad figure{position:relative;overflow:hidden}
+.s3 .txt{top:975px}
+
+/* 04 language */
+.s4 .st-inner{background:var(--blush)}
+.s4 .bottle{position:absolute;top:0;left:0;width:470px;height:100%}
+.s4 .bottle img{object-position:62% 50%}
+.s4 .side{position:absolute;top:170px;right:64px;width:500px}
+.s4 .en{font-family:var(--lat);font-style:italic;font-size:62px;line-height:1.1;color:var(--plum);margin-top:26px}
+.s4 .he{font-family:var(--he);font-size:48px;margin-top:18px;color:var(--ink)}
+.s4 .three{margin-top:54px;border-top:1px solid rgba(58,42,48,.2)}
+.s4 .three div{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(58,42,48,.2)}
+.s4 .three .e{font-family:var(--lat);letter-spacing:.2em;font-size:32px;color:var(--plum)}
+.s4 .three .h{font-size:30px;color:var(--muted)}
+.s4 .chips{display:flex;gap:14px;margin-top:46px}
+.s4 .chips span{width:84px;height:52px;border-radius:6px;overflow:hidden;display:flex}
+.s4 .chips span i{flex:2;background:var(--paper)}
+.s4 .chips span b{flex:1}
+.s4 .chipnames{display:flex;gap:14px;margin-top:10px}
+.s4 .chipnames span{width:84px;font-size:22px;text-align:center;color:var(--muted)}
+
+/* 05 strategy */
+.s5 .photo{position:absolute;top:0;left:0;right:0;height:660px}
+.s5 .photo img{object-position:50% 55%}
+.s5 .block{position:absolute;top:720px;right:64px;left:64px}
+.s5 .promise{font-family:var(--he);font-size:64px;line-height:1.18;margin-top:18px}
+.s5 .promise b{font-weight:500;color:var(--plum)}
+.s5 .row{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px;border-top:1px solid rgba(58,42,48,.18);padding-top:30px}
+.s5 .row .k{font-family:var(--lat);font-size:24px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.s5 .row .v{font-size:30px;line-height:1.45;margin-top:8px;font-weight:300}
+
+/* 06 experience */
+.s6 .st-inner{background:var(--paper)}
+.s6 .main{position:absolute;top:0;right:0;width:620px;height:820px}
+.s6 .side{position:absolute;top:0;left:0;width:450px;height:820px;display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.s6 .side figure,.s6 .main{overflow:hidden}
+.s6 .txt{top:870px}
+.s6 ol{list-style:none;display:flex;gap:28px;margin-top:30px}
+.s6 ol li{flex:1;font-size:28px;line-height:1.45;color:var(--ink);font-weight:300;border-top:2px solid var(--gold-2);padding-top:14px}
+.s6 ol li b{display:block;font-family:var(--lat);font-size:30px;color:var(--gold);font-weight:500;margin-bottom:4px}
+
+/* 07 emotion */
+.s7 .st-inner{background:var(--plum)}
+.s7 .photo{position:absolute;inset:0;opacity:.14}
+.s7 .inner{position:absolute;top:170px;right:64px;left:64px}
+.s7 .kicker{color:var(--gold-2)}
+.s7 h2{color:var(--paper);font-size:70px;margin-top:20px}
+.notes{margin-top:56px;display:flex;flex-direction:column;gap:26px}
+.note{background:var(--paper);color:var(--ink);padding:30px 36px 24px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.25);width:800px;position:relative}
+.note:nth-child(1){transform:rotate(-1.6deg);margin-right:0}
+.note:nth-child(2){transform:rotate(1.2deg);margin-right:140px}
+.note:nth-child(3){transform:rotate(-.8deg);margin-right:40px}
+.note p{font-family:var(--he);font-size:38px;line-height:1.35}
+.note .who{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:var(--lat);font-size:22px;letter-spacing:.16em;color:var(--muted)}
+.note .dot{width:18px;height:18px;border-radius:50%}
+
+/* 08 rule */
+.s8 .photo{position:absolute;top:0;right:0;width:540px;height:100%}
+.s8 .photo img{object-position:50% 50%}
+.s8 .inner{position:absolute;top:150px;left:56px;width:440px}
+.s8 h2{font-size:58px;margin-top:20px}
+.rule{margin-top:40px;border-top:1px solid rgba(58,42,48,.2)}
+.rule div{padding:22px 0;border-bottom:1px solid rgba(58,42,48,.2)}
+.rule .k{font-size:24px;color:var(--muted)}
+.rule .v{font-family:var(--he);font-size:40px;margin-top:6px;line-height:1.2}
+.rule .v.bad{color:#9a4f5e}
+.s8 .sleeve{margin-top:40px;width:300px;height:26px}
+
+/* 09 close */
+.s9{background:var(--blush)}
+.s9 .strip{position:absolute;top:0;left:0;right:0;height:430px}
+.s9 .strip img{object-position:50% 60%}
+.s9 .inner{position:absolute;top:520px;right:64px;left:64px}
+.s9 h2{font-size:88px;line-height:1.08}
+.s9 .q{font-family:var(--he);font-size:60px;color:var(--plum);margin-top:26px}
+.s9 .cta{margin-top:70px;background:var(--plum);color:var(--paper);border-radius:18px;padding:30px 40px;font-size:32px;line-height:1.45;font-weight:300}
+.s9 .cta b{font-weight:500;color:var(--c5)}
+.s9 .disc{position:absolute;bottom:96px;right:64px;left:64px;font-size:21px;color:var(--muted)}
+
+/* phone with the live site */
+.phone{position:relative;border-radius:54px;background:#1d1a18;padding:12px;box-shadow:0 24px 50px rgba(40,28,20,.28)}
+.phone img{border-radius:43px;width:100%;height:auto;display:block}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#1d1a18;z-index:2}
+.grid3 figure{position:relative;overflow:hidden;margin:0}
+.grid3 figure figcaption{position:absolute;bottom:18px;right:18px;background:rgba(255,253,249,.92);font-size:22px;padding:6px 16px;border-radius:30px}
+.sitecell{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sitecell figcaption{position:absolute;bottom:18px;right:18px;border-radius:30px;font-size:22px;padding:6px 16px}
+.s1 .st-win .copy{bottom:56px;right:56px;left:56px}
+.s1.st h1{font-size:104px}
+.s3 .grid3{position:absolute;top:0;right:0;left:0;height:920px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 420px;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+.s3 .grid3 .sitecell{grid-row:1 / span 2;grid-column:3;background:var(--blush)}
+.s3 .grid3 .sitecell figcaption{background:rgba(255,253,249,.92);color:var(--plum)}
+.s3 .grid3 .phone{width:340px}
+.st-inner{background:var(--cream)}
+.s1.st h1{font-size:96px}
+</style>
+</head>
+<body>
+
+<!-- 01 · OPENER (studio frame + realism) -->
+<section class="slide s1 st" data-n="01">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win">
+    <div class="photo"><img src="img/unerased/blade-sign.webp" alt="" style="object-position:50% 38%"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <h1>כולם רואים מחק.<span class="l2">אני רואה עולם מותג.</span></h1>
+      <p class="lead">השלט ברחוב הוא מחק. ומשם, כל נקודת מגע.</p>
+    </div>
+  </div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">01 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 02 · REALISM: street -->
+<section class="slide s2 st" data-n="02">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="pair">
+    <figure><img src="img/unerased/shopfront.webp" alt="" style="object-position:50% 45%"><figcaption>החזית</figcaption></figure>
+    <figure><img src="img/unerased/window.webp" alt="" style="object-position:50% 60%"><figcaption>חלון הראווה</figcaption></figure>
+  </div>
+  <div class="txt">
+    <div class="kicker ltr" style="text-align:right">In the street</div>
+    <h2 style="margin-top:14px">ברחוב: <b>החלון הוא קלמר.</b></h2>
+    <p class="body">חמישה בקבוקים בחמישה צבעים, ולפני כל אחד המחק שלו. מי שעוברת מבחוץ כבר יודעת מה מחכה בפנים.</p>
+  </div>
+  <div class="foot"><span class="sleeve"><i></i><b></b></span><span class="pg ltr">02 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">02 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 03 · REALISM: bag to screen -->
+<section class="slide s3 st" data-n="03">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="grid3">
+    <figure><img src="img/unerased/bag-walking.webp" alt="" style="object-position:50% 55%"><figcaption>השקית</figcaption></figure>
+    <figure><img src="img/unerased/doorstep-box.webp" alt="" style="object-position:50% 52%"><figcaption>על סף הדלת</figcaption></figure>
+    <figure><img src="img/unerased/unboxing.webp" alt="" style="object-position:50% 58%"><figcaption>הפתיחה</figcaption></figure>
+    <figure><img src="img/unerased/dresser.webp" alt="" style="object-position:50% 55%"><figcaption>על השידה</figcaption></figure>
+    <div class="sitecell"><div class="phone"><img src="img/unerased/site.webp" alt=""></div><figcaption>האתר</figcaption></div>
+  </div>
+  <div class="txt">
+    <div class="kicker ltr" style="text-align:right">Home &amp; screen</div>
+    <h2 style="margin-top:14px">מהשקית ועד המסך: <b>אותו שרוול.</b></h2>
+    <p class="body">קרם ופס צבע אחד: על השקית, על המארז, על השידה ובאתר. החלטה אחת שחוזרת בכל מקום שהיא נוגעת בו.</p>
+  </div>
+  <div class="foot"><span class="sleeve"><i></i><b></b></span><span class="pg ltr">03 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">03 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 04 · LANGUAGE -->
+<section class="slide s4 st" data-n="04">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="bottle"><img src="img/unerased/bottle.webp" alt=""></div>
+  <div class="tag"><span class="no">No.19</span></div>
+  <div class="side">
+    <div class="kicker">השפה</div>
+    <div class="en ltr" style="text-align:right">We grew up.<br>Our memories didn't.</div>
+    <div class="he">גדלנו. הזיכרונות שלנו לא.</div>
+    <div class="three">
+      <div><span class="e ltr">REMEMBER</span><span class="h">הריח</span></div>
+      <div><span class="e ltr">REDISCOVER</span><span class="h">ההבנה</span></div>
+      <div><span class="e ltr">RECOLLECT</span><span class="h">האיסוף</span></div>
+    </div>
+    <div class="chips">
+      <span><i></i><b style="background:var(--c1)"></b></span>
+      <span><i></i><b style="background:var(--c2)"></b></span>
+      <span><i></i><b style="background:var(--c3)"></b></span>
+      <span><i></i><b style="background:var(--c4)"></b></span>
+      <span><i></i><b style="background:var(--c5)"></b></span>
+    </div>
+    <div class="chipnames"><span>תות</span><span>אפרסק</span><span>תפוח</span><span>ענבים</span><span>וניל</span></div>
+  </div>
+  <div class="foot"><span>השמות נשארו של הילדה. התווים של האישה.</span><span class="pg ltr">04 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">04 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 05 · STRATEGY -->
+<section class="slide s5 st" data-n="05">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="photo"><img src="img/unerased/duo.webp" alt=""></div>
+  <div class="block">
+    <div class="kicker">האסטרטגיה</div>
+    <div class="promise">הבטחה אחת: <b>הריגוש של האיסוף, במוצר של האישה שאת.</b></div>
+    <div class="row">
+      <div><div class="k ltr" style="text-align:right">The element</div><div class="v">מחק ריחני. לא כקישוט: שומרים את מה שעשינו איתו. להריח, לסדר, לא להסכים להחליף.</div></div>
+      <div><div class="k ltr" style="text-align:right">The duo</div><div class="v">כל ניחוח מגיע בזוג. מחק אחד לילדה שהיית, בקבוק אחד לאישה שאת.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="sleeve"><i></i><b></b></span><span class="pg ltr">05 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">05 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 06 · EXPERIENCE -->
+<section class="slide s6 st" data-n="06">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win"><div class="st-inner">
+  <figure class="main"><img src="img/unerased/card.webp" alt="" style="object-position:50% 55%"></figure>
+  <div class="side">
+    <figure><img src="img/unerased/collector.webp" alt="" style="object-position:50% 50%"></figure>
+    <figure><img src="img/unerased/erasers.webp" alt="" style="object-position:50% 50%"></figure>
+  </div>
+  <div class="txt">
+    <div class="kicker">החוויה</div>
+    <h2 style="margin-top:14px">את לא קונה בושם. <b>את מתחילה אוסף.</b></h2>
+    <ol>
+      <li><b class="ltr">01</b>כרטיס אספנית אישי וממוספר, עם הבושם הראשון.</li>
+      <li><b class="ltr">02</b>כל ניחוח נוסף ממלא גומחה, וכך רואים מה עוד חסר.</li>
+      <li><b class="ltr">03</b>הגומחה השישית מחכה למהדורה נדירה.</li>
+    </ol>
+  </div>
+  <div class="foot"><span class="sleeve"><i></i><b></b></span><span class="pg ltr">06 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">06 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 07 · EMOTION -->
+<section class="slide s7 on-photo st" data-n="07">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="photo"><img src="img/unerased/archive.webp" alt=""></div>
+  <div class="inner">
+    <div class="kicker">הרגש · The Memory Archive</div>
+    <h2>מה היה המחק שלא הסכמת להחליף?</h2>
+    <div class="notes">
+      <div class="note"><p>הוא היה בקלמר עשר שנים. אף פעם לא מחקתי איתו כלום.</p><div class="who ltr"><span class="dot" style="background:var(--c1)"></span>01 STRAWBERRY</div></div>
+      <div class="note"><p>היה לו ריח של עוגה. הייתי מריחה אותו במבחנים.</p><div class="who ltr"><span class="dot" style="background:var(--c5)"></span>05 VANILLA</div></div>
+      <div class="note"><p>החלפתי את הסגול בשלושה ורודים. מתחרטת עד היום.</p><div class="who ltr"><span class="dot" style="background:var(--c4)"></span>04 GRAPE</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>הסיפורים של הלקוחות הופכים לקמפיין.</span><span class="pg ltr">07 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">07 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 08 · THE RULE -->
+<section class="slide s8 st" data-n="08">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="st-win"><div class="st-inner">
+  <div class="photo"><img src="img/unerased/poster.webp" alt=""></div>
+  <div class="inner">
+    <div class="kicker">הכלל של העולם</div>
+    <h2>למה זה עולם, ולא סט תמונות.</h2>
+    <div class="rule">
+      <div><div class="k">מה אף פעם לא משתנה</div><div class="v">השרוול הדו־צבעי.</div></div>
+      <div><div class="k">מה מותר לשנות</div><div class="v">כל השאר: ניחוח, עונה, מהדורה.</div></div>
+      <div><div class="k">מה היה שובר את העולם</div><div class="v bad">בקבוק בצורת מחק.</div></div>
+    </div>
+    <span class="sleeve"><i></i><b></b></span>
+  </div>
+  <div class="foot" style="right:auto;width:420px"><span class="pg ltr">08 / 09</span></div>
+  </div></div>
+  <div class="st-crop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">08 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+<!-- 09 · CLOSE (studio frame) -->
+<section class="slide s9 st st-close" data-n="09">
+  <div class="st-top"><span class="st-label">Brand Worlds Studio · Hagit Antebi</span><span class="st-world"><span class="ltr">UNERASED°</span> · עולם מותג 19</span></div>
+  <div class="head">
+    <div class="w">כולם רואים מוצר. אני רואה עולם.</div>
+    <h2>זה עולם קונספט.</h2>
+    <div class="q">מה יהיה העולם שלכם?</div>
+  </div>
+  <div class="pic"><img src="img/unerased/line.webp" alt="" style="object-position:50% 60%"></div>
+  <div class="pcrop"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div class="st-cta">
+    <div class="btn"><b>כתבו "עולם" בתגובות</b><span>ואשלח את ספר המותג המקוצר</span></div>
+    <div class="alt">או: אבחון פער המותג · 30 דק׳ · בלי עלות</div>
+    <div class="st-disc"><span class="ltr">UNERASED°</span> הוא מותג בדיוני שנבנה בסטודיו. התמונות הן הדמיות AI.</div>
+  </div>
+  <div class="st-bottom"><div class="st-line"></div><div class="st-ball"><div class="halo"></div><div class="sph ltr">BW</div></div><span class="st-pg">09 / 09</span><span class="st-url">HAGITANTEBI.CO.IL</span></div>
+</section>
+
+</body>
+</html>
