@@ -723,6 +723,11 @@
       font-size:clamp(84px,17vw,280px);line-height:1;letter-spacing:-2px;
       color:var(--stage-ink);opacity:.09;transition:color .8s}
   .cambio-arrow{position:relative;z-index:2}
+  .cambio-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;
+      opacity:0;transition:opacity .45s ease;pointer-events:none;
+      -webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);
+              mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+  .cambio-film.on{opacity:1}
   .hero h1{font-size:clamp(36px,6vw,78px)}
   @media(min-width:1024px){
     .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
@@ -796,6 +801,10 @@
   .scat-slot img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:none}
   .scat-slot{overflow:hidden}
   .cart-item img{object-fit:cover;border-radius:10px}
+  /* campaign: the new frame is a full photo, so it sits as a framed print instead of a cut-out */
+  .world-presenter img{border-radius:26px;filter:none;margin-bottom:88px;
+      box-shadow:0 40px 70px -30px rgba(0,0,0,.65)}
+  @media(max-width:880px){.world-presenter img{margin-bottom:56px}}
         :where(img[width][height]){height:auto}
     </style>
 
@@ -882,6 +891,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <img src="images/melte/scene-1.webp" width="1400" height="1400" alt="כוס שוקולד MELTÉ° קטיפה מרירה, עם פולי קקאו ושברי שוקולד מרחפים" id="heroCupImg" class="cambio-cup active" fetchpriority="high">
         <img src="images/melte/scene-2.webp" width="1400" height="1400" alt="" aria-hidden="true" id="heroCupImgB" class="cambio-cup">
+        <video class="cambio-film" id="heroFilm" muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="cup-shadow" id="cupShadow" aria-hidden="true"></div>
       </div>
       <button class="cambio-arrow" id="cambioNext" aria-label="הטעם הבא">›</button>
@@ -1243,7 +1253,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <p class="by">עולם מותג · נבנה עם Brand Worlds Studio</p>
       </div>
       <div class="world-presenter reveal">
-        <img width="973" height="1100" src="images/melte/presenter.png" alt="הקמפיין של MELTÉ°: מודל מחזיקה כוס Dark Velvet" loading="lazy">
+        <img width="1000" height="1250" src="images/melte/campaign-dark-velvet.webp" alt="הקמפיין של MELTÉ°: דוגמנית מושיטה למצלמה כוס Dark Velvet עם מכסה כיפה, ופולי קקאו מרחפים סביבה" loading="lazy">
       </div>
     </div>
   </section>
@@ -1479,6 +1489,23 @@ const camNum = document.getElementById('cambioNum');
 const camHe  = document.getElementById('cambioHe');
 const camEn  = document.getElementById('cambioEn');
 const camGhost = document.getElementById('cambioGhost');
+/* living scenes: Kling loops (first frame = last frame) laid over the still of the same flavor.
+   null = that flavor stays a still for now */
+const HERO_FILMS = ['videos/melte/scene-1', null, null, null, null];
+const heroFilm = document.getElementById('heroFilm');
+const filmSuffix = window.matchMedia('(max-width:680px)').matches ? '-m.mp4' : '.mp4';
+function playHeroFilm(i){
+  heroFilm.classList.remove('on');
+  if(reduceMotion || !HERO_FILMS[i]){ heroFilm.pause(); return; }
+  const src = HERO_FILMS[i] + filmSuffix;
+  const go = ()=>{ if(heroIdx === i) heroFilm.classList.add('on'); };
+  if(heroFilm.getAttribute('src') !== src){
+    heroFilm.src = src;
+    heroFilm.addEventListener('playing', go, {once:true});
+  }else{ go(); }
+  heroFilm.currentTime = 0;
+  const pr = heroFilm.play(); if(pr) pr.catch(()=>{});
+}
 
 /* two ink palettes — cream text inside dark rooms, chocolate text inside light ones */
 const ROOM_INK = {
@@ -1522,13 +1549,14 @@ function switchHero(dir){
   inn.src = `images/melte/scene-${next+1}.webp`;
   inn.alt = `כוס שוקולד MELTÉ° ${cups[next].he}`;
   heroIdx = next;
+  heroFilm.classList.remove('on');
   applyRoom(next);
   /* hand the active cup to La Sequenza — the melt opens on the flavor chosen here */
   setStep(next);
 
   if(reduceMotion){
     out.classList.remove('active'); inn.classList.add('active');
-    setHeroName(next); heroBusy = false; return;
+    setHeroName(next); heroBusy = false; playHeroFilm(next); return;
   }
 
   /* name dips out, comes back with the new flavor */
@@ -1544,7 +1572,7 @@ function switchHero(dir){
   inn.classList.add('active');
   gsap.fromTo(inn, {x: -dir * w, rotation: -dir * 6, scale:.9, opacity:0},
     {x:0, rotation:0, scale:1, opacity:1, duration:.8, delay:.18, ease:'power3.out',
-     onComplete:()=>{ heroBusy = false; }});
+     onComplete:()=>{ heroBusy = false; playHeroFilm(next); }});
   gsap.fromTo('#cambioGhost', {opacity:0, x: -dir * 60}, {opacity:.09, x:0, duration:.9, delay:.25, ease:'power3.out'});
 }
 
@@ -1565,7 +1593,8 @@ window.addEventListener('keydown', e=>{
 });
 
 /* auto-cambio breathes life until the first interaction — and only while the hero is on screen */
-const heroIO = new IntersectionObserver(es=>{ heroSeen = es[0].isIntersecting; }, {threshold:.35});
+const heroIO = new IntersectionObserver(es=>{ heroSeen = es[0].isIntersecting;
+  if(!heroSeen) heroFilm.pause(); else if(heroFilm.classList.contains('on')){ const pr = heroFilm.play(); if(pr) pr.catch(()=>{}); } }, {threshold:.35});
 heroIO.observe(stageEl);
 
 /* nav adopts the room ink while it floats over the hero (difference-blend goes blue on caramel) */
@@ -1573,11 +1602,12 @@ const navEl = document.querySelector('nav');
 new IntersectionObserver(es=>{ navEl.classList.toggle('over-cambio', es[0].isIntersecting); navEl.classList.toggle('solid', !es[0].isIntersecting); },
   {rootMargin:'0px 0px -91% 0px'}).observe(stageEl);
 if(!reduceMotion){
-  setInterval(()=>{ if(heroSeen && !heroTouched && !document.hidden) switchHero(1); }, 4200);
+  setInterval(()=>{ if(heroSeen && !heroTouched && !document.hidden) switchHero(1); }, 6000);
 }
 
 /* prime: room i + hero stream */
 applyRoom(0);
+setTimeout(()=> playHeroFilm(0), 1200);
 requestAnimationFrame(()=>{
   heroStream.setAttribute('stroke-dasharray','200');
   heroStream.setAttribute('stroke-dashoffset','0');
