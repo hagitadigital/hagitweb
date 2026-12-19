@@ -329,6 +329,17 @@
 
   /* ═══════════ STUDIO NOTE ═══════════ */
   /* ═══════════ IN CITTÀ — the world outside the screen ═══════════ */
+  .films{padding:96px 5vw 100px;background:var(--cream)}
+  .films .wrap{max-width:1180px;margin:0 auto}
+  .films .head{text-align:center;margin-bottom:48px}
+  .films h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,48px);line-height:1.12;margin-top:12px}
+  .films .head p{margin:14px auto 0;max-width:520px;font-size:16.5px;line-height:1.7;color:var(--ink-soft)}
+  .films .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
+  .films figure{margin:0}
+  .films video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#EBDDCE;box-shadow:0 18px 40px -24px rgba(60,35,20,.45)}
+  .films figcaption{margin-top:12px;text-align:center;font-size:14px;color:var(--muted)}
+  .films .fine{margin-top:34px;text-align:center;font-size:12.5px;color:var(--muted)}
+  @media(max-width:760px){.films .grid{grid-template-columns:1fr}}
   .street{padding:96px 5vw 100px;background:#EBDDCE}
   .street .wrap{max-width:1180px;margin:0 auto}
   .street .head{text-align:center;margin-bottom:54px}
@@ -624,6 +635,22 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="cap-meter" role="img" aria-label="עוצמה 2 מתוך 5"><span class="bean on"></span><span class="bean on"></span><span class="bean"></span><span class="bean"></span><span class="bean"></span></div>
         <button type="button" class="cap-go" data-i="6">לחלוט את Rosa ↑</button>
       </article>
+    </div>
+  </section>
+
+  <!-- IN MOVIMENTO — the cups in motion -->
+  <section class="films" id="films" aria-labelledby="filmsH">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="kicker" dir="ltr">In Movimento</div>
+        <h2 id="filmsH">אותן כוסות,<br>בתנועה.</h2>
+        <p>שבע קליות, שבעה צבעים על שפת הכוס. ככה העולם זז: מעגל של בוקר מלמעלה, ושורת כוסות על הדלפק רגע לפני שפותחים.</p>
+      </div>
+      <div class="grid">
+        <figure class="reveal"><video src="images/crema/films/circle.mp4" poster="images/crema/films/circle.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="שמונה כוסות קפה מלמעלה במעגל על רקע חם, ציורי לב ורוזטה בקצף והאדים עולים"></video><figcaption>מעגל הבוקר</figcaption></figure>
+        <figure class="reveal"><video src="images/crema/films/counter.mp4" poster="images/crema/films/counter.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="כוסות קפה בצבעי הקליות על דלפק בהיר בבית קפה, המצלמה נעה ביניהן"></video><figcaption>על הדלפק</figcaption></figure>
+      </div>
+      <p class="fine"><span dir="ltr">Crema°</span>&lrm; הוא מותג קונספט בדיוני. הסרטונים הם הדמיות AI.</p>
     </div>
   </section>
 
@@ -1123,6 +1150,17 @@ var RITO = (function(){
   select(3); draw();   // Foresta, so the dial and the real cup open on the same morning
   requestAnimationFrame(layout);
   return {};
+})();
+
+/* ═══════════ films: play only while on screen ═══════════ */
+(function(){
+  var vids = document.querySelectorAll('.films video');
+  if(CREMA.reduce || !('IntersectionObserver' in window)){ vids.forEach(function(v){ v.controls = true; }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    var v = e.target;
+    if(e.isIntersecting){ var pp = v.play(); if(pp && pp.catch) pp.catch(function(){ v.controls = true; }); } else v.pause();
+  }); },{threshold:.35});
+  vids.forEach(function(v){ io.observe(v); });
 })();
 
 /* ═══════════ hero arc: cups video without its background (WebGL, works in every browser) ═══════════ */
