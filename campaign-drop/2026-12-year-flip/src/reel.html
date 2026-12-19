@@ -26,6 +26,42 @@ const WORLDS = [
   { name: 'MIEL°', no: 'No.27', line: 'רומנטיקה מתחילה מבפנים.', fps: 12, ping: true,
     files: range(1, 41).map(i => `${R}miel/assets/b/f${pad(i, 3)}.webp`), mx: -.2, my: .1, zoom: 1.35 },
 ];
+/* ?mode=float : the digits hold floating product cut-outs instead of the world films */
+const FLOAT = new URLSearchParams(location.search).get('mode') === 'float';
+const FL = [
+  { bg: ['#e4ead2', '#f7f1e4'], size: [.42, .64], files: ['bleu', 'classic', 'fraise', 'hojicha', 'yuzu'].map(n => `assets/chasen-glass/${n}.png`), rep: 3 },
+  { bg: ['#dde3cf', '#f5f0e6'], size: [.3, .5], files: ['slim', 'round', 'jar', 'pump', 'flower'].map(n => `assets/elvea/${n}.png`), rep: 3, k: { 'assets/elvea/flower.png': .42, 'assets/elvea/jar.png': .5 } },
+  { bg: ['#dbe5f1', '#f7e6e3'], size: [.4, .6], files: ['aube', 'floraison', 'crepuscule'].map(n => `${R}velune/assets/bottle-${n}.webp`), rep: 4 },
+  { bg: ['#f5d6da', '#fcefe9'], size: [.3, .46], files: ['rose', 'fleurs', 'pistache', 'citron', 'chocolat'].map(n => `${R}miel/assets/sig-${n}.webp`), rep: 3 },
+];
+// deterministic random
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+FL.forEach(f => {
+  f.sprites = [];
+  const n = f.files.length * f.rep;
+  for (let k = 0; k < n; k++) f.sprites.push({ src: f.files[k % f.files.length], u: rnd(), v: k / n + rnd() * .08,
+    z: .45 + rnd() * .8, ph: rnd() * 6.28, sp: .035 + rnd() * .03, rot: (rnd() - .5) * .5 });
+  f.sprites.sort((a, b) => a.z - b.z);
+});
+function drawFloat(f, gw, gh, t, yaw) {
+  const bg = fx.createLinearGradient(0, 0, 0, gh); bg.addColorStop(0, f.bg[0]); bg.addColorStop(1, f.bg[1]);
+  fx.fillStyle = bg; fx.fillRect(0, 0, gw, gh);
+  fx.globalCompositeOperation = 'source-atop';
+  for (const p of f.sprites) {
+    const im = img[p.src]; if (!im) continue;
+    const hgt = gh * lerp(f.size[0], f.size[1], (p.z - .45) / .8) * p.z * ((f.k && f.k[p.src]) || 1);
+    const wid = im.width * hgt / im.height;
+    const span = gh + hgt * 1.2;
+    const y = ((p.v - t * p.sp * p.z) % 1 + 1) % 1 * span - hgt * .6;
+    const x = p.u * gw + Math.sin(t * .9 + p.ph) * 14 * p.z - Math.sin(yaw) * 90 * p.z;
+    fx.save(); fx.translate(x, y); fx.rotate(p.rot + Math.sin(t * .7 + p.ph) * .18);
+    fx.globalAlpha = 1;
+    fx.shadowColor = 'rgba(70,40,25,.22)'; fx.shadowBlur = 18 * p.z; fx.shadowOffsetY = 10 * p.z;
+    fx.drawImage(im, -wid / 2, -hgt / 2, wid, hgt);
+    if (p.z < .75) { fx.globalAlpha = (.75 - p.z) * 1.3; fx.globalCompositeOperation = 'source-atop'; }
+    fx.restore();
+  }
+}
 const HAGIT = { stand: 'assets/hagit/balance.png', sit: 'assets/hagit/sit.png', jump: 'assets/hagit/jump.png' };
 
 const img = {};
@@ -101,7 +137,9 @@ function drawDigit(ch, cx, cy, yaw, phi, mode, media, t, wash, w) {
   fx.globalCompositeOperation = 'source-over';
   fx.drawImage(g.mask, 0, 0);
   fx.globalCompositeOperation = 'source-in';
-  if (mode === 'media' && media) {
+  if (mode === 'media' && FLOAT) {
+    drawFloat(FL[w.idx], g.w, g.h, t, yaw);
+  } else if (mode === 'media' && media) {
     // cover-fit, slightly oversized so the picture drifts against the frame (parallax)
     const s = Math.max(g.w / media.width, g.h / media.height) * 1.12 * (w.zoom || 1);
     const mw = media.width * s, mh = media.height * s;
@@ -289,7 +327,8 @@ async function boot() {
   await document.fonts.load(`${FS}px Anton`); await document.fonts.load('700 40px Heebo');
   await document.fonts.load('500 40px "Cormorant Garamond"'); await document.fonts.load('italic 500 40px "Cormorant Garamond"');
   await document.fonts.load('400 40px Heebo');
-  const all = [...WORLDS.flatMap(w => w.files), ...Object.values(HAGIT)];
+  WORLDS.forEach((w, i) => w.idx = i);
+  const all = [...(FLOAT ? FL.flatMap(f => f.files) : WORLDS.flatMap(w => w.files)), ...Object.values(HAGIT)];
   for (let i = 0; i < all.length; i += 40) await Promise.all(all.slice(i, i + 40).map(load));
   layout(); render(0);
   window.D = D; window.render = render; window.ready = true;

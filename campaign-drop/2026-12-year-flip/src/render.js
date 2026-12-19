@@ -9,7 +9,7 @@ const path = require('path'), fs = require('fs');
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('console', m => { if (m.type() === 'warning' || m.type() === 'error') console.log('page:', m.text()); });
-  await p.goto('file://' + path.join(__dirname, 'reel.html'));
+  await p.goto('file://' + path.join(__dirname, 'reel.html') + (process.env.MODE ? '?mode=' + process.env.MODE : ''));
   await p.waitForFunction('window.ready === true', null, { timeout: 180000 });
   const outDir = path.join(__dirname, '..', 'out');
   fs.mkdirSync(outDir, { recursive: true });
