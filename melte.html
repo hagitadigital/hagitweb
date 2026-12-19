@@ -71,7 +71,7 @@
             "@type":"Thing",
             "name":"קטיפה מרירה (Dark Velvet · 70% Cocoa)",
             "description":"שוקולד מריר 70% קקאו ממקור אקוודור. מרקם קטיפתי עם סיומת ארוכה. תווי טעם: קקאו עמוק, עץ, תות יבש. רגע אכילה אידיאלי: אחרי ערב כבד, עם קפה שחור.",
-            "image":"https://hagitantebi.co.il/images/melte/cup-1.png"
+            "image":"https://hagitantebi.co.il/images/melte/scene-1.webp"
           }
         },
         {
@@ -80,7 +80,7 @@
             "@type":"Thing",
             "name":"קרמל זהוב (Golden Caramel · Milk)",
             "description":"שוקולד חלב 38% עם מילוי קרמל מלוח. מרקם רך וזורם שעוטף את החיך. תווי טעם: קרמל חמאתי, ונילה, מלח ים. רגע אכילה אידיאלי: ערב חורף, עם קצפת או יין מתוק.",
-            "image":"https://hagitantebi.co.il/images/melte/cup-2.png"
+            "image":"https://hagitantebi.co.il/images/melte/scene-2.webp"
           }
         },
         {
@@ -89,7 +89,7 @@
             "@type":"Thing",
             "name":"ברי מעודן (Wild Berry · Milk)",
             "description":"שוקולד חלב 35% בשילוב פירות יער. מרקם קרמי עם נגיעות פריכות. תווי טעם: פטל, אוכמניות, ורד עדין. רגע אכילה אידיאלי: בוקר רענן, עם תה לבן או שמפניה.",
-            "image":"https://hagitantebi.co.il/images/melte/cup-3.png"
+            "image":"https://hagitantebi.co.il/images/melte/scene-3.webp"
           }
         },
         {
@@ -98,7 +98,7 @@
             "@type":"Thing",
             "name":"חלב קלאסי (Classic Milk · Heritage)",
             "description":"שוקולד חלב 35% מחלב מלא. מרקם חלק לחלוטין, כמעט נמס. תווי טעם: חלב חמאתי, ביסקוויט, קקאו רך. רגע אכילה אידיאלי: כל יום, עם הכל — או לבד.",
-            "image":"https://hagitantebi.co.il/images/melte/cup-4.png"
+            "image":"https://hagitantebi.co.il/images/melte/scene-4.webp"
           }
         },
         {
@@ -107,7 +107,7 @@
             "@type":"Thing",
             "name":"פיסטוק קטיפתי (Pistachio · White)",
             "description":"שוקולד לבן עם פיסטוק קלוי טחון. מרקם אוורירי עם פיסטוק קלוי בנגיעה. תווי טעם: פיסטוק, ונילה, חמאה לבנה. רגע אכילה אידיאלי: ערב קיץ, עם תה ירוק או יין לבן.",
-            "image":"https://hagitantebi.co.il/images/melte/cup-5.png"
+            "image":"https://hagitantebi.co.il/images/melte/scene-5.webp"
           }
         }
       ]
@@ -239,7 +239,7 @@
   /* HERO — IL CAMBIO: the whole room is the flavor */
   .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
         text-align:center;padding:112px 5vw 44px;position:relative;overflow:hidden;
-        --stage-bg:#241610;--stage-ink:#F5EDE2;--stage-soft:rgba(245,237,226,.78);
+        --stage-bg:#2D1912;--stage-ink:#F5EDE2;--stage-soft:rgba(245,237,226,.78);
         --stage-gold:#CFA978;--stage-line:rgba(245,237,226,.35);
         background-color:var(--stage-bg);
         background-image:
@@ -702,6 +702,100 @@
     .hero-floater,.world-blob,.speck,.hero-cup-wrap{animation:none!important}
   }
 
+
+  /* ===== v2 · Dec 2026: flavor rooms (scene packaging, swipe hero, colored sequence) ===== */
+  :root{--melt-bg:#2D1912}
+  /* nav: a quiet chocolate glass bar once the hero is behind us, readable on every section */
+  nav.solid{mix-blend-mode:normal;background:rgba(36,20,14,.78);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:13px;padding-bottom:13px}
+  nav.solid .logo, nav.solid .links a{color:#F5EDE2}
+
+  /* HERO: the scene is the room. text on one side, the cup big on the other */
+  .hero{background-image:none;padding-bottom:28px}
+  .hero-floater,.hero-drip,.cup-shadow{display:none!important}
+  .hero-cup-wrap{width:min(86vw,58vh,640px);aspect-ratio:1/1;z-index:1}
+  .cambio-cup{filter:none;
+      -webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);
+              mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+  .cambio-stage{position:relative;margin-top:8px}
+  .cambio-ghost{position:absolute;left:0;right:0;top:50%;margin-top:-.5em;text-align:center;z-index:0;
+      font-family:var(--italic);font-style:italic;font-weight:500;white-space:nowrap;pointer-events:none;
+      font-size:clamp(84px,17vw,280px);line-height:1;letter-spacing:-2px;
+      color:var(--stage-ink);opacity:.09;transition:color .8s}
+  .cambio-arrow{position:relative;z-index:2}
+  .hero h1{font-size:clamp(36px,6vw,78px)}
+  @media(min-width:1024px){
+    .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+          grid-template-rows:1fr auto auto auto auto 1fr;column-gap:2vw;
+          text-align:right;align-items:center;justify-items:start;padding:110px 6vw 40px}
+    .hero > .eyebrow{grid-column:1;grid-row:2}
+    .hero > h1{grid-column:1;grid-row:3}
+    .hero > p.sub{grid-column:1;grid-row:4}
+    .hero > .cambio-name{grid-column:1;grid-row:5;align-items:flex-start;margin-top:34px}
+    .hero > .scroll-hint{position:absolute;bottom:26px;right:6vw;margin:0}
+    .hero > .cambio-stage{grid-column:2;grid-row:1 / -1;align-self:center;justify-self:center;margin:0}
+    .hero-cup-wrap{width:min(44vw,74vh,700px)}
+    .cambio-ghost{font-size:clamp(120px,13vw,230px)}
+  }
+  @media(max-width:680px){
+    .hero{padding:96px 5vw 22px}
+    .hero p.sub{font-size:13.5px}
+    .cambio-stage{gap:0}
+    .cambio-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;
+        background:rgba(0,0,0,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+    .cambio-arrow:hover{transform:translateY(-50%) scale(1.08)}
+    #cambioPrev{right:0} #cambioNext{left:0}
+    .hero-cup-wrap{width:min(92vw,46svh)}
+    .cambio-name{margin-top:6px;min-height:0}
+  }
+
+  /* LA SEQUENZA: the room color follows the flavor; text turns cream */
+  .melt-section{background:var(--melt-bg);transition:background-color .9s var(--ease-out);color:#F5EDE2}
+  .melt-stage{padding-top:118px}
+  .melt-section .kicker{color:#CFA978}
+  .melt-head h2{color:#F5EDE2}
+  .melt-head h2 .soft{color:#CFA978}
+  .melt-head p{color:rgba(245,237,226,.7)}
+  .melt-drip{display:none}
+  .cup-display{max-height:min(62vh,560px);max-width:min(62vh,560px);margin:0 auto}
+  .cup-slot img{max-width:100%;max-height:100%;filter:none;
+      -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);
+              mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+  .card{background:rgba(255,255,255,.06);border:1px solid rgba(245,237,226,.16);
+      box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F5EDE2}
+  .card::before{display:none}
+  .card-num{color:#CFA978}
+  .card-en{color:rgba(245,237,226,.6)}
+  .card .tagline{color:rgba(245,237,226,.78)}
+  .card-specs{border-top-color:rgba(245,237,226,.16)}
+  .spec-label{color:#CFA978}
+  .spec-val{color:#F5EDE2}
+  .pdot{border-color:rgba(245,237,226,.3);color:rgba(245,237,226,.7)}
+  .pdot.active{background:#F5EDE2;color:var(--ink);border-color:#F5EDE2}
+  @media(max-width:880px){
+    .melt-stage{padding-top:96px}
+    .cup-display{height:clamp(170px,30svh,300px)}
+  }
+  @media(max-width:880px) and (max-height:700px){
+    .melt-stage{padding-top:84px}
+    .cup-display{height:clamp(130px,23svh,180px)}
+  }
+
+  /* LA COLLEZIONE: each flavor is a colored card with its scene, like a flavor menu */
+  .coll-grid{align-items:stretch}
+  .coll-art{padding:0;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--cap)}
+  .coll-art::before{display:none}
+  .coll-art img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none;
+      transition:transform .6s var(--ease-out)}
+  .coll-item:hover .coll-art img{transform:scale(1.06)}
+  .coll-name{margin-top:14px}
+
+  /* LA SCATOLA: the flavor chips and box slots carry the new scenes */
+  .scat-cup img{width:62px;height:62px;object-fit:cover;border-radius:12px}
+  .rit-moment img{border-radius:24px;filter:none;width:clamp(150px,18vw,220px)}
+  .scat-slot img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:none}
+  .scat-slot{overflow:hidden}
+  .cart-item img{object-fit:cover;border-radius:10px}
         :where(img[width][height]){height:auto}
     </style>
 
@@ -772,11 +866,12 @@ document.addEventListener('DOMContentLoaded', function () {
   <header class="hero" id="cambio">
     <div class="eyebrow kicker ln">Il Cambio · <span class="italic">The Change</span> · Cioccolato Artigianale</div>
     <h1><span class="ln">חמישה טעמים.</span><br><span class="ln soft">שפה אחת.</span></h1>
-    <p class="sub ln">לחצו על החץ — הטעם מתחלף, והחדר כולו מתחלף איתו.<br>
-       ואז גללו למטה, לראות את הקולקציה ממיסה את עצמה, אחת אחת.</p>
+    <p class="sub ln">החליקו או לחצו על החץ. הטעם מתחלף, והחדר כולו מתחלף איתו.<br>
+       ואז גללו למטה, לפגוש כל טעם בחדר שלו.</p>
 
     <div class="cambio-stage ln">
       <button class="cambio-arrow" id="cambioPrev" aria-label="הטעם הקודם">‹</button>
+      <div class="cambio-ghost" id="cambioGhost" aria-hidden="true" dir="ltr">Dark Velvet</div>
       <div class="hero-cup-wrap" id="heroCup">
         <div class="hero-drip">
           <svg viewBox="0 0 38 200" preserveAspectRatio="none">
@@ -785,8 +880,8 @@ document.addEventListener('DOMContentLoaded', function () {
             <ellipse id="heroDrop" cx="19" cy="160" rx="9" ry="7" fill="var(--drip)"/>
           </svg>
         </div>
-        <img src="images/melte/cup-1.png" alt="כוס שוקולד MELTÉ° — קטיפה מרירה" id="heroCupImg" class="cambio-cup active">
-        <img src="images/melte/cup-2.png" alt="" aria-hidden="true" id="heroCupImgB" class="cambio-cup">
+        <img src="images/melte/scene-1.webp" width="1400" height="1400" alt="כוס שוקולד MELTÉ° קטיפה מרירה, עם פולי קקאו ושברי שוקולד מרחפים" id="heroCupImg" class="cambio-cup active" fetchpriority="high">
+        <img src="images/melte/scene-2.webp" width="1400" height="1400" alt="" aria-hidden="true" id="heroCupImgB" class="cambio-cup">
         <div class="cup-shadow" id="cupShadow" aria-hidden="true"></div>
       </div>
       <button class="cambio-arrow" id="cambioNext" aria-label="הטעם הבא">›</button>
@@ -807,7 +902,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="melt-head">
         <div class="kicker">La Sequenza · <span class="italic">The Melt Sequence</span></div>
         <h2>אותו DNA<br><span class="soft">בכל טעם.</span></h2>
-        <p>גללו — כל כוס נמסה לפניכם, עם הסיפור שלה. הרצף מתחיל מהטעם שבחרתם למעלה.</p>
+        <p>גללו: כל טעם נכנס לחדר שלו, עם הסיפור שלו. הרצף מתחיל מהטעם שבחרתם למעלה.</p>
       </div>
 
       <div class="melt-arena">
@@ -818,11 +913,11 @@ document.addEventListener('DOMContentLoaded', function () {
               <ellipse class="drop" cx="23" cy="194" rx="11" ry="9" />
             </svg>
           </div>
-          <div class="cup-slot active" data-i="0"><img src="images/melte/cup-1.png" alt="קטיפה מרירה — שוקולד מריר 70% קקאו"></div>
-          <div class="cup-slot" data-i="1"><img src="images/melte/cup-2.png" alt="קרמל זהוב — שוקולד חלב במילוי קרמל"></div>
-          <div class="cup-slot" data-i="2"><img src="images/melte/cup-3.png" alt="ברי מעודן — שוקולד חלב עם פירות יער"></div>
-          <div class="cup-slot" data-i="3"><img src="images/melte/cup-4.png" alt="חלב קלאסי — שוקולד חלב חלק"></div>
-          <div class="cup-slot" data-i="4"><img src="images/melte/cup-5.png" alt="פיסטוק קטיפתי — שוקולד לבן עם פיסטוק"></div>
+          <div class="cup-slot active" data-i="0"><img src="images/melte/scene-1.webp" width="1400" height="1400" alt="קטיפה מרירה: שוקולד מריר 70% קקאו"></div>
+          <div class="cup-slot" data-i="1"><img src="images/melte/scene-2.webp" width="1400" height="1400" alt="קרמל זהוב: שוקולד חלב במילוי קרמל"></div>
+          <div class="cup-slot" data-i="2"><img src="images/melte/scene-3.webp" width="1400" height="1400" alt="ברי מעודן: שוקולד חלב עם פירות יער"></div>
+          <div class="cup-slot" data-i="3"><img src="images/melte/scene-4.webp" width="1400" height="1400" alt="חלב קלאסי: שוקולד חלב חלק"></div>
+          <div class="cup-slot" data-i="4"><img src="images/melte/scene-5.webp" width="1400" height="1400" alt="פיסטוק קטיפתי: שוקולד לבן עם פיסטוק"></div>
         </div>
 
         <div class="card-display" id="cardDisplay">
@@ -886,7 +981,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <div class="spec"><span class="spec-label">בסיס</span><span class="spec-val">שוקולד חלב 35% · חלב מלא</span></div>
                 <div class="spec"><span class="spec-label">מרקם</span><span class="spec-val">חלק לחלוטין, כמעט נמס</span></div>
                 <div class="spec"><span class="spec-label">תווי טעם</span><span class="spec-val">חלב חמאתי · ביסקוויט · קקאו רך</span></div>
-                <div class="spec"><span class="spec-label">רגע אכילה</span><span class="spec-val">כל יום, עם הכל — או לבד</span></div>
+                <div class="spec"><span class="spec-label">רגע אכילה</span><span class="spec-val">כל יום, עם הכל, או לבד</span></div>
               </div>
             </div>
           </article>
@@ -924,10 +1019,10 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="film-head reveal">
       <div class="kicker">Il Film · <span class="italic">The Brand Film</span></div>
       <h2>עשר שניות <span class="soft">בתוך ההמסה.</span></h2>
-      <p>אותו DNA — הפעם בתנועה קולנועית. השוקולד נמזג, הכוס נשארת.</p>
+      <p>אותו DNA, הפעם בתנועה קולנועית. השוקולד נמזג, הכוס נשארת.</p>
     </div>
     <div class="film-frame reveal">
-      <video id="filmVideo" src="videos/melte/film-hero.mp4" poster="videos/melte/film-hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="סרט המותג של MELTÉ° — שוקולד מומס נמזג על כוס קטיפה מרירה"></video>
+      <video id="filmVideo" src="videos/melte/film-hero.mp4" poster="videos/melte/film-hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="סרט המותג של MELTÉ°: שוקולד מומס נמזג על כוס קטיפה מרירה"></video>
       <div class="film-overlay"></div>
       <div class="film-caption">
         <div class="t">ההמסה, מקרוב.</div>
@@ -953,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="rit-text">
             <span class="rit-num">i.</span>
             <h3>הפולים</h3>
-            <p>פולי קקאו חד־מקוריים מהרי אקוודור, בקלייה איטית בטמפרטורה נמוכה. הפול קובע את תווי הטעם — קקאו עמוק, עץ, תות יבש — עוד לפני שנגענו בסוכר.</p>
+            <p>פולי קקאו חד־מקוריים מהרי אקוודור, בקלייה איטית בטמפרטורה נמוכה. הפול קובע את תווי הטעם: קקאו עמוק, עץ, תות יבש. עוד לפני שנגענו בסוכר.</p>
           </div>
           <div class="rit-visual" aria-hidden="true">
             <svg viewBox="0 0 120 120">
@@ -969,7 +1064,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="rit-text">
             <span class="rit-num">ii.</span>
             <h3>הטמפרור</h3>
-            <p>השוקולד נמס ב־45°, מקורר ל־27°, ועולה חזרה אל 31.5° בדיוק. הקריסטל הנכון נותן את הברק, את השבירה הנקייה — ואת ההמסה האיטית על הלשון.</p>
+            <p>השוקולד נמס ב־45°, מקורר ל־27°, ועולה חזרה אל 31.5° בדיוק. הקריסטל הנכון נותן את הברק, את השבירה הנקייה, ואת ההמסה האיטית על הלשון.</p>
           </div>
           <div class="rit-visual">
             <div class="rit-gauge">
@@ -985,7 +1080,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="rit-text">
             <span class="rit-num">iii.</span>
             <h3>המזיגה</h3>
-            <p>כל כוס נמזגת ביד, שכבה אחר שכבה. הדריפ שגולש על הדופן הוא לא קישוט — הוא חתימת המותג. אותה תנועה שראיתם ברצף ההמסה, קפואה בזמן.</p>
+            <p>כל כוס נמזגת ביד, שכבה אחר שכבה. הדריפ שגולש על הדופן הוא לא קישוט. הוא חתימת המותג. אותה תנועה שראיתם ברצף ההמסה, קפואה בזמן.</p>
           </div>
           <div class="rit-visual" aria-hidden="true">
             <svg viewBox="0 0 120 120" class="rit-pour">
@@ -1000,10 +1095,10 @@ document.addEventListener('DOMContentLoaded', function () {
           <div class="rit-text">
             <span class="rit-num">iv.</span>
             <h3>הרגע</h3>
-            <p>כוס MELTÉ° לא נאכלת בדרך — יש לה רגע. אחרי ערב כבד, בבוקר רענן, בערב קיץ. לכל טעם בקולקציה יש רגע אכילה משלו — וזה חלק מה־DNA.</p>
+            <p>כוס MELTÉ° לא נאכלת בדרך. יש לה רגע. אחרי ערב כבד, בבוקר רענן, בערב קיץ. לכל טעם בקולקציה יש רגע אכילה משלו, וזה חלק מה־DNA.</p>
           </div>
           <div class="rit-visual rit-moment">
-            <img src="images/melte/cup-1.png" alt="כוס MELTÉ° קטיפה מרירה — הרגע של הטעם" loading="lazy">
+            <img src="images/melte/scene-1-m.webp" width="760" height="760" alt="כוס MELTÉ° קטיפה מרירה: הרגע של הטעם" loading="lazy">
           </div>
         </li>
       </ol>
@@ -1015,40 +1110,40 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="coll-head reveal">
       <div class="kicker">La Collezione</div>
       <h2>הקולקציה</h2>
-      <p>חמש כוסות — שפה אחת. כל גימור, כל שם, כל גוון — מספרים את אותו הסיפור.</p>
+      <p>חמש כוסות. שפה אחת. כל גוון, כל שם וכל מרכיב מספרים את אותו הסיפור.</p>
     </div>
     <div class="coll-grid" id="collGrid">
-      <article class="coll-item" style="--cap:#2B1A12">
+      <article class="coll-item" style="--cap:#2D1912">
         <div class="coll-art">
-          <img src="images/melte/cup-1.png" alt="קטיפה מרירה — Dark Velvet · 70% Cocoa">
+          <img src="images/melte/scene-1-m.webp" width="760" height="760" loading="lazy" alt="קטיפה מרירה · Dark Velvet · 70% Cocoa">
         </div>
         <div class="coll-name">קטיפה מרירה</div>
         <div class="coll-en">Dark Velvet</div>
       </article>
-      <article class="coll-item" style="--cap:#B07C48">
+      <article class="coll-item" style="--cap:#663915">
         <div class="coll-art">
-          <img src="images/melte/cup-2.png" alt="קרמל זהוב — Golden Caramel · Milk">
+          <img src="images/melte/scene-2-m.webp" width="760" height="760" loading="lazy" alt="קרמל זהוב · Golden Caramel · Milk">
         </div>
         <div class="coll-name">קרמל זהוב</div>
         <div class="coll-en">Golden Caramel</div>
       </article>
-      <article class="coll-item" style="--cap:#6B1F2E">
+      <article class="coll-item" style="--cap:#3B1724">
         <div class="coll-art">
-          <img src="images/melte/cup-3.png" alt="ברי מעודן — Wild Berry · Milk">
+          <img src="images/melte/scene-3-m.webp" width="760" height="760" loading="lazy" alt="ברי מעודן · Wild Berry · Milk">
         </div>
         <div class="coll-name">ברי מעודן</div>
         <div class="coll-en">Wild Berry</div>
       </article>
-      <article class="coll-item" style="--cap:#C9A876">
+      <article class="coll-item" style="--cap:#65452F">
         <div class="coll-art">
-          <img src="images/melte/cup-4.png" alt="חלב קלאסי — Classic Milk · Heritage">
+          <img src="images/melte/scene-4-m.webp" width="760" height="760" loading="lazy" alt="חלב קלאסי · Classic Milk · Heritage">
         </div>
         <div class="coll-name">חלב קלאסי</div>
         <div class="coll-en">Classic Milk</div>
       </article>
-      <article class="coll-item" style="--cap:#7A8E4D">
+      <article class="coll-item" style="--cap:#323A23">
         <div class="coll-art">
-          <img src="images/melte/cup-5.png" alt="פיסטוק קטיפתי — Pistachio · White">
+          <img src="images/melte/scene-5-m.webp" width="760" height="760" loading="lazy" alt="פיסטוק קטיפתי · Pistachio · White">
         </div>
         <div class="coll-name">פיסטוק קטיפתי</div>
         <div class="coll-en">Pistachio</div>
@@ -1061,27 +1156,27 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="scat-head reveal">
       <div class="kicker">La Scatola · <span class="italic">Build Your Box</span></div>
       <h2>הרכיבו את <span class="soft">החמישייה שלכם.</span></h2>
-      <p>חמישה מקומות במארז, חמישה טעמים לבחירה — אפשר גם לחזור על אהוב. כשהמארז מתמלא, הוא נסגר בסרט זהב ועובר לעגלה. זה דמו של חוויית מסחר בתוך עולם מותג — אף שקל לא יחויב.</p>
+      <p>חמישה מקומות במארז, חמישה טעמים לבחירה, ואפשר גם לחזור על אהוב. כשהמארז מתמלא, הוא נסגר בסרט זהב ועובר לעגלה. זה דמו של חוויית מסחר בתוך עולם מותג. אף שקל לא יחויב.</p>
     </div>
     <div class="scat-grid">
       <div class="scat-box reveal" id="scatBox">
         <div class="scat-lid" aria-hidden="true"><span>MELTÉ°</span></div>
         <div class="scat-box-label">החמישייה שלי</div>
         <div class="scat-slots">
-          <button class="scat-slot" aria-label="מקום 1 במארז — לחיצה מסירה"></button>
-          <button class="scat-slot" aria-label="מקום 2 במארז — לחיצה מסירה"></button>
-          <button class="scat-slot" aria-label="מקום 3 במארז — לחיצה מסירה"></button>
-          <button class="scat-slot" aria-label="מקום 4 במארז — לחיצה מסירה"></button>
-          <button class="scat-slot" aria-label="מקום 5 במארז — לחיצה מסירה"></button>
+          <button class="scat-slot" aria-label="מקום 1 במארז, לחיצה מסירה"></button>
+          <button class="scat-slot" aria-label="מקום 2 במארז, לחיצה מסירה"></button>
+          <button class="scat-slot" aria-label="מקום 3 במארז, לחיצה מסירה"></button>
+          <button class="scat-slot" aria-label="מקום 4 במארז, לחיצה מסירה"></button>
+          <button class="scat-slot" aria-label="מקום 5 במארז, לחיצה מסירה"></button>
         </div>
       </div>
       <div class="scat-picker reveal">
         <div class="scat-cups">
-          <button class="scat-cup" data-f="0"><img src="images/melte/cup-1.png" alt=""><span class="n">קטיפה מרירה</span></button>
-          <button class="scat-cup" data-f="1"><img src="images/melte/cup-2.png" alt=""><span class="n">קרמל זהוב</span></button>
-          <button class="scat-cup" data-f="2"><img src="images/melte/cup-3.png" alt=""><span class="n">ברי מעודן</span></button>
-          <button class="scat-cup" data-f="3"><img src="images/melte/cup-4.png" alt=""><span class="n">חלב קלאסי</span></button>
-          <button class="scat-cup" data-f="4"><img src="images/melte/cup-5.png" alt=""><span class="n">פיסטוק קטיפתי</span></button>
+          <button class="scat-cup" data-f="0"><img src="images/melte/scene-1-m.webp" alt=""><span class="n">קטיפה מרירה</span></button>
+          <button class="scat-cup" data-f="1"><img src="images/melte/scene-2-m.webp" alt=""><span class="n">קרמל זהוב</span></button>
+          <button class="scat-cup" data-f="2"><img src="images/melte/scene-3-m.webp" alt=""><span class="n">ברי מעודן</span></button>
+          <button class="scat-cup" data-f="3"><img src="images/melte/scene-4-m.webp" alt=""><span class="n">חלב קלאסי</span></button>
+          <button class="scat-cup" data-f="4"><img src="images/melte/scene-5-m.webp" alt=""><span class="n">פיסטוק קטיפתי</span></button>
         </div>
         <button class="scat-add" id="scatAdd" disabled>המארז לעגלה · ₪149</button>
         <p class="scat-hint" id="scatHint">בחרו 5 טעמים</p>
@@ -1093,31 +1188,31 @@ document.addEventListener('DOMContentLoaded', function () {
   <section class="voisins" id="voisins" aria-label="עולמות מותג נוספים מהסטודיו">
     <div class="kicker">Mondi Vicini</div>
     <h2>העולם הבא <b>כבר פתוח.</b></h2>
-    <p class="sub">שלושה עולמות שכנים מארכיון הסטודיו — קרובים ברוח, שונים בסיפור.</p>
+    <p class="sub">שלושה עולמות שכנים מארכיון הסטודיו. קרובים ברוח, שונים בסיפור.</p>
     <div class="v-cards" id="vCards">
       <a class="v-card" href="https://hagitantebi.co.il/petale.html">
         <div class="ph"><img src="brand-worlds/thumbs/petale.webp" width="720" height="378"
-          alt="PÉTALE — עולם מותג מקרונים בצבעי פסטל" loading="lazy"></div>
+          alt="PÉTALE: עולם מותג מקרונים בצבעי פסטל" loading="lazy"></div>
         <div class="body">
           <div class="fr">PÉTALE</div>
           <div class="he">מקרונים בצבעי פסטל</div>
-          <div class="note">קונדיטוריה צרפתית — עולם שנפתח כמו קופסת מקרונים.</div>
+          <div class="note">קונדיטוריה צרפתית: עולם שנפתח כמו קופסת מקרונים.</div>
           <div class="go">Entra ↗</div>
         </div>
       </a>
       <a class="v-card" href="https://hagitantebi.co.il/signe/">
         <div class="ph"><img src="brand-worlds/thumbs/signe.webp" width="720" height="378"
-          alt="SIGNÉ° — עולם מותג לבית קינוחים" loading="lazy"></div>
+          alt="SIGNÉ°: עולם מותג לבית קינוחים" loading="lazy"></div>
         <div class="body">
           <div class="fr">SIGNÉ°</div>
           <div class="he">בית קינוחים</div>
-          <div class="note">Maison de Desserts — תפריט הולוגרמה וגלידה שנמזגת בגלילה.</div>
+          <div class="note">Maison de Desserts: תפריט הולוגרמה וגלידה שנמזגת בגלילה.</div>
           <div class="go">Entra ↗</div>
         </div>
       </a>
       <a class="v-card" href="https://hagitantebi.co.il/crema.html">
         <div class="ph"><img src="brand-worlds/thumbs/crema.webp" width="720" height="378"
-          alt="CREMA° — עולם מותג לבית קפה: חוגה של שבע קליות וכוס אמיתית" loading="lazy"></div>
+          alt="CREMA°: עולם מותג לבית קפה: חוגה של שבע קליות וכוס אמיתית" loading="lazy"></div>
         <div class="body">
           <div class="fr">CREMA</div>
           <div class="he">הבוקר שלך, בגוון שלך</div>
@@ -1132,8 +1227,8 @@ document.addEventListener('DOMContentLoaded', function () {
   <section class="concept-note" id="concept-note" aria-label="On this concept">
     <div class="concept-note__inner reveal">
       <span class="kicker">Studio Note · <span class="italic">On This Concept</span></span>
-      <p>MELTÉ° הוא קייס סטדי של <a href="https://hagitantebi.co.il/brand-worlds/">Brand Worlds Studio</a> — לא מותג מסחרי. הוא מדגים איך DNA מותגי אחד (שוקולד פרימיום, עשיר וקטיפתי) מתורגם לחמש כוסות, מערכת אריזה אחידה, סרט מותג קולנועי שנוצר בכלי וידאו AI, טקס הכנה, מארז וחוויית מסחר — וקמפיין סוגר.</p>
-      <p>הגלילה שממיסה את הקולקציה אחת אחת היא ההדגמה — איך נראה עולם מותג שנבנה מקוד DNA, ולא ממראה בלבד.</p>
+      <p>MELTÉ° הוא קייס סטדי של <a href="https://hagitantebi.co.il/brand-worlds/">Brand Worlds Studio</a>, לא מותג מסחרי. הוא מדגים איך DNA מותגי אחד (שוקולד פרימיום, עשיר וקטיפתי) מתורגם לחמש כוסות, מערכת אריזה אחידה, סרט מותג קולנועי שנוצר בכלי וידאו AI, טקס הכנה, מארז וחוויית מסחר, וקמפיין סוגר.</p>
+      <p>הגלילה שממיסה את הקולקציה אחת אחת היא ההדגמה: איך נראה עולם מותג שנבנה מקוד DNA, ולא ממראה בלבד.</p>
       <p><a href="https://hagitantebi.co.il/brand-world-story-melte.html">הסיפור המלא: איך שש נקודות מגע של MELTÉ° מדברות בשפה אחת ←</a></p>
       <p class="closing">Brand World concept · built with Brand Worlds Studio</p>
     </div>
@@ -1144,11 +1239,11 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="world-grid">
       <div class="world-text reveal">
         <div class="world-kicker">Brand Campaign · <span class="italic">The Closing Frame</span></div>
-        <h2>לכל מותג מגיע <em class="italic">עולם משלו</em>.<br><span class="soft">את זה — המסנו בכל הטעמים.</span></h2>
+        <h2>לכל מותג מגיע <em class="italic">עולם משלו</em>.<br><span class="soft">את זה המסנו בכל הטעמים.</span></h2>
         <p class="by">עולם מותג · נבנה עם Brand Worlds Studio</p>
       </div>
       <div class="world-presenter reveal">
-        <img width="973" height="1100" src="images/melte/presenter.png" alt="הקמפיין של MELTÉ° — מודל מחזיקה כוס Dark Velvet" loading="lazy">
+        <img width="973" height="1100" src="images/melte/presenter.png" alt="הקמפיין של MELTÉ°: מודל מחזיקה כוס Dark Velvet" loading="lazy">
       </div>
     </div>
   </section>
@@ -1175,8 +1270,8 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-foot">
     <div class="cart-total"><span>סה״כ</span><span id="cartTotal">₪0</span></div>
-    <button class="checkout-btn" id="checkoutBtn">לקופה — בעדינות</button>
-    <p class="cart-demo-note">° דמו של עולם מותג — שום כרטיס אשראי לא יחויב.</p>
+    <button class="checkout-btn" id="checkoutBtn">לקופה, בעדינות</button>
+    <p class="cart-demo-note">° דמו של עולם מותג. שום כרטיס אשראי לא יחויב.</p>
   </div>
 </aside>
 
@@ -1185,7 +1280,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="box">
     <div class="k">נמס לך? °</div>
     <h3>זה בדיוק מה שעולם מותג עושה.</h3>
-    <p>MELTÉ° הוא דמו — אין קופה ואין משלוח. אבל המארז שהרכבתם, הכוסות שנמסו בגלילה, הסרט והעגלה הזאת — ככה נראית חנות שחיה בתוך עולם המותג, מה-DNA ועד הצ'ק־אאוט. את זה אני בונה למותגים אמיתיים.</p>
+    <p>MELTÉ° הוא דמו. אין קופה ואין משלוח. אבל המארז שהרכבתם, הכוסות שנמסו בגלילה, הסרט והעגלה הזאת: ככה נראית חנות שחיה בתוך עולם המותג, מה-DNA ועד הצ'ק־אאוט. את זה אני בונה למותגים אמיתיים.</p>
     <div class="row">
       <a class="primary" href="https://hagitantebi.co.il/brand-worlds/">לעולמות שבנינו ↗</a>
       <button class="ghost" id="winkClose">חזרה לעולם</button>
@@ -1208,7 +1303,7 @@ const cups = [
     num:"i.", en:"Dark Velvet · 70% Cocoa",
     he:"קטיפה מרירה",
     tagline:"מריר. עמוק. עוצמתי.",
-    color:"#2B1A12", tone:"#2B1A12", room:{bg:"#241610", dark:true},
+    color:"#2B1A12", tone:"#2B1A12", room:{bg:"#2D1912", dark:true},
     specs:[
       {l:"אחוז קקאו",  v:"70% · אקוודור"},
       {l:"מרקם",       v:"קטיפתי, סיומת ארוכה"},
@@ -1220,7 +1315,7 @@ const cups = [
     num:"ii.", en:"Golden Caramel · Milk",
     he:"קרמל זהוב",
     tagline:"מתוק. עוטף. מתפנק.",
-    color:"#B07C48", tone:"#B07C48", room:{bg:"#B8834F", dark:false},
+    color:"#B07C48", tone:"#B07C48", room:{bg:"#663915", dark:true},
     specs:[
       {l:"בסיס",        v:"שוקולד חלב 38% · מילוי קרמל מלוח"},
       {l:"מרקם",        v:"רך וזורם, עוטף את החיך"},
@@ -1232,7 +1327,7 @@ const cups = [
     num:"iii.", en:"Wild Berry · Milk",
     he:"ברי מעודן",
     tagline:"פירותי. ארומטי. עדין.",
-    color:"#6B1F2E", tone:"#6B1F2E", room:{bg:"#5E1B29", dark:true},
+    color:"#6B1F2E", tone:"#6B1F2E", room:{bg:"#3B1724", dark:true},
     specs:[
       {l:"בסיס",        v:"שוקולד חלב 35% · שילוב פירות יער"},
       {l:"מרקם",        v:"קרמי עם נגיעות פריכות"},
@@ -1244,19 +1339,19 @@ const cups = [
     num:"iv.", en:"Classic Milk · Heritage",
     he:"חלב קלאסי",
     tagline:"חלק. ילדותי. בטוח.",
-    color:"#C9A876", tone:"#C9A876", room:{bg:"#D9BE97", dark:false},
+    color:"#C9A876", tone:"#C9A876", room:{bg:"#65452F", dark:true},
     specs:[
       {l:"בסיס",        v:"שוקולד חלב 35% · חלב מלא"},
       {l:"מרקם",        v:"חלק לחלוטין, כמעט נמס"},
       {l:"תווי טעם",    v:"חלב חמאתי · ביסקוויט · קקאו רך"},
-      {l:"רגע אכילה",   v:"כל יום, עם הכל — או לבד"}
+      {l:"רגע אכילה",   v:"כל יום, עם הכל, או לבד"}
     ]
   },
   {
     num:"v.", en:"Pistachio · White",
     he:"פיסטוק קטיפתי",
     tagline:"אגוזי. רך. אלגנטי.",
-    color:"#7A8E4D", tone:"#7A8E4D", room:{bg:"#7E8F52", dark:false},
+    color:"#7A8E4D", tone:"#7A8E4D", room:{bg:"#323A23", dark:true},
     specs:[
       {l:"בסיס",        v:"שוקולד לבן · פיסטוק קלוי טחון"},
       {l:"מרקם",        v:"אוורירי, פיסטוק קלוי בנגיעה"},
@@ -1282,6 +1377,7 @@ function setStep(i){
   cardSlots.forEach(s => s.classList.toggle('active', +s.dataset.i === i));
   pdots.forEach((s,k) => s.classList.toggle('active', k === i));
   document.documentElement.style.setProperty('--drip', cups[i].color);
+  document.documentElement.style.setProperty('--melt-bg', cups[i].room.bg);
   /* trigger drip animation */
   cupDisplay.classList.remove('pouring');
   void cupDisplay.offsetWidth;
@@ -1382,6 +1478,7 @@ const heroDrop = document.getElementById('heroDrop');
 const camNum = document.getElementById('cambioNum');
 const camHe  = document.getElementById('cambioHe');
 const camEn  = document.getElementById('cambioEn');
+const camGhost = document.getElementById('cambioGhost');
 
 /* two ink palettes — cream text inside dark rooms, chocolate text inside light ones */
 const ROOM_INK = {
@@ -1403,6 +1500,7 @@ function setHeroName(i){
   camNum.textContent = cups[i].num;
   camHe.textContent  = cups[i].he;
   camEn.textContent  = cups[i].en;
+  camGhost.textContent = cups[i].en.split(' · ')[0];
 }
 function pulseHeroDrip(i){
   heroStream.setAttribute('stroke', cups[i].color);
@@ -1421,8 +1519,8 @@ function switchHero(dir){
   const next = (heroIdx + dir + cups.length) % cups.length;
   const out = cupA.classList.contains('active') ? cupA : cupB;
   const inn = out === cupA ? cupB : cupA;
-  inn.src = `images/melte/cup-${next+1}.png`;
-  inn.alt = `כוס שוקולד MELTÉ° — ${cups[next].he}`;
+  inn.src = `images/melte/scene-${next+1}.webp`;
+  inn.alt = `כוס שוקולד MELTÉ° ${cups[next].he}`;
   heroIdx = next;
   applyRoom(next);
   /* hand the active cup to La Sequenza — the melt opens on the flavor chosen here */
@@ -1438,26 +1536,28 @@ function switchHero(dir){
     onComplete:()=>{ setHeroName(next);
       gsap.to('.cambio-name', {opacity:1, y:0, duration:.4, ease:'power3.out'}); }});
 
-  /* the exchange — same choreography as the approved Cambio reel:
-     cup exits UP (.38s) → empty beat (240ms) → next flavor drops in (620ms) */
-  gsap.to(out, {y:-(window.innerHeight * .62), duration:.38, ease:'power2.in',
-    onComplete:()=>{ out.classList.remove('active'); gsap.set(out, {y:0, opacity:0}); }});
-  gsap.to(cupShadow, {scaleX:.45, opacity:.18, duration:.38, ease:'power2.in'});
-
+  /* the exchange: the room swipes to the next flavor. the old scene slides out
+     sideways and fades, the new one slides in from the other side and settles */
+  const w = Math.min(window.innerWidth * .5, 520);
+  gsap.to(out, {x: dir * w, rotation: dir * 6, opacity:0, duration:.5, ease:'power2.in',
+    onComplete:()=>{ out.classList.remove('active'); gsap.set(out, {x:0, rotation:0, opacity:0}); }});
   inn.classList.add('active');
-  gsap.set(inn, {opacity:1});
-  gsap.fromTo(inn, {y:-(window.innerHeight * .75)}, {y:0, duration:.62, ease:'back.out(1.15)', delay:.62,
-    onComplete:()=>{
-      pulseHeroDrip(next);
-      gsap.to(cupShadow, {scaleX:1, opacity:1, duration:.4, ease:'power2.out'});
-      heroBusy = false;
-    }});
-  gsap.to(cupShadow, {scaleX:1.24, opacity:.75, duration:.5, delay:.72, ease:'power2.in'});
+  gsap.fromTo(inn, {x: -dir * w, rotation: -dir * 6, scale:.9, opacity:0},
+    {x:0, rotation:0, scale:1, opacity:1, duration:.8, delay:.18, ease:'power3.out',
+     onComplete:()=>{ heroBusy = false; }});
+  gsap.fromTo('#cambioGhost', {opacity:0, x: -dir * 60}, {opacity:.09, x:0, duration:.9, delay:.25, ease:'power3.out'});
 }
 
 document.getElementById('cambioNext').addEventListener('click', ()=>{ heroTouched = true; switchHero(1); });
 document.getElementById('cambioPrev').addEventListener('click', ()=>{ heroTouched = true; switchHero(-1); });
 document.getElementById('heroCup').addEventListener('click', ()=>{ heroTouched = true; switchHero(1); });
+/* swipe the room, like the reference: left = next flavor (RTL reading), right = previous */
+let hX = 0, hY = 0;
+stageEl.addEventListener('touchstart', e=>{ hX = e.touches[0].clientX; hY = e.touches[0].clientY; }, {passive:true});
+stageEl.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - hX, dy = e.changedTouches[0].clientY - hY;
+  if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5){ heroTouched = true; switchHero(dx < 0 ? 1 : -1); }
+}, {passive:true});
 window.addEventListener('keydown', e=>{
   if(!heroSeen) return;
   if(e.key === 'ArrowLeft'){ heroTouched = true; switchHero(1); }   /* RTL: forward is leftward */
@@ -1470,10 +1570,10 @@ heroIO.observe(stageEl);
 
 /* nav adopts the room ink while it floats over the hero (difference-blend goes blue on caramel) */
 const navEl = document.querySelector('nav');
-new IntersectionObserver(es=>{ navEl.classList.toggle('over-cambio', es[0].isIntersecting); },
+new IntersectionObserver(es=>{ navEl.classList.toggle('over-cambio', es[0].isIntersecting); navEl.classList.toggle('solid', !es[0].isIntersecting); },
   {rootMargin:'0px 0px -91% 0px'}).observe(stageEl);
 if(!reduceMotion){
-  setInterval(()=>{ if(heroSeen && !heroTouched && !document.hidden) switchHero(1); }, 3400);
+  setInterval(()=>{ if(heroSeen && !heroTouched && !document.hidden) switchHero(1); }, 4200);
 }
 
 /* prime: room i + hero stream */
@@ -1493,7 +1593,7 @@ const heroFloaters = [
   {t:'56%',r:'5%',  w:48, c:0, m:true}
 ];
 const heroEl = document.querySelector('.hero');
-heroFloaters.forEach((s,i)=>{
+if(false) heroFloaters.forEach((s,i)=>{
   const d = document.createElement('div');
   d.className = 'hero-floater' + (s.m ? ' hide-m' : '');
   d.style.width = s.w+'px'; d.style.height = s.w+'px';
@@ -1511,10 +1611,8 @@ heroFloaters.forEach((s,i)=>{
 /* ---------- HERO entrance — the first cup drops into the room ---------- */
 if(!reduceMotion){
   gsap.from('.hero .ln', {y:60, opacity:0, duration:1, stagger:.1, ease:'power4.out', delay:.15});
-  gsap.from(cupA, {y:-window.innerHeight*.55, duration:.9, ease:'back.out(1.1)', delay:.55,
-    onComplete:()=> pulseHeroDrip(0)});
-  gsap.from(cupShadow, {scaleX:.5, opacity:.2, duration:.9, ease:'power2.out', delay:.55});
-  gsap.to('.hero-cup-wrap', {y:-13, duration:4, repeat:-1, yoyo:true, ease:'sine.inOut'});
+  gsap.from(cupA, {scale:.86, opacity:0, duration:1.1, ease:'power3.out', delay:.35});
+  gsap.to('.hero-cup-wrap', {y:-10, duration:4.5, repeat:-1, yoyo:true, ease:'sine.inOut'});
 }
 
 /* ---------- COLLECTION — animation reveal (items are static HTML) ---------- */
@@ -1630,14 +1728,14 @@ function renderScat(){
   scatSlots.forEach((slot,k)=>{
     const f = scatSel[k];
     slot.innerHTML = (f === undefined) ? '' :
-      `<img src="images/melte/cup-${f+1}.png" alt="${cups[f].he}">`;
+      `<img src="images/melte/scene-${f+1}-m.webp" alt="${cups[f].he}">`;
     slot.classList.toggle('filled', f !== undefined);
   });
   const full = scatSel.length === 5;
   scatBoxEl.classList.toggle('closed', full);
   scatAdd.disabled = !full;
   const left = 5 - scatSel.length;
-  scatHint.textContent = full ? 'המארז נסגר — אפשר לעגלה'
+  scatHint.textContent = full ? 'המארז נסגר. אפשר לעגלה'
     : `בחרו עוד ${left === 1 ? 'טעם אחד' : left + ' טעמים'} · לחיצה על מקום במארז מסירה`;
 }
 renderScat();
@@ -1654,7 +1752,7 @@ function renderCart(){
   cartCount.textContent = scatCart.length;
   cartFab.classList.toggle('show', scatCart.length > 0);
   if(!scatCart.length){
-    cartItems.innerHTML = '<div class="cart-empty">העגלה ריקה.<br>המארז מחכה למעלה — חמישה מקומות, חמישה טעמים.</div>';
+    cartItems.innerHTML = '<div class="cart-empty">העגלה ריקה.<br>המארז מחכה למעלה. חמישה מקומות, חמישה טעמים.</div>';
     cartTotal.textContent = '₪0';
     return;
   }
@@ -1664,7 +1762,7 @@ function renderCart(){
     const row = document.createElement('div');
     row.className = 'cart-item';
     row.innerHTML = `
-      <img src="images/melte/cup-${box.flavors[0]+1}.png" alt="">
+      <img src="images/melte/scene-${box.flavors[0]+1}-m.webp" alt="">
       <div><div class="ci-name">מארז חמישייה</div><div class="ci-flavors">${names}</div></div>
       <span class="ci-price">₪${SCAT_PRICE}</span>
       <button class="ci-remove" aria-label="הסרת המארז">×</button>`;
