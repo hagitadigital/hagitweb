@@ -158,12 +158,30 @@
   .hero h1{font-family:var(--display);font-weight:500;font-size:clamp(46px,10.5vw,124px);line-height:.96;letter-spacing:-.5px}
   .hero h1 .soft{font-weight:300;color:var(--copper)}
   .hero p.sub{margin-top:24px;max-width:480px;font-size:clamp(15px,2vw,18px);line-height:1.65;color:var(--muted)}
-  .hero-machine{width:min(54vw,228px);margin:34px auto 0;cursor:pointer;filter:drop-shadow(0 22px 24px rgba(46,30,22,.24))}
-  .hero-machine svg{display:block;width:100%;height:auto}
-  .hero-cap{position:absolute;z-index:0;will-change:transform}
-  .hero-cap svg{display:block;width:100%;filter:drop-shadow(0 14px 14px rgba(46,30,22,.22))}
+  .hero-text{display:flex;flex-direction:column;align-items:center}
   .scroll-hint{margin-top:36px;font-size:13px;letter-spacing:1.5px;color:var(--muted)}
-  @media(max-width:680px){.hero-cap.hide-m{display:none}}
+  /* photoreal machine: one photo per roast, crossfaded */
+  .hero-visual{width:min(100%,460px);margin:34px auto 0;display:flex;flex-direction:column;align-items:center}
+  .hero-stage{position:relative;display:block;width:min(78vw,400px);aspect-ratio:928/1152;padding:0;border:0;background:none;cursor:pointer;
+    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%)}
+  .hero-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}
+  .hero-stage img.on{opacity:1}
+  .hero-stage:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+  .hero-caps{position:relative;width:100%;margin-top:-6px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);mask-composite:intersect}
+  .hero-caps img{display:block;width:100%;height:auto}
+  .hero-caps button{position:absolute;top:8%;bottom:8%;width:12%;transform:translateX(-50%);padding:0;border:0;background:none;cursor:pointer;border-radius:10px}
+  .hero-caps button::after{content:"";position:absolute;left:50%;bottom:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ink);opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s var(--ease)}
+  .hero-caps button[aria-pressed="true"]::after{opacity:1;transform:none}
+  .hero-caps button:focus-visible{outline:2px solid var(--copper)}
+  .hero-roast{margin-top:14px;font-size:14px;color:var(--muted);min-height:1.6em}
+  .hero-roast b{font-family:var(--display);font-weight:600;color:var(--ink);font-size:17px;letter-spacing:.3px}
+  @media(min-width:980px){
+    .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;column-gap:4vw;text-align:right;padding:120px 6vw 60px}
+    .hero-text{align-items:flex-start}
+    .hero h1{font-size:clamp(64px,7.4vw,112px)}
+    .hero-visual{margin:0 auto}
+  }
   .mc-body{transition:fill .7s var(--ease)}
 
   /* ═══════════ IL RITO — dial, hold to brew ═══════════ */
@@ -450,11 +468,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   <!-- HERO -->
   <header class="hero">
-    <div class="eyebrow kicker ln" dir="ltr">Caffè in Capsule · Torino</div>
-    <h1><span class="ln">שבעה גוונים</span><br><span class="ln soft">של בוקר אחד</span></h1>
-    <p class="sub ln">מכונה אחת קטנה, שבע קליות איטלקיות, ובוקר אחד שהוא רק שלך. געי במכונה כדי להחליף קלייה, וגללי אל הטקס.</p>
-    <div class="hero-machine ln" id="heroMachine" aria-hidden="true"></div>
-    <a class="scroll-hint ln" href="#rito" style="text-decoration:none">אל הטקס ↓</a>
+    <div class="hero-text">
+      <div class="eyebrow kicker ln" dir="ltr">Caffè in Capsule · Torino</div>
+      <h1><span class="ln">שבעה גוונים</span><br><span class="ln soft">של בוקר אחד</span></h1>
+      <p class="sub ln">מכונה אחת קטנה, שבע קליות איטלקיות, ובוקר אחד שהוא רק שלך. געי במכונה או בקפסולה כדי להחליף קלייה, וגללי אל הטקס.</p>
+      <a class="scroll-hint ln" href="#rito" style="text-decoration:none">אל הטקס ↓</a>
+    </div>
+    <div class="hero-visual ln">
+      <button class="hero-stage" id="heroMachine" type="button" aria-label="להחליף קלייה">
+        <img class="on" src="images/crema/hero/machine-ristretto.webp" width="928" height="1152" fetchpriority="high" decoding="async" alt="מכונת הקפסולות של Crema בגוון אדום, ספל אספרסו לבן עם קרמה כהה מתחת לפייה, על שיש בהיר באור בוקר">
+      </button>
+      <div class="hero-caps" id="heroCaps">
+        <img src="images/crema/hero/capsules.webp" width="1330" height="228" decoding="async" alt="שבע קפסולות Crema בשורה על שיש: אדום, כתום, זהוב, ירוק, כחול, סגול וורוד">
+      </div>
+      <p class="hero-roast" id="heroRoast" aria-live="polite"></p>
+    </div>
   </header>
 
   <main>
@@ -1080,32 +1108,37 @@ var RITO = (function(){
 /* ═══════════ hero, capsule cards, reveals (GSAP) ═══════════ */
 (function(){
   var R = CREMA.ROASTS, reduce = CREMA.reduce;
-  document.getElementById('heroMachine').innerHTML = CREMA.machineSVG('--machine', false);
-
-  var hero = document.querySelector('.hero');
-  [{t:'15%',l:'7%',w:116,c:0,m:false},{t:'22%',r:'8%',w:102,c:4,m:false},{t:'46%',l:'3%',w:74,c:2,m:true},
-   {t:'53%',r:'4%',w:86,c:5,m:true},{b:'13%',l:'13%',w:94,c:1,m:false},{b:'17%',r:'12%',w:70,c:3,m:true}].forEach(function(s){
-    var d = document.createElement('div');
-    d.className = 'hero-cap'+(s.m?' hide-m':''); d.setAttribute('aria-hidden','true'); d.style.width = s.w+'px';
-    if(s.t) d.style.top=s.t; if(s.b) d.style.bottom=s.b; if(s.l) d.style.left=s.l; if(s.r) d.style.right=s.r;
-    d.innerHTML = CREMA.capsuleSVG(R[s.c].color); hero.appendChild(d);
+  // hero: the same photographed machine in seven roasts; the machine or a capsule changes the roast
+  var hm = document.getElementById('heroMachine'), caps = document.getElementById('heroCaps'), label = document.getElementById('heroRoast');
+  var first = hm.querySelector('img'), imgs = [first], btns = [];
+  R.forEach(function(r,i){
+    if(i){ var im = document.createElement('img'); im.width=928; im.height=1152; im.decoding='async'; im.loading='lazy';
+      im.alt = 'מכונת הקפסולות של Crema בגוון '+r.rim+', ספל אספרסו לבן מתחת לפייה, על שיש בהיר באור בוקר';
+      im.src = 'images/crema/hero/machine-'+r.k+'.webp'; hm.appendChild(im); imgs.push(im); }
+    var b = document.createElement('button'); b.type='button'; b.style.left = (90.8 - i*13.6)+'%';
+    b.setAttribute('aria-label', r.name+' · '+r.it); b.setAttribute('aria-pressed', i?'false':'true');
+    b.addEventListener('click', function(){ show(i); stop(); });
+    caps.appendChild(b); btns.push(b);
   });
+  var mci = 0, timer = null;
+  function show(i){
+    mci = i;
+    imgs.forEach(function(im,j){ im.classList.toggle('on', j===i); });
+    btns.forEach(function(b,j){ b.setAttribute('aria-pressed', j===i?'true':'false'); });
+    label.innerHTML = '<b dir="ltr">'+R[i].name+'</b> · '+R[i].note;
+    document.documentElement.style.setProperty('--machine', R[i].color);
+  }
+  function cycle(){ show((mci+1)%R.length); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  show(0);
+  hm.addEventListener('click', function(){ cycle(); stop(); });
+  if(matchMedia('(hover:hover)').matches) hm.addEventListener('mouseenter', cycle);
+  else if(!reduce) timer = setInterval(cycle, 2600);   // touch: it cycles on its own until she picks one
   document.querySelectorAll('.cap-card').forEach(function(card,i){ card.querySelector('.cap-art').innerHTML = CREMA.capsuleSVG(R[i].color); });
-
-  // the hero machine changes roast under her hand
-  var mci = 0, hm = document.getElementById('heroMachine');
-  function cycle(){ mci = (mci+1)%R.length; document.documentElement.style.setProperty('--machine', R[mci].color); }
-  hm.addEventListener('mouseenter', cycle); hm.addEventListener('click', cycle);
-  if(!matchMedia('(hover:hover)').matches && !reduce) setInterval(cycle, 2600);   // touch: it cycles on its own
 
   if(typeof gsap==='undefined' || reduce) return;   // no motion: everything is already in place
   gsap.registerPlugin(ScrollTrigger);
   gsap.from('.hero .ln',{y:60,opacity:0,duration:1,stagger:.1,ease:'power4.out',delay:.15});
-  gsap.to('.hero-machine',{y:-13,duration:4,repeat:-1,yoyo:true,ease:'sine.inOut'});
-  gsap.utils.toArray('.hero-cap').forEach(function(el,i){
-    gsap.to(el,{rotation:i%2?-360:360,duration:22+i*4,repeat:-1,ease:'none'});
-    gsap.to(el,{y:i%2?22:-22,duration:5+i,repeat:-1,yoyo:true,ease:'sine.inOut',delay:i*.3});
-  });
   gsap.utils.toArray('.cap-art').forEach(function(el,i){
     var tw = gsap.to(el,{rotation:360*(i%2?-1:1),duration:18+(i%3)*6,repeat:-1,ease:'none'});
     var card = el.closest('.cap-card');
