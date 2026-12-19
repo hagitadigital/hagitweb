@@ -404,6 +404,19 @@ button{font:inherit;color:inherit}
 .comptoir p{font-size:17px;line-height:1.9;color:var(--ink-2);margin-bottom:14px;max-width:46ch}
 @media (max-width:860px){.comptoir .grid{grid-template-columns:1fr}.comptoir figure{aspect-ratio:4/4.4}}
 
+/* ---------- DANS LA RUE ---------- */
+.rue{padding:clamp(60px,9vh,110px) 0 clamp(70px,10vh,120px);border-top:1px solid var(--line)}
+.rue .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(30px,5vh,50px)}
+.rue h2{font-weight:200;font-size:clamp(30px,3.8vw,50px);line-height:1.15;margin-top:14px}
+.rue h2 b{font-weight:600}
+.rue .head p{font-size:16.5px;line-height:1.8;color:var(--ink-2);max-width:42ch}
+.rue .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,22px)}
+.rue figure{margin:0}
+.rue figure img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#ece8e0}
+.rue figcaption{margin-top:10px;font-size:14px;color:var(--ink-2)}
+.rue .fine{margin-top:30px;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:900px){.rue .head{flex-direction:column;align-items:flex-start;gap:12px}.rue .grid{grid-template-columns:repeat(2,1fr)}}
+
 /* ---------- STUDIO NOTE ---------- */
 .studio-note{background:var(--porcelaine);padding:clamp(70px,10vh,120px) 0;border-top:1px solid var(--line)}
 .studio-note .in{max-width:760px;margin:0 auto;padding:0 24px}
@@ -652,6 +665,30 @@ footer a{color:inherit}
         <a class="go-o" href="#atelier">להזמין מראש ולאסוף</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ======================= DANS LA RUE ======================= -->
+<section class="rue" id="street" aria-labelledby="rueH">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="tag">Dans la rue · Tel Aviv</p>
+        <h2 id="rueH">אותה קערה,<br><b>גם ברחוב.</b></h2>
+      </div>
+      <p>עולם מותג לא נגמר באתר. ככה <span dir="ltr">BOL°</span>&lrm; נראה כשהוא יוצא מהמסך: חזית בשינקין, שלט בנווה צדק, קערה לדרך ברוטשילד וקערה על החוף. הכלל נשאר אותו כלל: קערה לבנה, ארבעה רבעים, וכל הצבע מהפרי.</p>
+    </div>
+    <div class="grid reveal">
+      <figure><img src="assets/street/shopfront-shenkin.webp" width="720" height="1280" loading="lazy" decoding="async" alt="חזית BOL° ברחוב שינקין בתל אביב: חזית פורצלן לבנה, אותיות כחולות כהות, ובחלון קערות לבנות עם ארבעה רבעים של פרי"><figcaption>החזית, שינקין</figcaption></figure>
+      <figure><img src="assets/street/blade-sign-neve-tzedek.webp" width="720" height="1280" loading="lazy" decoding="async" alt="שלט עגול תלוי בסמטה בנווה צדק: קערה לבנה מלמעלה עם רבעים של מנגו, אוכמניות, פטל וקיווי, בין שיחי בוגנוויליה"><figcaption>השלט, נווה צדק</figcaption></figure>
+      <figure><img src="assets/street/turntable.webp" width="720" height="1280" loading="lazy" decoding="async" alt="קערה לבנה על פטיפון קרמיקה בדלפק, שלושה רבעים מלאים ויד מוסיפה מנגו לרבע האחרון"><figcaption>הפטיפון על הדלפק</figcaption></figure>
+      <figure><img src="assets/street/takeaway-rothschild.webp" width="720" height="1280" loading="lazy" decoding="async" alt="אישה הולכת בשדרות רוטשילד עם קערת BOL° לדרך במכסה שקוף, ארבעה רבעים של פרי על יוגורט לבן"><figcaption>קערה לדרך, רוטשילד</figcaption></figure>
+      <figure><img src="assets/street/desk.webp" width="720" height="1280" loading="lazy" decoding="async" alt="קערת יוגורט לבנה עם ארבעה רבעים של פרי וגרנולה על שולחן עבודה ליד לפטופ, ומאחור גגות תל אביב"><figcaption>הבוקר במשרד</figcaption></figure>
+      <figure><img src="assets/street/poster-ibn-gabirol.webp" width="720" height="1280" loading="lazy" decoding="async" alt="כרזה בתחנת אוטובוס באבן גבירול: קערה אחת מלמעלה עם ארבעה רבעים של פרי והמילה BOL° בלבד"><figcaption>הכרזה, אבן גבירול</figcaption></figure>
+      <figure><img src="assets/street/yarkon.webp" width="720" height="1280" loading="lazy" decoding="async" alt="שתי קערות לדרך על שולחן עץ בפארק הירקון, ארבעה רבעים של פרי בכל אחת, הנהר ברקע"><figcaption>שתיים בפארק הירקון</figcaption></figure>
+      <figure><img src="assets/street/gordon-beach.webp" width="720" height="1280" loading="lazy" decoding="async" alt="קערת יוגורט עם פרי על מגבת פסים בחוף גורדון, משקפי שמש לידה והים ברקע"><figcaption>קערה על החוף, גורדון</figcaption></figure>
+    </div>
+    <p class="fine"><span dir="ltr">BOL°</span>&lrm; הוא מותג קונספט בדיוני. התמונות הן הדמיות AI, ובר היוגורט ברחוב לא קיים.</p>
   </div>
 </section>
 
