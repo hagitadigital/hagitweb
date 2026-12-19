@@ -176,11 +176,20 @@
   .hero-caps button:focus-visible{outline:2px solid var(--copper)}
   .hero-roast{margin-top:14px;font-size:14px;color:var(--muted);min-height:1.6em}
   .hero-roast b{font-family:var(--display);font-weight:600;color:var(--ink);font-size:17px;letter-spacing:.3px}
+  /* desktop: the machine stands in the middle, the headline opens on both sides of it */
+  .hero h1 .ln{display:inline-block}
   @media(min-width:980px){
-    .hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;column-gap:4vw;text-align:right;padding:120px 6vw 60px}
-    .hero-text{align-items:flex-start}
-    .hero h1{font-size:clamp(64px,7.4vw,112px)}
-    .hero-visual{margin:0 auto}
+    .hero{display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;grid-template-rows:1fr auto auto auto 1fr;
+      grid-template-areas:". vis ." "eye vis ." "l1 vis l2" "sub vis hint" ". vis .";column-gap:3vw;padding:120px 5vw 50px}
+    .hero-text,.hero h1{display:contents}
+    .hero h1 br{display:none}
+    .hero .eyebrow{grid-area:eye;justify-self:end;margin-bottom:14px}
+    .hero h1 .ln{grid-area:l1;justify-self:end;font-size:clamp(46px,4.9vw,82px);line-height:1;font-family:var(--display);font-weight:500;white-space:nowrap}
+    .hero h1 .ln.soft{grid-area:l2;justify-self:start;font-weight:300}
+    .hero p.sub{grid-area:sub;justify-self:end;text-align:right;max-width:330px;font-size:16px;margin-top:22px}
+    .hero .scroll-hint{grid-area:hint;justify-self:start;align-self:start;margin-top:30px}
+    .hero-visual{grid-area:vis;align-self:center;margin:0 auto;width:100%}
+    .hero-stage{width:100%}
   }
   .mc-body{transition:fill .7s var(--ease)}
 
