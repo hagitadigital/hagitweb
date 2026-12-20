@@ -94,23 +94,30 @@ css.append(f'.bl0{{animation-name:bl0;animation-timing-function:linear}}@keyfram
 css.append(f'.rl0{{position:absolute;inset:0;animation-name:rl0;animation-timing-function:linear}}@keyframes rl0{{0%,{p(.25)}{{transform:rotate(0deg)}}{p(2.3)},100%{{transform:rotate(-400deg)}}}}')
 css.append(f'.hookL{{animation-name:hookL}}@keyframes hookL{{0%,{p(3.2)}{{opacity:1}}{p(3.3)},100%{{opacity:0}}}}')
 
-# ── 1 · MELTÉ° (2.5–8.8) ──
-MF = [('קטיפה מרירה', 'Dark Velvet', '#2D1912'), ('קרמל זהוב', 'Golden Caramel', '#653915'), ('ברי מעודן', 'Wild Berry', '#3A1623'),
-      ('חלב קלאסי', 'Classic Milk', '#65452F'), ('פיסטוק קטיפתי', 'Pistachio', '#323A23')]
-MW = [(2.5, 4.0), (4.0, 4.75), (4.75, 5.5), (5.5, 6.25), (6.25, 7.3)]
+# ── 1 · MELTÉ° (2.5–10.1): the brand film (pour → dome closes), then the five flavour films ──
+MF = [('קטיפה מרירה', 'Dark Velvet', '#2C1912'), ('קרמל זהוב', 'Golden Caramel', '#633615'), ('ברי מעודן', 'Wild Berry', '#351122'),
+      ('חלב קלאסי', 'Classic Milk', '#654530'), ('פיסטוק קטיפתי', 'Pistachio', '#323C23')]
+MW = [(6.25, 7.0), (7.0, 7.75), (7.75, 8.5), (8.5, 9.25), (9.25, 10.15)]
 SQ = 'position: absolute; left: -60px; top: 520px; width: 1200px; height: 1200px; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%); mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%)'
-melte_fl = ''.join(f'<div class="stack" data-show="{a},{b}" data-fade="0.04" style="background: {c}"><img src="assets/melte/scene-{i + 1}.webp" alt="" style="{SQ}; object-fit: cover; display: block"></div>'
+melte_fl = ''.join(f'<div class="stack" data-show="{a},{b}" data-fade="0.04" style="background: {c}"><div style="{SQ}"><div class="stack" data-seq="assets/melte/s{i + 1}/f_%03d.jpg" data-from="1" data-to="23" data-start="{a}" data-step="0.0333"></div></div></div>'
                    for i, ((he, fr, c), (a, b)) in enumerate(zip(MF, MW)))
 melte_lb = ''.join(label(he, fr, a, b, '#F5EDE2', '#CFA978', 1690) for (he, fr, c), (a, b) in zip(MF, MW))
-css.append(f'.mpush{{animation-name:mpush}}@keyframes mpush{{0%,{p(7.1)}{{transform:scale(1.12)}}{p(8.9)},100%{{transform:scale(1)}}}}')
-melte = f'''<section class="scene" data-show="0,8.95" data-fade="0.05">
-  <div class="stack pt1">{melte_fl}
-    <div class="stack" data-show="7.2,9" data-fade="0.4" style="overflow: hidden"><img class="mpush" src="assets/melte/cup-shenkin.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></div>
-    {grad('rgba(30,16,10,.82)', True, 760)}
-    {title('MELTÉ°', 'CIOCCOLATO ARTIGIANALE', 2.9, '#F5EDE2', '#CFA978', 'חמישה טעמים.', 'שפה אחת.')}
+FM = '-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%)'
+css.append(f'@property --mi{{syntax:"<color>";inherits:true;initial-value:#3B2416}}@property --ma{{syntax:"<color>";inherits:true;initial-value:#8A5A2B}}')
+css.append(f'.mink{{animation-name:mink}}@keyframes mink{{0%,{p(6.2)}{{--mi:#3B2416;--ma:#8A5A2B}}{p(6.3)},100%{{--mi:#F5EDE2;--ma:#CFA978}}}}')
+melte = f'''<section class="scene" data-show="0,10.15" data-fade="0.05">
+  <div class="stack pt1"><div class="stack mink">
+    <div class="stack" data-show="0,6.3" data-fade="0.05" style="background: linear-gradient(to bottom, #C8B79E 0, #C8B79E 560px, #E4D8C8 1640px, #E4D8C8 100%)">
+      <div style="position: absolute; left: 0; top: 560px; width: 1080px; height: 1080px; {FM}"><div class="stack" data-seq="assets/melte/film/f_%03d.jpg" data-from="1" data-to="113" data-start="2.5" data-step="0.0333"></div></div>
+      {grad('rgba(200,183,158,.95)', True, 700)}
+      {label('נמזג לכוס. נסגר בכיפה.', 'Il Film', 3.4, 6.25, '#3B2416', '#8A5A2B', 1690)}
+    </div>
+    {melte_fl}
+    <div data-show="6.25,10.2" data-fade="0.05">{grad('rgba(30,16,10,.82)', True, 760)}</div>
+    {title('MELTÉ°', 'CIOCCOLATO ARTIGIANALE', 2.9, 'var(--mi)', 'var(--ma)', 'חמישה טעמים.', 'שפה אחת.')}
     {melte_lb}
-    <div data-show="7.3,9" data-fade="0.3" style="position: absolute; top: 1690px; left: 0; right: 0; text-align: center; {H}; font-size: 40px; color: #F5EDE2; text-shadow: 0 2px 20px rgba(0,0,0,.6)" dir="rtl">והעולם יוצא לרחוב.</div>
-    {chip('חדש בסטודיו · <span dir="ltr">MELTÉ°</span>', 3.2, 8.7, True)}
+    {chip('חדש בסטודיו · <span dir="ltr">MELTÉ°</span>', 3.2, 9.9, True)}
+  </div>
   </div>
   {portal('pt1', 2.5, 540, 1560)}
 </section>'''
@@ -118,51 +125,52 @@ melte = f'''<section class="scene" data-show="0,8.95" data-fade="0.05">
 # ── 2 · PANCAKERIE° (8.6–14.1) ──
 PF = [('pistache', 'פיסטוק', 'Pistache', '#E4E2D2', '#A5A57F'), ('fraise', 'תות', 'Fraise', '#F1DDD6', '#D39483'),
       ('noisette', 'אגוזי לוז', 'Noisette', '#5E4130', '#C99A6B'), ('citron', 'לימון', 'Citron', '#F7E6C1', '#C9972F')]
-PW = [(8.6, 9.95), (9.95, 10.85), (10.85, 11.75), (11.75, 12.75)]
+PW = [(9.8, 10.95), (10.95, 11.75), (11.75, 12.55), (12.55, 13.45)]
 pan_fl = ''.join(f'<div class="stack" data-show="{a},{b}" data-fade="0.05" style="background: {bg}"><img src="assets/pancakerie/dish-{k}.webp" alt="" style="position: absolute; left: -10px; top: 640px; width: 1100px; height: 825px; display: block"></div>'
                  for (k, he, fr, bg, ac), (a, b) in zip(PF, PW))
 pan_lb = ''.join(label(he, fr, a, b, '#F5EDE2' if k == 'noisette' else '#402613', ac, 1560) for (k, he, fr, bg, ac), (a, b) in zip(PF, PW))
 # headline colour follows the dish (noisette is dark)
 css.append(f'@property --pi{{syntax:"<color>";inherits:true;initial-value:#402613}}')
-css.append(f'.pink{{animation-name:pink}}@keyframes pink{{0%,{p(10.85)}{{--pi:#402613}}{p(10.9)},{p(11.75)}{{--pi:#F5EDE2}}{p(11.8)},100%{{--pi:#402613}}}}')
-css.append(f'.ppush{{animation-name:ppush}}@keyframes ppush{{0%,{p(12.6)}{{transform:scale(1.1)}}{p(14.2)},100%{{transform:scale(1)}}}}')
-pan = f'''<section class="scene" data-show="8.6,14.25" data-fade="0.05">
-  <div class="stack pt2 pink">{pan_fl}
-    <div class="stack" data-show="12.7,14.3" data-fade="0.4" style="overflow: hidden"><img class="ppush" src="assets/pancakerie/takeaway-cup.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></div>
-    <div data-show="12.7,14.3" data-fade="0.4">{grad('rgba(250,240,226,.9)', True, 760)}</div>
-    {title('PANCAKERIE°', 'MORNING PATISSERIE', 9.0, 'var(--pi)', '#B5654F', 'טעם שרואים', 'לפני שטועמים.')}
+css.append(f'.pink{{animation-name:pink}}@keyframes pink{{0%,{p(11.75)}{{--pi:#402613}}{p(11.8)},{p(12.55)}{{--pi:#F5EDE2}}{p(12.6)},100%{{--pi:#402613}}}}')
+css.append(f'.ppush{{animation-name:ppush}}@keyframes ppush{{0%,{p(13.35)}{{transform:scale(1.1)}}{p(15.0)},100%{{transform:scale(1)}}}}')
+pan = f'''<section class="scene" data-show="9.8,15.05" data-fade="0.05">
+  <div class="stack pt2"><div class="stack pink">{pan_fl}
+    <div class="stack" data-show="13.4,15.1" data-fade="0.4" style="overflow: hidden"><img class="ppush" src="assets/pancakerie/takeaway-cup.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></div>
+    <div data-show="13.4,15.1" data-fade="0.4">{grad('rgba(250,240,226,.9)', True, 760)}</div>
+    {title('PANCAKERIE°', 'MORNING PATISSERIE', 10.2, 'var(--pi)', '#B5654F', 'טעם שרואים', 'לפני שטועמים.')}
     {pan_lb}
-    {chip('עולם מותג <span dir="ltr">No.26</span>', 9.0, 14.0)}
+    {chip('עולם מותג <span dir="ltr">No.26</span>', 10.2, 14.8)}
   </div>
-  {portal('pt2', 8.6, 540, 1560)}
+  </div>
+  {portal('pt2', 9.8, 540, 1560)}
 </section>'''
 
 # ── 3 · MIEL° (13.9–19.5) ──
-css.append(f'.lpush{{animation-name:lpush}}@keyframes lpush{{0%,{p(17.1)}{{transform:scale(1.08)}}{p(19.6)},100%{{transform:scale(1)}}}}')
-miel = f'''<section class="scene" data-show="13.9,19.55" data-fade="0.05">
+css.append(f'.lpush{{animation-name:lpush}}@keyframes lpush{{0%,{p(17.5)}{{transform:scale(1.08)}}{p(20.0)},100%{{transform:scale(1)}}}}')
+miel = f'''<section class="scene" data-show="14.7,20.0" data-fade="0.05">
   <div class="stack pt3" style="background: #FBF0E6">
-    {seq('assets/miel/b/f%03d.webp', 41, 14.5, 0.06, 'left: -40px; top: 560px; width: 1160px; height: 1160px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)', 13.9, 17.3)}
-    <div class="stack" data-show="17.1,19.6" data-fade="0.45" style="background: #F6E6E0; overflow: hidden"><img class="lpush" src="assets/miel/07-still-cut-slice-lift.webp" alt="" style="position: absolute; left: -540px; top: 560px; width: 2160px; height: 1215px; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)"></div>
+    {seq('assets/miel/b/f%03d.webp', 41, 15.2, 0.055, 'left: -40px; top: 560px; width: 1160px; height: 1160px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)', 14.7, 17.7)}
+    <div class="stack" data-show="17.5,20.05" data-fade="0.45" style="background: #F6E6E0; overflow: hidden"><img class="lpush" src="assets/miel/07-still-cut-slice-lift.webp" alt="" style="position: absolute; left: -540px; top: 560px; width: 2160px; height: 1215px; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)"></div>
     {grad('rgba(251,240,230,.96)', True, 700)}
-    {title('MIEL°', 'MAISON MIEL PÂTISSERIE', 14.3, '#4A2C24', '#A8505F', 'רומנטיקה', 'מתחילה מבפנים.')}
-    {label('כל שכבה נבחרת. טאפ אחד חותך.', 'La Tranche', 17.3, 19.6, '#4A2C24', '#A8505F', 1660)}
-    {chip('עולם מותג <span dir="ltr">No.27</span>', 14.3, 19.3)}
+    {title('MIEL°', 'MAISON MIEL PÂTISSERIE', 15.1, '#4A2C24', '#A8505F', 'רומנטיקה', 'מתחילה מבפנים.')}
+    {label('כל שכבה נבחרת. טאפ אחד חותך.', 'La Tranche', 17.7, 20.05, '#4A2C24', '#A8505F', 1660)}
+    {chip('עולם מותג <span dir="ltr">No.27</span>', 15.1, 19.8)}
   </div>
-  {portal('pt3', 13.9, 540, 1560)}
+  {portal('pt3', 14.7, 540, 1560)}
 </section>'''
 
 # ── 4 · SIGNÉ° (19.4–24.9) ──
-css.append(f'.spush{{animation-name:spush}}@keyframes spush{{0%,{p(22.3)}{{transform:scale(1.08)}}{p(25)},100%{{transform:scale(1)}}}}')
-signe = f'''<section class="scene" data-show="19.4,24.95" data-fade="0.05">
+css.append(f'.spush{{animation-name:spush}}@keyframes spush{{0%,{p(22.55)}{{transform:scale(1.08)}}{p(25)},100%{{transform:scale(1)}}}}')
+signe = f'''<section class="scene" data-show="19.85,24.95" data-fade="0.05">
   <div class="stack pt4" style="background: #000">
-    {seq('assets/signe/pour/f%02d.webp', 41, 19.9, 0.06, 'left: -260px; top: 560px; width: 1600px; height: 900px', 19.4, 22.6)}
-    <div class="stack" data-show="22.4,25" data-fade="0.45" style="background: #000; overflow: hidden"><img class="spush" src="assets/signe/coll-noir.webp" alt="" style="position: absolute; left: 0; top: 380px; width: 1080px; height: 1440px; display: block"></div>
+    {seq('assets/signe/pour/f%02d.webp', 41, 20.25, 0.055, 'left: -260px; top: 560px; width: 1600px; height: 900px', 19.85, 22.75)}
+    <div class="stack" data-show="22.55,25" data-fade="0.45" style="background: #000; overflow: hidden"><img class="spush" src="assets/signe/coll-noir.webp" alt="" style="position: absolute; left: 0; top: 380px; width: 1080px; height: 1440px; display: block"></div>
     {grad('rgba(0,0,0,.9)', True, 700)}
-    {title('SIGNÉ°', 'MAISON DE DESSERTS', 19.8, '#F0E3CE', '#C9A25E', 'קינוח לא יוצא מהמטבח', 'בלי חתימה ביד.')}
-    {label('אקלר שוקולד 70%', 'Le Noir', 22.6, 25, '#F0E3CE', '#C9A25E', 1700)}
-    {chip('עולם מותג <span dir="ltr">No.17</span>', 19.8, 24.7, True)}
+    {title('SIGNÉ°', 'MAISON DE DESSERTS', 20.2, '#F0E3CE', '#C9A25E', 'קינוח לא יוצא מהמטבח', 'בלי חתימה ביד.')}
+    {label('אקלר שוקולד 70%', 'Le Noir', 22.75, 25, '#F0E3CE', '#C9A25E', 1700)}
+    {chip('עולם מותג <span dir="ltr">No.17</span>', 20.2, 24.7, True)}
   </div>
-  {portal('pt4', 19.4, 540, 1560)}
+  {portal('pt4', 19.85, 540, 1560)}
 </section>'''
 
 # ── CLOSE (24.8–30, holds to the last frame) ──
