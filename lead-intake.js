@@ -6,6 +6,8 @@
    …and including a honeypot field named "lead_hp".
    A checkbox may carry data-lead-label / data-lead-value to
    control how it appears in the lead summary (e.g. "דיוור: כן").
+   data-lead-newsletter="always" marks a mailing-list sign-up form
+   (the form text itself must state the consent).
    Optional data-lead-success-title / data-lead-success-text set
    the form's own thank-you message.
    Submissions are sent to the leads system (agent_leads) and
@@ -171,6 +173,12 @@
       name: name,
       contact: phone || email,
       contactType: phone ? "phone" : "email",
+      email: email,
+      // Explicit opt-in checkbox (name="newsletter") — the only path into the mailing list.
+      // A sign-up form whose stated purpose is the list sets data-lead-newsletter="always".
+      newsletter:
+        form.dataset.leadNewsletter === "always" ||
+        !!form.querySelector('input[name="newsletter"]:checked'),
       summary: lines.join("\n"),
     };
   }
@@ -241,6 +249,8 @@
         name: data.name,
         contact: data.contact,
         contact_type: data.contactType,
+        email: data.email,
+        newsletter: data.newsletter,
         summary: (data.summary ? data.summary + "\n\n" : "") + attrLine(),
         hp: hp ? hp.value : "",
       };

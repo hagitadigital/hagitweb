@@ -309,6 +309,67 @@
   .rail-bar { position: relative; height: 3px; border-radius: 3px; background: var(--gold-soft); margin: -6px 6px 18px; overflow: hidden; }
   .rail-bar i { position: absolute; top: 0; bottom: 0; right: 0; width: 20%; border-radius: 3px; background: var(--gold); transition: transform .12s linear, width .2s ease; }
 
+  /* BOOK — email sign-up: the brand-book guide as the gift */
+  .book {
+    background: var(--surface);
+    border: 1px solid var(--gold-soft);
+    border-radius: 16px;
+    padding: 18px 22px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .book-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .book-cover {
+    flex-shrink: 0;
+    width: 92px; height: 69px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--bg-warm);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .book-title { font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: 3px; }
+  .book-sub { font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+  .book-row { display: flex; gap: 8px; }
+  .book-input {
+    flex: 1; min-width: 0;
+    font: 400 16px/1.2 var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    direction: ltr; text-align: left;
+  }
+  .book-input::placeholder { color: #6E6660; }
+  .book-input:focus-visible, .book-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .book-btn {
+    flex-shrink: 0;
+    font: 600 15px/1.2 var(--sans);
+    color: var(--bg);
+    background: var(--ink);
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 18px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .book-btn:hover { background: #3A322E; }
+  .book-note { font-size: 12px; line-height: 1.6; color: var(--ink-soft); margin-top: 10px; }
+  .book-note a { color: inherit; }
+  .book-hp { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .book-open {
+    display: inline-block;
+    margin-top: 16px;
+    font: 600 15px/1.2 var(--sans);
+    color: var(--bg);
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 13px 20px;
+    text-decoration: none;
+  }
+  @media (max-width: 380px) {
+    .book-row { flex-direction: column; }
+  }
+
   /* FEATURED card (BrandOS) — slightly distinct */
   .link-card.featured {
     background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-warm) 100%);
@@ -511,6 +572,23 @@
         <span class="link-arrow" aria-hidden="true">←</span>
       </a>
 
+      <form class="book" id="bookForm" data-lead-source="newsletter" data-lead-interest="מדריך ספר המותג — הרשמה לדיוור" data-lead-newsletter="always" data-lead-success-title="המדריך שלך מוכן" data-lead-success-text="נרשמת. המכתב הבא מהסטודיו יגיע כשיעלה עולם חדש.">
+        <div class="book-head">
+          <img src="images/books-spiral/oreva-1.webp" alt="ORÉVA° Skin Studio — קופסת מתנה ורודה, שקית, בקבוק סרום עם משאבת נחושת ואריזות שמנת על אבן, עם סרט נחושת" class="book-cover" width="480" height="360" loading="lazy">
+          <div>
+            <div class="book-title">מדריך לספר המותג שלך · במתנה</div>
+            <div class="book-sub">שמונה פרקים שממלאים לבד, מהתובנה ועד הקמפיין, עם דוגמה מלאה מעולם ORÉVA°&lrm;. בסוף יש לך כיוון לספר מותג.</div>
+          </div>
+        </div>
+        <div class="book-row">
+          <label for="bookEmail" class="book-hp">המייל שלך</label>
+          <input type="email" id="bookEmail" name="email" class="book-input" placeholder="name@email.com" autocomplete="email" required>
+          <button type="submit" class="book-btn">לקבל את המדריך</button>
+        </div>
+        <div class="book-hp" aria-hidden="true"><input type="text" name="lead_hp" tabindex="-1" autocomplete="off"></div>
+        <p class="book-note">בהרשמה את מאשרת לקבל מחגית מכתבים מהסטודיו במייל, רק כשיש משהו חדש להראות. אפשר להסיר בכל עת. <a href="/privacy.html">מדיניות פרטיות</a></p>
+      </form>
+
       <a href="/content-studio/" class="link-card featured" data-link="content-studio">
         <div class="link-icon" aria-hidden="true">S</div>
         <div class="link-body">
@@ -603,6 +681,24 @@
     },true);
   })();
   </script>
+<script src="/lead-intake.js" defer></script>
+<script>
+/* Guide sign-up: after a confirmed sign-up, hand over the guide right away. */
+document.addEventListener('lead:intake:success', function (e) {
+  var form = e.detail && e.detail.form;
+  if (!form || form.id !== 'bookForm') return;
+  var box = form.nextElementSibling;
+  if (box) {
+    var a = document.createElement('a');
+    a.className = 'book-open';
+    a.href = '/brand-book-guide/';
+    a.setAttribute('data-link', 'book-open');
+    a.textContent = 'לפתוח את המדריך ←';
+    box.appendChild(a);
+  }
+  if (typeof window.gtag === 'function') gtag('event', 'newsletter_signup', { page_path: location.pathname });
+});
+</script>
 <script>
 (function(){
   var rail = document.getElementById('nowRail'), thumb = document.getElementById('nowRailThumb');
