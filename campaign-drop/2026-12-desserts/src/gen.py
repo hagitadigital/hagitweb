@@ -57,7 +57,7 @@ def seq(path, n, start, step, extra_style, a, b):
 ARCH = [('assets/melte/scene-1-m.webp', 'cover', '#2D1912', 'MELTÉ°', 'Cioccolato'),
         ('assets/pancakerie/dish-pistache.webp', 'contain', '#D9D7C2', 'PANCAKERIE°', 'Morning Patisserie'),
         ('assets/miel/b/f041.webp', 'cover', '#FBF0E6', 'MIEL°', 'Pâtisserie'),
-        ('assets/signe/coll-noir.webp', 'cover', '#000000', 'SIGNÉ°', 'Maison de Desserts')]
+        ('assets/signe/box-open-sans.webp', 'cover', '#000000', 'SIGNÉ°', 'Maison de Desserts')]
 AW, AH, AG, AT = 214, 500, 24, 800
 AL = (1080 - (4 * AW + 3 * AG)) // 2
 
@@ -132,45 +132,45 @@ pan_lb = ''.join(label(he, fr, a, b, '#F5EDE2' if k == 'noisette' else '#402613'
 # headline colour follows the dish (noisette is dark)
 css.append(f'@property --pi{{syntax:"<color>";inherits:true;initial-value:#402613}}')
 css.append(f'.pink{{animation-name:pink}}@keyframes pink{{0%,{p(11.75)}{{--pi:#402613}}{p(11.8)},{p(12.55)}{{--pi:#F5EDE2}}{p(12.6)},100%{{--pi:#402613}}}}')
-css.append(f'.ppush{{animation-name:ppush}}@keyframes ppush{{0%,{p(13.35)}{{transform:scale(1.1)}}{p(15.0)},100%{{transform:scale(1)}}}}')
-pan = f'''<section class="scene" data-show="9.8,15.05" data-fade="0.05">
+css.append(f'.ppush{{animation-name:ppush}}@keyframes ppush{{0%,{p(13.35)}{{transform:scale(1.1)}}{p(14.75)},100%{{transform:scale(1)}}}}')
+pan = f'''<section class="scene" data-show="9.8,14.75" data-fade="0.05">
   <div class="stack pt2"><div class="stack pink">{pan_fl}
-    <div class="stack" data-show="13.4,15.1" data-fade="0.4" style="overflow: hidden"><img class="ppush" src="assets/pancakerie/takeaway-cup.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></div>
-    <div data-show="13.4,15.1" data-fade="0.4">{grad('rgba(250,240,226,.9)', True, 760)}</div>
+    <div class="stack" data-show="13.4,14.8" data-fade="0.4" style="overflow: hidden"><img class="ppush" src="assets/pancakerie/takeaway-cup.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></div>
+    <div data-show="13.4,14.8" data-fade="0.4">{grad('rgba(250,240,226,.9)', True, 760)}</div>
     {title('PANCAKERIE°', 'MORNING PATISSERIE', 10.2, 'var(--pi)', '#B5654F', 'טעם שרואים', 'לפני שטועמים.')}
     {pan_lb}
-    {chip('עולם מותג <span dir="ltr">No.26</span>', 10.2, 14.8)}
+    {chip('עולם מותג <span dir="ltr">No.26</span>', 10.2, 14.5)}
   </div>
   </div>
   {portal('pt2', 9.8, 540, 1560)}
 </section>'''
 
 # ── 3 · MIEL° (13.9–19.5) ──
-css.append(f'.lpush{{animation-name:lpush}}@keyframes lpush{{0%,{p(17.5)}{{transform:scale(1.08)}}{p(20.0)},100%{{transform:scale(1)}}}}')
-miel = f'''<section class="scene" data-show="14.7,20.0" data-fade="0.05">
+css.append(f'.lpush{{animation-name:lpush}}@keyframes lpush{{0%,{p(16.9)}{{transform:scale(1.08)}}{p(19.3)},100%{{transform:scale(1)}}}}')
+miel = f'''<section class="scene" data-show="14.4,19.3" data-fade="0.05">
   <div class="stack pt3" style="background: #FBF0E6">
-    {seq('assets/miel/b/f%03d.webp', 41, 15.2, 0.055, 'left: -40px; top: 560px; width: 1160px; height: 1160px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)', 14.7, 17.7)}
-    <div class="stack" data-show="17.5,20.05" data-fade="0.45" style="background: #F6E6E0; overflow: hidden"><img class="lpush" src="assets/miel/07-still-cut-slice-lift.webp" alt="" style="position: absolute; left: -540px; top: 560px; width: 2160px; height: 1215px; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)"></div>
+    {seq('assets/miel/b/f%03d.webp', 41, 14.9, 0.05, 'left: -40px; top: 560px; width: 1160px; height: 1160px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)', 14.4, 17.2)}
+    <div class="stack" data-show="16.9,19.35" data-fade="0.45" style="background: #F6E6E0; overflow: hidden"><img class="lpush" src="assets/miel/07-still-cut-slice-lift.webp" alt="" style="position: absolute; left: -540px; top: 560px; width: 2160px; height: 1215px; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%)"></div>
     {grad('rgba(251,240,230,.96)', True, 700)}
-    {title('MIEL°', 'MAISON MIEL PÂTISSERIE', 15.1, '#4A2C24', '#A8505F', 'רומנטיקה', 'מתחילה מבפנים.')}
-    {label('כל שכבה נבחרת. טאפ אחד חותך.', 'La Tranche', 17.7, 20.05, '#4A2C24', '#A8505F', 1660)}
-    {chip('עולם מותג <span dir="ltr">No.27</span>', 15.1, 19.8)}
+    {title('MIEL°', 'MAISON MIEL PÂTISSERIE', 14.8, '#4A2C24', '#A8505F', 'רומנטיקה', 'מתחילה מבפנים.')}
+    {label('כל שכבה נבחרת. טאפ אחד חותך.', 'La Tranche', 17.1, 19.35, '#4A2C24', '#A8505F', 1660)}
+    {chip('עולם מותג <span dir="ltr">No.27</span>', 14.8, 19.1)}
   </div>
-  {portal('pt3', 14.7, 540, 1560)}
+  {portal('pt3', 14.4, 540, 1560)}
 </section>'''
 
 # ── 4 · SIGNÉ° (19.4–24.9) ──
-css.append(f'.spush{{animation-name:spush}}@keyframes spush{{0%,{p(22.55)}{{transform:scale(1.08)}}{p(25)},100%{{transform:scale(1)}}}}')
-signe = f'''<section class="scene" data-show="19.85,24.95" data-fade="0.05">
+css.append(f'.spush{{animation-name:spush}}@keyframes spush{{0%,{p(21.6)}{{transform:scale(1.08)}}{p(25)},100%{{transform:scale(1)}}}}')
+signe = f'''<section class="scene" data-show="19.25,24.95" data-fade="0.05">
   <div class="stack pt4" style="background: #000">
-    {seq('assets/signe/pour/f%02d.webp', 41, 20.25, 0.055, 'left: -260px; top: 560px; width: 1600px; height: 900px', 19.85, 22.75)}
-    <div class="stack" data-show="22.55,25" data-fade="0.45" style="background: #000; overflow: hidden"><img class="spush" src="assets/signe/coll-noir.webp" alt="" style="position: absolute; left: 0; top: 380px; width: 1080px; height: 1440px; display: block"></div>
+    {seq('assets/signe/pour/f%02d.webp', 41, 19.6, 0.05, 'left: -260px; top: 560px; width: 1600px; height: 900px', 19.25, 21.9)}
+    <div class="stack" data-show="21.6,25" data-fade="0.3" style="background: #000; overflow: hidden"><div class="stack spush"><div class="stack" data-show="21.65,22.85" data-fade="0.3"><img src="assets/signe/bag-sans.webp" alt="" style="position: absolute; left: 0; top: 260px; width: 1080px; height: 1620px; display: block"></div><div class="stack" data-show="22.8,24.0" data-fade="0.3"><img src="assets/signe/box-open-sans.webp" alt="" style="position: absolute; left: 0; top: 260px; width: 1080px; height: 1620px; display: block"></div><div class="stack" data-show="23.95,25" data-fade="0.3"><img src="assets/signe/box-sans.webp" alt="" style="position: absolute; left: 0; top: 260px; width: 1080px; height: 1620px; display: block"></div></div></div>
     {grad('rgba(0,0,0,.9)', True, 700)}
-    {title('SIGNÉ°', 'MAISON DE DESSERTS', 20.2, '#F0E3CE', '#C9A25E', 'קינוח לא יוצא מהמטבח', 'בלי חתימה ביד.')}
-    {label('אקלר שוקולד 70%', 'Le Noir', 22.75, 25, '#F0E3CE', '#C9A25E', 1700)}
-    {chip('עולם מותג <span dir="ltr">No.17</span>', 20.2, 24.7, True)}
+    {title('SIGNÉ°', 'MAISON DE DESSERTS', 19.6, '#F0E3CE', '#C9A25E', 'קינוח לא יוצא מהמטבח', 'בלי חתימה ביד.')}
+    {label('קו קרם אחד. בלי לוגו.', 'La Signature', 21.9, 25, '#F0E3CE', '#C9A25E', 1700)}
+    {chip('עולם מותג <span dir="ltr">No.17</span>', 19.6, 24.7, True)}
   </div>
-  {portal('pt4', 19.85, 540, 1560)}
+  {portal('pt4', 19.25, 540, 1560)}
 </section>'''
 
 # ── CLOSE (24.8–30, holds to the last frame) ──
