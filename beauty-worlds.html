@@ -172,7 +172,52 @@ section{padding-block:clamp(60px,9vw,112px)}
 .w:hover .w__go{color:var(--copper-text)}
 .concept-note{margin-top:22px;font-size:14px;color:var(--choc-text)}
 
-/* ---------- 03 doors ---------- */
+
+/* ---------- 03 creativity: three reels, one world ---------- */
+.studio{background:var(--deep);color:var(--cream);overflow:hidden}
+.studio .eyebrow{color:#E7A88E}
+.studio .sec-head h2 em{color:#E7A88E}
+.studio .sec-head p{color:#E9DDD0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:10px}
+.tabs button{font:inherit;font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:.06em;color:#E9DDD0;background:transparent;border:1px solid rgba(233,221,208,.28);border-radius:999px;padding:7px 18px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tabs button:hover{border-color:#E7A88E}
+.tabs button[aria-selected="true"]{background:var(--cream);color:var(--deep);border-color:var(--cream)}
+.tab-line{font-size:15.5px;color:#D9C9B8;min-height:1.7em}
+.tab-line a{color:#E7A88E;text-decoration:none;border-bottom:1px solid rgba(231,168,142,.4);margin-inline-start:8px}
+.fan{position:relative;height:clamp(440px,52vw,600px);margin-top:clamp(18px,3vw,34px);perspective:1400px}
+.phone{position:absolute;top:6%;left:50%;width:clamp(200px,23vw,280px);aspect-ratio:9/16;border-radius:34px;background:#1d1511;padding:9px;box-shadow:0 40px 70px -30px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;cursor:pointer;outline:none}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#2b201a}
+.phone img,.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone video{opacity:0;transition:opacity .5s}
+.phone video.playing{opacity:1}
+.phone .role{position:absolute;top:12px;right:12px;z-index:2;font-size:12.5px;font-weight:600;letter-spacing:.06em;background:rgba(250,248,243,.94);color:var(--deep);border-radius:999px;padding:3px 11px}
+.phone[data-pos="0"]{transform:translateX(-50%) translateX(clamp(150px,19vw,250px)) translateY(34px) rotate(8deg) scale(.9);z-index:1;filter:brightness(.82)}
+.phone[data-pos="1"]{transform:translateX(-50%) scale(1);z-index:3}
+.phone[data-pos="2"]{transform:translateX(-50%) translateX(calc(-1 * clamp(150px,19vw,250px))) translateY(34px) rotate(-8deg) scale(.9);z-index:2;filter:brightness(.82)}
+.phone:hover,.phone:focus-visible{filter:none}
+.phone[data-pos="0"]:hover,.phone[data-pos="0"]:focus-visible{transform:translateX(-50%) translateX(clamp(170px,21vw,280px)) translateY(18px) rotate(10deg) scale(.93)}
+.phone[data-pos="2"]:hover,.phone[data-pos="2"]:focus-visible{transform:translateX(-50%) translateX(calc(-1 * clamp(170px,21vw,280px))) translateY(18px) rotate(-10deg) scale(.93)}
+.fan.swap .phone{opacity:0;transform:translateX(-50%) translateY(60px) scale(.85) !important}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,36px);margin-top:clamp(10px,2vw,20px)}
+.role-cap{border-top:1px solid rgba(233,221,208,.25);padding-top:14px}
+.role-cap .k{font-size:12.5px;font-weight:600;letter-spacing:.1em;color:#E7A88E}
+.role-cap h3{font-size:21px;margin:6px 0 6px;color:var(--cream)}
+.role-cap p{font-size:15px;color:#D9C9B8}
+.studio-note{margin-top:clamp(28px,4vw,40px);font-family:var(--font-he-display);font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:var(--cream);max-width:760px}
+.studio-note em{font-style:normal;color:#E7A88E}
+@media (max-width:640px){
+  .fan{height:98vw}
+  .tabs button{font-size:15px;padding:6px 13px}
+  .phone{width:46vw;border-radius:24px;padding:6px}
+  .phone .scr{border-radius:19px}
+  .phone[data-pos="0"]{transform:translateX(-50%) translateX(27vw) translateY(22px) rotate(7deg) scale(.86)}
+  .phone[data-pos="2"]{transform:translateX(-50%) translateX(-27vw) translateY(22px) rotate(-7deg) scale(.86)}
+  .phone[data-pos="0"]:hover,.phone[data-pos="0"]:focus-visible{transform:translateX(-50%) translateX(27vw) translateY(22px) rotate(7deg) scale(.86)}
+  .phone[data-pos="2"]:hover,.phone[data-pos="2"]:focus-visible{transform:translateX(-50%) translateX(-27vw) translateY(22px) rotate(-7deg) scale(.86)}
+  .roles{grid-template-columns:1fr;gap:12px}
+}
+
+/* ---------- 04 doors ---------- */
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .door{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
 .door .who{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--copper-text)}
@@ -474,7 +519,35 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 03 DOORS ============ -->
+<!-- ============ 03 CREATIVITY ============ -->
+<section class="studio" id="creative">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num"></span>יצירתיות</p>
+      <h2>לא ״עוד ריל״. <em>שלושה רילים, עולם אחד.</em></h2>
+      <p>אחרי שההחלטה כתובה, גם הסרטונים יוצאים ממנה. כל עולם מקבל שלושה תפקידים: ריל שעוצר את הגלילה, ריל שנותן להרגיש, וריל שנשאר בזיכרון. הפורמט נשאר, והשפה מתחלפת לפי המותג.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="בחירת עולם">
+      <button type="button" role="tab" dir="ltr" aria-selected="true" data-w="oreva">ORÉVA°</button>
+      <button type="button" role="tab" dir="ltr" aria-selected="false" data-w="pardon">PARDON ME°</button>
+      <button type="button" role="tab" dir="ltr" aria-selected="false" data-w="rosee">ROSÉE°</button>
+    </div>
+    <p class="tab-line" id="tabLine"></p>
+    <div class="fan" id="fan" role="tabpanel" aria-live="polite">
+      <div class="phone" data-pos="0" tabindex="0"><div class="scr"><span class="role">עוצר</span><img alt="" width="480" height="854"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+      <div class="phone" data-pos="1" tabindex="0"><div class="scr"><span class="role">מרגיש</span><img alt="" width="480" height="854"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+      <div class="phone" data-pos="2" tabindex="0"><div class="scr"><span class="role">זוכר</span><img alt="" width="480" height="854"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+    </div>
+    <div class="roles" id="roles">
+      <div class="role-cap"><p class="k">01 · עוצר את הגלילה</p><h3></h3><p></p></div>
+      <div class="role-cap"><p class="k">02 · נותן להרגיש</p><h3></h3><p></p></div>
+      <div class="role-cap"><p class="k">03 · נשאר בזיכרון</p><h3></h3><p></p></div>
+    </div>
+    <p class="studio-note rv">שלושה רילים, ואף אחד מהם לא ״תבנית״. <em>כולם יוצאים מאותה החלטה, ולכן מזהים את המותג גם בלי לוגו.</em></p>
+  </div>
+</section>
+
+<!-- ============ 04 DOORS ============ -->
 <section class="alt" id="who">
   <div class="wrap">
     <div class="sec-head rv">
@@ -508,7 +581,7 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 04 FROM CONCEPT TO A REAL BUSINESS ============ -->
+<!-- ============ 05 FROM CONCEPT TO A REAL BUSINESS ============ -->
 <section id="doc">
   <div class="wrap">
     <div class="sec-head rv">
@@ -560,7 +633,7 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 05 ORDER + PRICES ============ -->
+<!-- ============ 06 ORDER + PRICES ============ -->
 <section class="alt" id="price">
   <div class="wrap">
     <div class="sec-head rv">
@@ -682,6 +755,68 @@ footer a{text-decoration:none}
     }
   } else {
     document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+
+  /* creativity: three reels, one world */
+  var REELS = {
+    oreva: { line: 'ORÉVA° · קודם הידיים. אחר כך הבקבוק.', href: 'oreva/', items: [
+      { src:'images/bw-lp/films/logo/oreva-price.mp4', img:'images/beauty-wing/oreva-price.webp', t:'״למה תמיד משווים אותך במחיר?״', d:'השאלה שכל קוסמטיקאית מכירה, כבר בפריים הראשון: בקבוק בלי שם מול הידיים שלה.' },
+      { src:'oreva/journal-des-mains.mp4', img:'images/beauty-wing/oreva-journal.webp', t:'יומן הידיים', d:'״מאיפה הסרום שלך הגיע?״ מהחדר, מהטיפולים, מהידיים. קול המותג, בלי מבצע ובלי רשימת רכיבים.' },
+      { src:'images/home-worlds/live/films/oreva.mp4', img:'images/beauty-wing/oreva-film.webp', t:'סרט העולם · 30 שניות', d:'העולם כולו ברצף אחד: מהידיים, דרך חדר הטיפולים, עד הבקבוק.' } ] },
+    pardon: { line: 'PARDON ME° · מנומס מבחוץ. לא מתנצל מבפנים.', href: 'pardon-me/', items: [
+      { src:'videos/lab/pardon-me-type.mp4', img:'images/beauty-wing/pardon-type.webp', t:'״המותג שלך מנומס מדי?״', d:'הוק טיפוגרפי, ופנים שמציצות מתוך החלון האליפטי. העולם מזוהה כבר בשנייה הראשונה.' },
+      { src:'images/home-worlds/live/films/pardon-me.mp4', img:'images/beauty-wing/pardon-film.webp', t:'סרט העולם · 30 שניות', d:'השרוול נפתח והפרינט פורץ החוצה: הרגע שבו המנומס מפסיק להתנצל.' },
+      { src:'videos/lab/pardon-me-kinetic.mp4', img:'images/beauty-wing/pardon-kinetic.webp', t:'״אם נסתיר את הלוגו, עדיין יזהו אותך?״', d:'חלון אליפטי אחד. זה כל המותג, וזה מה שנשאר בראש גם אחרי שהגלילה ממשיכה.' } ] },
+    rosee: { line: 'ROSÉE° · הטל נוצר בלילה. זוהר עם שחר.', href: 'rosee/', items: [
+      { src:'rosee/sept-matins.mp4', img:'images/beauty-wing/rosee-matins.webp', t:'Sept Matins · שבעה בקרים', d:'״מה את עושה בדקות שלפני הקפה?״ סדרה של שבעה בקרים, טיפה אחת בכל אחד.' },
+      { src:'videos/rosee/film-m.mp4', img:'images/beauty-wing/rosee-drop.webp', t:'הטיפה · 10 שניות', d:'טיפה אחת שנופלת לאט, באור של שחר. בלי מילים, רק התחושה של המוצר.' },
+      { src:'images/home-worlds/live/films/rosee.mp4', img:'images/beauty-wing/rosee-film.webp', t:'סרט העולם · 30 שניות', d:'הבוקר הוא מעגל: הקולקציה מסתובבת כמו שעון שחר, שעה אחר שעה.' } ] }
+  };
+  var fan = document.getElementById('fan');
+  var phones = [].slice.call(fan.querySelectorAll('.phone'));
+  var caps = [].slice.call(document.querySelectorAll('#roles .role-cap'));
+  var tabs = [].slice.call(document.querySelectorAll('.tabs button'));
+  var tabLine = document.getElementById('tabLine');
+  var fanOn = false, cur = null;
+  function playFan(){
+    phones.forEach(function(ph){
+      var v = ph.querySelector('video');
+      if(fanOn && !reduce){
+        if(v.getAttribute('src') !== v.dataset.src) v.src = v.dataset.src;
+        var pr = v.play(); if(pr && pr.then) pr.then(function(){ v.classList.add('playing'); }).catch(function(){});
+      } else { v.pause(); }
+    });
+  }
+  function loadWorld(k){
+    var w = REELS[k]; cur = k;
+    tabLine.innerHTML = '';
+    var parts = w.line.split(' · ');
+    var bd = document.createElement('bdi'); bd.dir = 'ltr'; bd.textContent = parts[0];
+    tabLine.appendChild(bd); tabLine.appendChild(document.createTextNode(' · ' + parts[1]));
+    var a = document.createElement('a'); a.href = w.href; a.textContent = 'לעולם המלא ←'; tabLine.appendChild(a);
+    w.items.forEach(function(it, n){
+      var ph = phones[n], img = ph.querySelector('img'), v = ph.querySelector('video');
+      v.pause(); v.classList.remove('playing'); v.removeAttribute('src'); v.load();
+      v.dataset.src = it.src; img.src = it.img; img.alt = it.t;
+      caps[n].querySelector('h3').textContent = it.t;
+      caps[n].querySelector('p:last-child').textContent = it.d;
+    });
+    playFan();
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      if(b.dataset.w === cur) return;
+      tabs.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      if(reduce){ loadWorld(b.dataset.w); return; }
+      fan.classList.add('swap');
+      setTimeout(function(){ loadWorld(b.dataset.w); fan.classList.remove('swap'); }, 420);
+      if(window.gtag) gtag('event','beauty_reels_world',{world:b.dataset.w});
+    });
+  });
+  loadWorld('oreva');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ fanOn = es[0].isIntersecting; playFan(); }, {threshold:.25}).observe(fan);
   }
 
   document.querySelectorAll('[data-cta]').forEach(function(a){
