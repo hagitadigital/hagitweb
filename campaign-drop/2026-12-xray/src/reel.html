@@ -212,15 +212,26 @@ function fig(clip, a, b, box, opt = {}){
     return s0 + i;
   };
   const used = new Map();
-  for (let t = a; t < b; t += 1 / FPS) { const f = frameAt(t); if (!used.has(f)) used.set(f, []); used.get(f).push(t); }
+  /* one entry per RENDER frame (30 fps); switch points sit half-way between render frames, so no sample ever lands on a cross-over */
+  const RF = 30;
+  for (let k = Math.ceil(a * RF); k / RF < b; k++) { const f = frameAt(k / RF); if (!used.has(f)) used.set(f, []); used.get(f).push(k / RF); }
   used.forEach((times, f) => {
     const im = el('img', '', '', host); im.src = `seq/${clip}/${String(f).padStart(3, '0')}.webp`; im.alt = '';
     const k = [[0, 'opacity:0']];
-    times.forEach(t => k.push([t - .0006, 'opacity:0'], [t, 'opacity:1'], [t + 1 / FPS - .001, 'opacity:1'], [t + 1 / FPS, 'opacity:0']));
+    const h = 1 / 60;
+    times.forEach(t => {                        // merge consecutive render frames into one window
+      const last = k[k.length - 1];
+      if (last && last.win && Math.abs(last.end - (t - h)) < 1e-6) { last.end = t + h; return; }
+      k.push({ win: true, start: t - h, end: t + h });
+    });
+    /* visibility, not opacity: hidden frames are never painted or promoted to layers, so the visible one is always ready */
+    const kk = [[0, 'visibility:hidden']];
+    k.filter(w => w.win).forEach(w => kk.push([w.start - .0005, 'visibility:hidden'], [w.start, 'visibility:visible'], [w.end - .0005, 'visibility:visible'], [w.end, 'visibility:hidden']));
+    k.length = 0; kk.forEach(x => k.push(x));
     track(im, k);
   });
-  const f = opt.fade ?? .2;
-  track(host, [[Math.max(0, a - .001), a <= 0 ? 'opacity:1' : 'opacity:0'], [a + (a <= 0 ? 0 : f), 'opacity:1'], [b - f, 'opacity:1'], [b, 'opacity:0']]);
+  const fi = Math.max(.001, opt.fadeIn ?? .2), fo = Math.max(.001, opt.fadeOut ?? .2);   // a pose change is a hard cut (no see-through overlap)
+  track(host, [[Math.max(0, a - .001), a <= 0 ? 'opacity:1' : 'opacity:0'], [a + (a <= 0 ? 0 : fi), 'opacity:1'], [b - fo, 'opacity:1'], [b, 'opacity:0']]);
   return host;
 }
 
@@ -228,10 +239,10 @@ function fig(clip, a, b, box, opt = {}){
 /* 0.0–2.4  hook: she sits on the phone and points down at the page */
 show('#hook', 0, 2.35, .25);
 show('#studio', 0, 17.9, .3);
-fig('sit', 0, 2.45, [560, 600 + 252, 430, 210], { mode: 'pingpong' });
+fig('sit', 0, 2.3, [560, 600 + 252, 430, 210], { mode: 'pingpong', fadeOut: 0 });
 
 /* 2.3–3.6  she pushes the copper ball; it drops into the page and the sweep turns the site into a plan */
-fig('push', 2.3, 3.35, [470, 612, 250, 500], { from: 6, mode: 'hold', speed: 1.6 });
+fig('push', 2.3, 3.35, [470, 612, 250, 500], { from: 6, mode: 'hold', speed: 1.6, fadeIn: 0 });
 const BX0 = 470 + 500 * .86, BY0 = 612 - 88;       // where the clip's ball ends up
 track('#cball', [[0, `opacity:0;transform:translate(${BX0}px,${BY0}px) scale(.9)`], [3.3, `opacity:0;transform:translate(${BX0}px,${BY0}px) scale(.9)`],
   [3.32, `opacity:1;transform:translate(${BX0}px,${BY0}px) scale(.9)`],
@@ -322,11 +333,11 @@ order.forEach(([, t], i) => {
 
 /* figure during the decisions: points, holds the colour fan at the button, opens the umbrella at trust */
 const FB = [20, 1880, 640, 460];
-fig('point', 4.6, tStart(2) + .05, FB, { mode: 'hold', from: 20, to: 75 });
-fig('swatch', tStart(2), tStart(3) + .05, FB, { mode: 'pingpong', from: 10, to: 60, fade: .12 });
-fig('point', tStart(3), tStart(5) + .05, FB, { mode: 'hold', from: 30, to: 75, fade: .12 });
-fig('umbrella', tStart(5), 10.85, FB, { mode: 'hold', from: 18, to: 75, fade: .12 });
-fig('point', 10.8, 12.35, FB, { mode: 'hold', from: 25, to: 75, fade: .12 });
+fig('point', 4.6, tStart(2), FB, { mode: 'hold', from: 20, to: 75, fadeOut: 0 });
+fig('swatch', tStart(2), tStart(3), FB, { mode: 'pingpong', from: 10, to: 60, fadeIn: 0, fadeOut: 0 });
+fig('point', tStart(3), tStart(5), FB, { mode: 'hold', from: 30, to: 75, fadeIn: 0, fadeOut: 0 });
+fig('umbrella', tStart(5), 10.8, FB, { mode: 'hold', from: 18, to: 75, fadeIn: 0, fadeOut: 0 });
+fig('point', 10.8, 12.35, FB, { mode: 'hold', from: 25, to: 75, fadeIn: 0 });
 
 /* ---------- 11.0–14.2  zoom out: the whole page as a plan, every decision marked ---------- */
 const wrap = document.getElementById('plan-wrap');
@@ -356,7 +367,8 @@ show('#outro', 17.95, D, .25);
   for (let f = F0; f <= F1; f++) {
     const t = a + (f - F0) / FPS; if (t > D) break;
     const im = el('img', '', '', host); im.src = `seq/ball/${String(f).padStart(3, '0')}.jpg`; im.alt = '';
-    track(im, [[0, 'opacity:0'], [t, 'opacity:0'], [t + .001, 'opacity:1'], [t + 1 / FPS, 'opacity:1'], [t + 1 / FPS + .001, f === F1 ? 'opacity:1' : 'opacity:0']]);
+    const t0 = Math.round(t * 30) / 30 - 1 / 60, t1 = t0 + 1 / FPS;
+    track(im, [[0, 'visibility:hidden'], [t0 - .0005, 'visibility:hidden'], [t0, 'visibility:visible'], [t1 - .0005, 'visibility:visible'], [t1, f === F1 ? 'visibility:visible' : 'visibility:hidden']]);
   }
 })();
 track('#cta', [[18.2, 'opacity:0;transform:translateY(-40px)'], [18.55, 'opacity:1;transform:translateY(0)']]);

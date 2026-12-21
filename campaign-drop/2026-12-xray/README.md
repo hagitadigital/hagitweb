@@ -65,6 +65,6 @@ node .claude/skills/brandos-brand-world-reel/scripts/render.js campaign-drop/202
 Sound: `src/audio.py` synthesizes ticks on every mark, pops on the tag cards, the sweep and a soft pad from `src/cues.json`
 (exported from the page's `window.__cues`). Then:
 ```
-ffmpeg -i silent.mp4 -i src/sfx.wav -c:v copy -c:a aac -b:a 192k -shortest out/xray-draft1.mp4
-.claude/skills/brandos-brand-world-reel/scripts/frame45.sh out/xray-draft1.mp4 out/xray-draft1-4x5.mp4
+ffmpeg -i silent.mp4 -i src/sfx.wav -c:v copy -c:a aac -b:a 192k -shortest out/xray-draft2.mp4
+.claude/skills/brandos-brand-world-reel/scripts/frame45.sh out/xray-draft2.mp4 out/xray-draft2-4x5.mp4
 ```
