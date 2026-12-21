@@ -1,6 +1,6 @@
 # X-RAY · "אתם רואים אתר. אני רואה עשרות החלטות"
 
-Reel, 21s, 9:16 + 4:5. Mini Hagit (Higgsfield clips from 2026-12-13, background removed locally with rembg/isnet, 0 credits)
+Reel, 22s, 9:16 + 4:5. Mini Hagit (Higgsfield clips from 2026-12-13, background removed locally with rembg/isnet, 0 credits)
 walks through the ORÉVA° concept landing page (`/oreva/landing/`) and marks the decisions in it.
 
 ## Files
@@ -60,11 +60,13 @@ The number in the reel is the real count of decisions in the ORÉVA° landing pa
 
 ## Render
 ```
-node .claude/skills/brandos-brand-world-reel/scripts/render.js campaign-drop/2026-12-xray/src/reel.html 21 silent.mp4
+node .claude/skills/brandos-brand-world-reel/scripts/render.js campaign-drop/2026-12-xray/src/reel.html 22 silent.mp4
 ```
 Sound: `src/audio.py` synthesizes ticks on every mark, pops on the tag cards, the sweep and a soft pad from `src/cues.json`
 (exported from the page's `window.__cues`). Then:
 ```
-ffmpeg -i silent.mp4 -i src/sfx.wav -c:v copy -c:a aac -b:a 192k -shortest out/xray-draft2.mp4
-.claude/skills/brandos-brand-world-reel/scripts/frame45.sh out/xray-draft2.mp4 out/xray-draft2-4x5.mp4
+src/mix.sh silent.mp4 src/sfx.wav src/audio/runway.mp3 4.5 out/xray-draft3.mp4   # music bed: Runway Ready (Suno)
+.claude/skills/brandos-brand-world-reel/scripts/frame45.sh out/xray-draft3.mp4 out/xray-draft3-4x5.mp4
 ```
+
+Outro: the studio closing card from Meet Hagit (waving cut-out from `campaign-drop/2026-12-meet-hagit/src/gif/cut/`), CTA "כתבו אתר או עולם בתגובות".

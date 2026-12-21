@@ -5,7 +5,7 @@
 <title>X-RAY · draft</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Heebo:wght@300;400;500;700;800&amp;display=swap">
 <style>
-:root{--cream:#FAF8F3;--ink:#6B563F;--deep:#3A2D24;--copper:#C4765A;--D:21s;
+:root{--cream:#FAF8F3;--ink:#6B563F;--deep:#3A2D24;--copper:#C4765A;--D:22s;
   --px:472px;--py:600px}            /* phone outer top-left */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream);font-family:Heebo,sans-serif;color:var(--ink)}
@@ -99,23 +99,24 @@ svg.lead circle{fill:var(--copper)}
 #q .rule{position:absolute;right:90px;top:560px;width:220px;height:6px;background:var(--copper);transform-origin:100% 50%}
 #q .ball{width:46px;height:46px;top:540px;right:66px}
 
-/* outro */
-#outro{position:absolute;inset:0;z-index:50;background:#e9dccf}
-#outro .seq img{position:absolute;inset:0;width:1080px;height:1920px}
-#cta{position:absolute;left:70px;right:70px;top:150px;background:rgba(255,255,255,.94);padding:44px 50px 50px;text-align:center;box-shadow:0 20px 40px rgba(58,45,36,.2)}
-#cta::before,#cta::after{content:"";position:absolute;width:46px;height:46px;border-color:var(--copper);border-style:solid}
-#cta::before{top:-12px;right:-12px;border-width:6px 6px 0 0}
-#cta::after{bottom:-12px;left:-12px;border-width:0 0 6px 6px}
-#cta .k{font-size:50px;font-weight:500;color:var(--ink)}
-#cta .k b{display:inline-block;background:var(--copper);color:#fff;font-weight:800;padding:2px 24px 8px;margin:0 8px;border-radius:8px}
-#cta .h{font-size:72px;font-weight:800;color:var(--deep);margin-top:22px;line-height:1.05}
-#cta .s{font-size:42px;font-weight:400;margin-top:14px}
-#sign{position:absolute;left:0;right:0;bottom:120px;text-align:center;direction:ltr}
-#sign .a{font-family:'Cormorant Garamond',serif;font-size:46px;letter-spacing:.26em;text-transform:uppercase;color:var(--deep)}
-#sign .b{font-family:Heebo;font-size:34px;letter-spacing:.14em;margin-top:10px;color:var(--deep)}
+/* outro: the studio's closing card (same as Meet Hagit) */
+#outro{position:absolute;inset:0;z-index:50;background:
+  radial-gradient(circle at 20% 15%,rgba(196,118,90,.06),transparent 40%),radial-gradient(circle at 85% 80%,rgba(107,86,63,.06),transparent 45%),var(--cream)}
+#o1{position:absolute;left:0;right:0;top:600px;text-align:center}
+#o1 .a{font-family:'Cormorant Garamond',serif;font-size:58px;letter-spacing:.2em;text-transform:uppercase;direction:ltr;color:var(--ink)}
+#o1 .b{font-size:44px;font-weight:300;margin-top:26px;color:var(--ink)}
+#oline{position:absolute;top:880px;right:190px;width:700px;height:3px;background:var(--copper);transform-origin:100% 50%}
+#oball{position:absolute;top:859px;right:168px;width:44px;height:44px}
+#o2{position:absolute;left:60px;right:60px;top:960px;text-align:center}
+#o2 .k{font-size:56px;font-weight:700;color:var(--deep);line-height:1.5}
+#o2 .k b{display:inline-block;background:var(--copper);color:#fff;font-weight:800;padding:0 26px 8px;margin:0 6px;border-radius:10px;line-height:1.25}
+#o2 .s{font-size:40px;font-weight:400;margin-top:18px;color:var(--ink)}
+#o2 .u{font-size:32px;letter-spacing:.14em;margin-top:34px;color:var(--copper);direction:ltr}
+#wave{position:absolute;left:70px;top:1240px;height:460px;width:460px;filter:drop-shadow(0 12px 16px rgba(60,40,25,.25))}
+#wave img{position:absolute;left:0;top:0;height:100%}
 </style>
 </head>
-<body data-d="21">
+<body data-d="22">
 <div class="film" id="film">
 
   <div class="studio" id="studio">Brand Worlds Studio</div>
@@ -158,18 +159,20 @@ svg.lead circle{fill:var(--copper)}
   </div>
 
   <div id="outro">
-    <div class="seq" id="oseq"></div>
-    <div id="cta">
-      <div class="k">כתבו <b>אבחון</b> בתגובות</div>
-      <div class="h">אבחון פער מותג</div>
-      <div class="s">30 דק׳ · בלי עלות</div>
+    <div id="o1"><div class="a">Brand Worlds Studio</div><div class="b">עולמות מותג שאפשר להיכנס אליהם</div></div>
+    <div id="oline"></div>
+    <div class="ball" id="oball"></div>
+    <div id="o2">
+      <div class="k">כתבו <b>אתר</b> או <b>עולם</b><br>בתגובות</div>
+      <div class="s">ונמשיך משם בשיחה.</div>
+      <div class="u">HAGITANTEBI.CO.IL</div>
     </div>
-    <div id="sign"><div class="a">Brand Worlds Studio</div><div class="b">HAGITANTEBI.CO.IL</div></div>
+    <div id="wave"></div>
   </div>
 </div>
 
 <script>
-const D = 21, FPS = 15, css = [];
+const D = 22, FPS = 15, css = [];
 let n = 0;
 const P = t => (Math.max(0, Math.min(D, t)) / D * 100).toFixed(3) + '%';
 function track(sel, keys){
@@ -238,7 +241,7 @@ function fig(clip, a, b, box, opt = {}){
 /* ---------- TIMELINE ---------- */
 /* 0.0–2.4  hook: she sits on the phone and points down at the page */
 show('#hook', 0, 2.35, .25);
-show('#studio', 0, 17.9, .3);
+show('#studio', 0, 17.95, .3);
 fig('sit', 0, 2.3, [560, 600 + 252, 430, 210], { mode: 'pingpong', fadeOut: 0 });
 
 /* 2.3–3.6  she pushes the copper ball; it drops into the page and the sweep turns the site into a plan */
@@ -360,19 +363,26 @@ show('#q', 15.4, 17.95, .25);
 track('#qrule', [[15.55, 'transform:scaleX(0)'], [16.0, 'transform:scaleX(1)']]);
 track('#qt', [[15.55, 'opacity:0;transform:translateY(30px)'], [15.85, 'opacity:1;transform:translateY(0)']]);
 
-/* ---------- 16.75–20  outro: the copper ball on its line + the diagnosis ---------- */
-show('#outro', 17.95, D, .25);
-(function(){
-  const host = document.getElementById('oseq'), a = 17.95, F0 = 20, F1 = 66;
-  for (let f = F0; f <= F1; f++) {
-    const t = a + (f - F0) / FPS; if (t > D) break;
-    const im = el('img', '', '', host); im.src = `seq/ball/${String(f).padStart(3, '0')}.jpg`; im.alt = '';
-    const t0 = Math.round(t * 30) / 30 - 1 / 60, t1 = t0 + 1 / FPS;
-    track(im, [[0, 'visibility:hidden'], [t0 - .0005, 'visibility:hidden'], [t0, 'visibility:visible'], [t1 - .0005, 'visibility:visible'], [t1, f === F1 ? 'visibility:visible' : 'visibility:hidden']]);
+/* ---------- 17.95–22  outro: the studio's closing card, held to the last frame ---------- */
+show('#outro', 17.95, D, .3);
+show('#o1', 18.15, D, .35);
+track('#oline', [[18.3, 'opacity:0;transform:scaleX(0)'], [18.35, 'opacity:1;transform:scaleX(0)'], [19.0, 'opacity:1;transform:scaleX(1)']]);
+track('#oball', [[18.3, 'opacity:0;transform:translateX(0)'], [18.35, 'opacity:1;transform:translateX(0)'], [19.0, 'opacity:1;transform:translateX(-700px)']]);
+track('#o2', [[18.75, 'opacity:0;transform:translateY(30px)'], [19.1, 'opacity:1;transform:translateY(0)']]);
+(function(){                                   /* the small waving Hagit: 9 frames at 5 fps, looping */
+  const host = document.getElementById('wave'), a = 19.2;
+  track(host, [[a - .01, 'opacity:0;transform:scale(.5) rotate(-8deg)'], [a + .2, 'opacity:1;transform:scale(1.06) rotate(2deg)'], [a + .34, 'opacity:1;transform:scale(1) rotate(0)']]);
+  for (let f = 1; f <= 9; f++) {
+    const im = document.createElement('img'); im.src = `wave/w0${f}.png`; im.alt = ''; host.appendChild(im);
+    const k = [[0, 'visibility:hidden']];
+    for (let t = a, j = 0; t < D; t += .2, j++) {
+      if ((j % 9) !== f - 1) continue;
+      const t0 = Math.round(t * 30) / 30 - 1 / 60, t1 = t0 + .2;
+      k.push([t0 - .0005, 'visibility:hidden'], [t0, 'visibility:visible'], [t1 - .0005, 'visibility:visible'], [t1, 'visibility:hidden']);
+    }
+    track(im, k);
   }
 })();
-track('#cta', [[18.2, 'opacity:0;transform:translateY(-40px)'], [18.55, 'opacity:1;transform:translateY(0)']]);
-show('#sign', 19.6, D, .3);
 
 window.__cues = { marks: order.map(o => +o[1].toFixed(3)), tags: FEAT.map((_, i) => tStart(i)), plan: 12.55 };
 const s = document.createElement('style'); s.textContent = css.join('\n'); document.head.appendChild(s);
