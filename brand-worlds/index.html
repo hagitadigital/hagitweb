@@ -629,6 +629,28 @@ body::before {
   padding-top: 1rem;
 }
 
+.worlds-intro:has(+ .wings) { margin-bottom: 2.5rem; }
+.wings {
+  direction: rtl;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: .6rem .7rem;
+  max-width: 980px; margin: 0 auto 5rem;
+  font-family: var(--hebrew);
+}
+.wings__label { flex-basis: 100%; text-align: center; font-size: .85rem; font-weight: 500; letter-spacing: .08em; color: #7A6349; margin-bottom: .3rem; }
+.wings__item {
+  display: inline-flex; align-items: baseline; gap: .55rem;
+  padding: .6rem 1.15rem; border-radius: 999px;
+  border: 1px solid var(--hairline); background: var(--cream-light);
+  font-size: .98rem; color: #4F372C; text-decoration: none;
+  transition: border-color .25s, background .25s;
+}
+.wings__item small { font-size: .78rem; color: #7A6349; }
+a.wings__item { border-color: var(--gold); }
+a.wings__item:hover, a.wings__item:focus-visible { background: #F3E4DC; }
+a.wings__item small { color: #A45839; font-weight: 500; }
+.wings__item--soon { border-style: dashed; color: #7A6349; }
+
 .worlds-grid {
   display: flex;
   flex-wrap: wrap;
@@ -2000,6 +2022,14 @@ document.addEventListener('DOMContentLoaded', function () {
       <p>Each is a complete concept brand world — name, language, palette, products. The newest come first, and open straight into their living site; the first three, at the end, open into a full case study.</p>
       <p lang="he">כל אחד הוא עולם מותג קונספטואלי שלם — שם, שפה, פלטה, מוצרים. החדשים ביותר בהתחלה, ונפתחים ישר אל האתר החי; שלושת הראשונים, בסוף, נפתחים לקייס־סטאדי מלא.</p>
     </div>
+
+    <nav class="wings reveal" lang="he" aria-label="אגפים לפי תחום">
+      <span class="wings__label">אגפים לפי תחום</span>
+      <a class="wings__item" href="beauty/">טיפוח, קוסמטיקה ובושם <small>9 עולמות ←</small></a>
+      <span class="wings__item wings__item--soon">קינוחים, מאפים וקפה <small>בקרוב</small></span>
+      <span class="wings__item wings__item--soon">אופנה, תכשיטים ואקססוריז <small>בקרוב</small></span>
+      <span class="wings__item wings__item--soon">בית, חלל ואירוח <small>בקרוב</small></span>
+    </nav>
 
     <div class="worlds-grid reveal-stagger">
       <div class="world-item reveal">
