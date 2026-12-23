@@ -23,7 +23,7 @@ Minv=np.array([[np.cos(a),np.sin(a)],[-np.sin(a),np.cos(a)]])/s; off=O-Minv@T
 t=Image.fromarray((full*255).astype('uint8')).transform(im.size,Image.AFFINE,(Minv[0,0],Minv[0,1],off[0],Minv[1,0],Minv[1,1],off[1]),Image.BICUBIC,fillcolor=255)
 im=Image.composite(ImageChops.multiply(im,Image.merge('RGB',[t]*3)),im,soft([L(318,985),L(560,1030),L(550,1080),L(305,1045)],1))
 # --- bottles: centre x of each bottle in line.webp
-def bottle(cx,room,x,bottom,h,tint,glow=False,keep=None):
+def bottle(cx,room,x,bottom,h,tint,glow=False,keep=None,shadow=True):
     global im
     dx=cx-250; W=(80,30,420,500); c=line.crop((W[0]+dx,W[1],W[2]+dx,W[3]))
     d=ImageDraw.Draw(c); cream=c.getpixel((180-80,372-30)); d.rectangle((52,346,236,366),fill=cream)   # no size line on a miniature
@@ -40,7 +40,7 @@ def bottle(cx,room,x,bottom,h,tint,glow=False,keep=None):
         yy=np.linspace(0,1,sz[1])[:,None,None]; w=np.clip((yy-.3)*5,0,1); A=A*(1-w)+(1-(1-A)*(1-.42*np.array([1,.86,.82])))*w
     c=Image.fromarray((np.clip(A,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.35))
     px=round(x-(250-80)*k); py=round(bottom-(481-30)*k)
-    if not glow:                      # contact shadow
+    if shadow and not glow:                      # contact shadow
         sh=Image.new('L',im.size,0); ImageDraw.Draw(sh).ellipse((x-h*.36,bottom-5,x+h*.36,bottom+5),fill=110); sh=sh.filter(ImageFilter.GaussianBlur(4))
         im=Image.composite(ImageChops.multiply(im,Image.new('RGB',im.size,(120,95,90))),im,sh)
     im.paste(c,(px,py),m)
