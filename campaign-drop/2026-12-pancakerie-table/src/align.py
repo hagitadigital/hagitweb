@@ -19,6 +19,9 @@ for n in('fraise','noisette','citron'):
     for _ in range(3):
       K=np.linalg.lstsq(src,dst,rcond=None)[0]; r=abs(src@K-dst).max(1); ok=r<4; src,dst=src[ok],dst[ok]
     M=K.T
-  w=im.transform(im.size,Image.AFFINE,M.ravel(),Image.BICUBIC)
+  # reflect-pad the source so the shifted edges never go black
+  PAD=40; pad=Image.fromarray(np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'reflect'))
+  Mp=M.copy(); Mp[:,2]+=PAD
+  w=pad.transform(im.size,Image.AFFINE,Mp.ravel(),Image.BICUBIC)
   print(n,M.round(4).tolist(),'residual',[shift(a,L(w),x,y) for x,y in PTS]); w.save(f'aligned/{n}.jpg',quality=94)
 A.save('aligned/pistache.jpg',quality=94)
