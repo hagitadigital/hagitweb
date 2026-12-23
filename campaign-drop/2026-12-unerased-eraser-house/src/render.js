@@ -1,6 +1,6 @@
 // node render.js stills|video <out> <framesdir> <916|45> [times|workers]
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
-const [,,mode,out,W,fmt,arg]=process.argv,FPS=24,DUR=13;
+const [,,mode,out,W,fmt,arg]=process.argv,FPS=24,DUR=14;
 (async()=>{const br=await chromium.launch({args:['--allow-file-access-from-files']});
 const open=async()=>{const p=await br.newPage({viewport:{width:1080,height:fmt=='45'?1350:1920}});p.on('pageerror',e=>console.error('ERR',e.message));await p.goto('file://'+path.join(__dirname,'reel.html')+`?f=${fmt}&w=${W}`);await p.evaluate(()=>window.ready);return p};
 const snap=async(p,t,f)=>{await p.evaluate(async t=>{await seek(t);return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},t);await p.screenshot({path:f,type:'jpeg',quality:96})};

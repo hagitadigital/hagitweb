@@ -10,13 +10,14 @@
 #outro{position:absolute;inset:0;color:#6B563F;text-align:center;direction:rtl;font-family:Heebo}
 #o1{left:0;right:0;font-size:34px;font-weight:500;color:#B0617B}
 #o2{left:40px;right:40px;font:500 92px/1.14 'Frank Ruhl Libre';color:#4A2A3A}
+#o4{left:0;right:0}#o4 span{display:inline-block;background:#4A2A3A;color:#FAF8F3;border-radius:16px;padding:16px 60px 18px;font-size:54px;line-height:1.3;font-weight:600}
 #o3{left:0;right:0;font:500 25px 'Plus Jakarta Sans';letter-spacing:.3em;color:#8B7355;direction:ltr}
 </style></head><body><div id="stage">
-<div id="outro"><div class="abs" id="o1"><bdi dir="ltr">UNERASED°</bdi> · עולם קונספט</div><div class="abs" id="o2">מה יהיה העולם שלכם?</div><div class="abs" id="o3">HAGITANTEBI.CO.IL</div></div>
+<div id="outro"><div class="abs" id="o1"><bdi dir="ltr">UNERASED°</bdi> · עולם קונספט</div><div class="abs" id="o2">מה יהיה העולם שלכם?</div><div class="abs" id="o4"><span>כתבו "עולם"</span></div><div class="abs" id="o3">HAGITANTEBI.CO.IL</div></div>
 <div id="shot"><canvas id="v"></canvas>
 <div class="t" id="h1">מה לא בסדר<br>בחדר הזה?</div><div class="t" id="h2">הבית שבו<br>כלום לא נמחק.</div></div>
 </div><script>
-const Q=new URLSearchParams(location.search),F45=Q.get('f')=='45',W=Q.get('w'),DUR=13,OUT=11.3,$=i=>document.getElementById(i),H=F45?1350:1920;
+const Q=new URLSearchParams(location.search),F45=Q.get('f')=='45',W=Q.get('w'),DUR=14,OUT=11.3,$=i=>document.getElementById(i),H=F45?1350:1920;
 const seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),out=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,mix=(a,b,k)=>a+(b-a)*k;
 $('stage').style.height=H+'px';const c=$('v');c.width=1080;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
 // where each shot reads from: [clip, source second]
@@ -24,7 +25,7 @@ const src=t=>t<3.6?['1-bedroom',1.3+t]:t<7.3?['2-hand',.15+t-3.6]:['3-sleeve',t<
 const cache={};const load=u=>cache[u]||(cache[u]=(async()=>{const i=new Image;i.src=u;await i.decode();return i})());
 $('h1').style.top=(F45?80:280)+'px';
 if(F45){$('h2').style.top='1036px';$('h2').style.fontSize='72px'}else $('h2').style.top='1338px';
-$('o1').style.top=(F45?74:210)+'px';$('o2').style.top=(F45?122:264)+'px';$('o3').style.top=(F45?1266:1634)+'px';
+$('o1').style.top=(F45?74:210)+'px';$('o2').style.top=(F45?122:264)+'px';$('o3').style.top=(F45?1262:1586)+'px';$('o4').style.top=(F45?1092:1418)+'px';
 window.seek=async t=>{const [k,s]=src(t),n=Math.min(121,Math.max(1,Math.round(s*24)+1)),im=await load(`file://${W}/${k}/${String(n).padStart(3,'0')}.jpg`);
  for(const u in cache)if(Object.keys(cache).length>4)delete cache[u];
  const h=1080*im.height/im.width;x.setTransform(1,0,0,1,0,0);
@@ -33,8 +34,8 @@ window.seek=async t=>{const [k,s]=src(t),n=Math.min(121,Math.max(1,Math.round(s*
  else{const z=.86,w=1080*z,p=(1080-w)/2,y=-130*z;x.save();x.translate(p,0);x.scale(-1,1);x.drawImage(im,0,y,w,h*z);x.restore();x.save();x.translate(p+w,0);x.scale(-1,1);x.drawImage(im,-w,y,w,h*z);x.restore();x.drawImage(im,p,y,w,h*z)}
  const a=1-seg(t,3.25,3.55);$('h1').style.opacity=a;
  const b=io(seg(t,9.55,10));$('h2').style.opacity=b*.92;
- const o=io(seg(t,OUT,OUT+.6)),S=F45?.66:.57;$('shot').style.transform=`translateY(${o*(F45?85:75)}px) scale(${mix(1,S,o)})`;$('shot').style.borderRadius=o*30+'px';$('shot').style.boxShadow=o?'0 50px 140px rgba(74,42,58,.28)':'none';
- [['o1',.2],['o2',.25],['o3',.4]].forEach(([i,d])=>{const u=out(seg(t,OUT+d,OUT+d+.35));$(i).style.opacity=u;$(i).style.transform=`translateY(${(1-u)*22}px)`});
+ const o=io(seg(t,OUT,OUT+.6)),S=F45?.585:.5;$('shot').style.transform=`translateY(${o*(F45?-17:-66)}px) scale(${mix(1,S,o)})`;$('shot').style.borderRadius=o*30+'px';$('shot').style.boxShadow=o?'0 50px 140px rgba(74,42,58,.28)':'none';
+ [['o1',.2],['o2',.25],['o4',.5],['o3',.65]].forEach(([i,d])=>{const u=out(seg(t,OUT+d,OUT+d+.35));$(i).style.opacity=u;$(i).style.transform=`translateY(${(1-u)*22}px)`});
 };
-window.ready=(async()=>{await Promise.all(['500 90px "Frank Ruhl Libre"','500 30px Heebo','500 25px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f,'אבגABC°')));await seek(0)})();
+window.ready=(async()=>{await Promise.all(['500 90px "Frank Ruhl Libre"','500 30px Heebo','600 54px Heebo','500 25px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f,'אבגABC°')));await seek(0)})();
 </script></body></html>
