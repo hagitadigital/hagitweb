@@ -253,7 +253,60 @@ section{padding-block:clamp(60px,9vw,112px)}
   .roles{grid-template-columns:1fr;gap:12px}
 }
 
-/* ---------- 04 doors ---------- */
+/* ---------- 04 the art of becoming: one gold line, a jewel per choice ---------- */
+.choices{--bg:#191621;--bg2:#2b2430;--ink:#F6EEE3;--soft:#CFC0B2;--acc:#E7B98A;--rule:rgba(246,238,227,.24);position:relative;overflow:clip;padding-block:0;color:var(--ink);background:var(--bg);transition:background-color 1.6s ease,color .7s ease}
+.choices::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 70% at 29% 48%,var(--bg2),transparent 72%);transition:opacity 1s}
+.choices[data-light="dawn"]{--bg:#EBCDC0;--bg2:#FBE9DC;--ink:#3B211D;--soft:#69453C;--acc:#8A3D29;--rule:rgba(59,33,29,.24)}
+.choices[data-light="noon"]{--bg:#E9DCC8;--bg2:#FBF5EA;--ink:#3B2A1D;--soft:#66503D;--acc:#8A4A22;--rule:rgba(59,42,29,.24)}
+.choices[data-light="dusk"]{--bg:#E3B79A;--bg2:#F5DBC0;--ink:#3A1D12;--soft:#5E3826;--acc:#7A2F17;--rule:rgba(58,29,18,.28)}
+.ch-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,4vw,56px);max-width:1280px;min-height:min(920px,max(720px,100svh));margin:0 auto;padding-inline:var(--gutter)}
+.ch-head{grid-column:1;padding-top:clamp(48px,5vw,72px)}
+.choices .eyebrow{color:var(--acc)}
+.choices h2{font-size:clamp(36px,4.4vw,56px)}
+.choices h2 em{display:block;font-style:normal;color:var(--acc)}
+.ch-head>p:last-of-type{font-size:18px;margin-top:16px;max-width:430px}
+.ch-words{display:flex;flex-direction:column;align-items:flex-start;margin-top:18px}
+.ch-words button{font:600 clamp(25px,2.1vw,30px)/1.05 var(--font-display);letter-spacing:.05em;color:inherit;background:none;border:0;padding:5px 0;cursor:pointer;display:flex;align-items:center;gap:14px;text-align:start}
+.ch-words button::after{content:"";width:0;height:1px;background:var(--acc);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ch-words button:not(:disabled):hover::after,.ch-words button[aria-pressed="true"]::after{width:64px}
+.ch-words button[aria-pressed="true"]{color:var(--acc)}
+.ch-words button:disabled{cursor:default;color:var(--soft);opacity:.62}
+.ch-words small{font:400 13px/1 var(--font-body);letter-spacing:0}
+.ch-words button:focus-visible,.ch-name input:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.ch-text{grid-column:1;padding:16px 0 clamp(36px,4vw,56px);min-height:290px}
+.ch-text[hidden]{display:block;visibility:hidden}
+.ch-say{font-family:var(--font-he-display);font-size:clamp(22px,2.2vw,28px);line-height:1.35;max-width:430px;text-wrap:balance}
+.ch-kind{font-size:14.5px;color:var(--soft);margin-top:8px}
+.ch-parts{list-style:none;margin:10px 0 0;padding:0;max-width:430px;font-size:16px}
+.ch-parts li{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:2px 0;opacity:0;transform:translateY(6px);transition:opacity .8s,transform .8s}
+.ch-parts li.on{opacity:1;transform:none}
+.ch-parts b{font-weight:600;color:var(--acc)}
+.ch-name{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:430px;border-bottom:1px solid var(--rule)}
+.ch-name label{font-size:15px;white-space:nowrap}
+.ch-name input{flex:1;min-width:0;font:500 21px/1.3 var(--font-he-display);color:inherit;background:none;border:0;padding:8px 4px}
+.ch-name input::placeholder{color:var(--soft);opacity:.8}
+.ch-note{font-size:13px;color:var(--soft);margin-top:8px}
+.ch-stage{position:sticky;top:0;height:min(100%,100svh);align-self:start;grid-column:2;grid-row:1/3;margin-inline-end:calc(-1*var(--gutter))}
+.ch-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.ch-stage canvas:active{cursor:grabbing}
+.ch-void{position:absolute;left:0;top:0;width:var(--vw,220px);text-align:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease;color:var(--ink);font:italic 500 calc(var(--vw,220px)*.108)/1.18 var(--font-display)}
+.ch-void.on{opacity:1}
+.ch-void span{display:block;font:400 calc(var(--vw,220px)*.07)/1.4 var(--font-he-display);margin-top:.6em}
+.ch-stage .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media (max-width:980px){
+  .choices::before{background:radial-gradient(ellipse 100% 34% at 50% 58%,var(--bg2),transparent 72%)}
+  .ch-wrap{display:flex;flex-direction:column;min-height:0}
+  .ch-words{flex-flow:row wrap;gap:0 22px;margin-top:16px}
+  .ch-words button{font-size:25px}
+  .ch-words button::after{display:none}
+  .ch-words button[aria-pressed="true"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+  .ch-words small{display:none}
+  .ch-stage{position:relative;align-self:stretch;height:min(112vw,620px);margin-inline:calc(-1*var(--gutter))}
+  .ch-stage canvas{-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+  .ch-text{padding-top:4px}
+}
+
+/* ---------- 05 doors ---------- */
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .door{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
 .door .who{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--copper-text)}
@@ -575,7 +628,36 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 04 DOORS ============ -->
+<!-- ============ THE ART OF BECOMING ============ -->
+<section class="choices" id="choices" data-light="night">
+  <div class="ch-wrap">
+    <div class="ch-head">
+      <p class="eyebrow"><span class="num"></span>תכשיטים · <span class="latin" dir="ltr">THE ART OF BECOMING</span></p>
+      <h2>לא מה קרה לך. <em>מה בחרת.</em></h2>
+      <p>תכשיט לא צריך לחכות לאירוע. כאן כל תכשיט הוא בחירה, וקו אחד של זהב מצייר את כולם. מה את בוחרת היום?</p>
+      <div class="ch-words" role="group" aria-label="חמש בחירות">
+        <button type="button" data-c="release" disabled><bdi dir="ltr">I RELEASE</bdi><small>בקרוב</small></button>
+        <button type="button" data-c="believe" aria-pressed="false"><bdi dir="ltr">I BELIEVE</bdi></button>
+        <button type="button" data-c="love" disabled><bdi dir="ltr">I LOVE</bdi><small>בקרוב</small></button>
+        <button type="button" data-c="trust" disabled><bdi dir="ltr">I TRUST</bdi><small>בקרוב</small></button>
+        <button type="button" data-c="become" aria-pressed="false"><bdi dir="ltr">I BECOME</bdi></button>
+      </div>
+    </div>
+    <div class="ch-stage" id="chStage">
+      <canvas id="chCanvas" role="img" aria-label="טיפת זהב שמחכה לבחירה"></canvas>
+      <p class="ch-void" id="chVoid"><bdi dir="ltr">I leave room for the beautiful unknown.</bdi><span>אני משאירה מקום לדברים היפים שעוד אינני מכירה.</span></p>
+    </div>
+    <div class="ch-text" id="chText" hidden>
+      <p class="ch-say" id="chSay" aria-live="polite"></p>
+      <p class="ch-kind" id="chKind"></p>
+      <ul class="ch-parts" id="chParts"></ul>
+      <div class="ch-name"><label for="chName">חורטים עליו שם:</label><input id="chName" type="text" maxlength="14" autocomplete="off" placeholder="השם שלך"></div>
+      <p class="ch-note">השם מופיע רק על המסך שלך. אפשר לסובב את התכשיט. תכשיטי קונספט של הסטודיו.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 DOORS ============ -->
 <section class="alt" id="who">
   <div class="wrap">
     <div class="sec-head rv">
@@ -609,7 +691,7 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 05 FROM CONCEPT TO A REAL BUSINESS ============ -->
+<!-- ============ 06 FROM CONCEPT TO A REAL BUSINESS ============ -->
 <section id="doc">
   <div class="wrap">
     <div class="sec-head rv">
@@ -661,7 +743,7 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 06 ORDER + PRICES ============ -->
+<!-- ============ 07 ORDER + PRICES ============ -->
 <section class="alt" id="price">
   <div class="wrap">
     <div class="sec-head rv">
@@ -849,6 +931,57 @@ footer a{text-decoration:none}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ fanOn = es[0].isIntersecting; playFan(); }, {threshold:.25}).observe(fan);
   }
+
+  /* the art of becoming: the 3D is fetched only when the section is near */
+  (function(){
+    var sec = document.getElementById('choices'), stage = document.getElementById('chStage'), canvas = document.getElementById('chCanvas');
+    var text = document.getElementById('chText'), parts = document.getElementById('chParts'), hole = document.getElementById('chVoid'), nameIn = document.getElementById('chName');
+    var words = [].slice.call(sec.querySelectorAll('.ch-words button:not(:disabled)'));
+    var CH = {
+      believe: { say:'אני מאמינה גם במה שעוד לא קרה.', kind:'תליון · זהב 18 קראט ויהלום · אור של שחר', alt:'I BELIEVE: תליון זהב בצורת נבט, עם יהלום בתוך ניצן', light:[[0,'dawn']],
+        parts:[[.3,'הגבעול','מתחיל מנקודה אחת, עוד בחושך.'],[.7,'העלים','מחזיקים את השרשרת.'],[.93,'היהלום','ניצן שעוד לא נפתח עד הסוף.']] },
+      become: { say:'אני מאפשרת לעצמי להפוך למי שאני רוצה להיות.', kind:'שרשרת · זהב 18 קראט ויהלום · אור של יום שלם', alt:'I BECOME: תליון זהב בצורת מעגל פתוח, עם יהלום בקצה אחד', light:[[0,'night'],[.22,'dawn'],[.55,'noon'],[.9,'dusk']],
+        parts:[[.3,'הזהב','כל מה שכבר הפכתי להיות.'],[.72,'הפתח','מה שאני בוחרת לשחרר.'],[.95,'היהלום','האור שאני נושאת בתוכי.'],[1,'המרווח','המקום שאני משאירה לכל הטוב שעוד לא הגיע.']] }
+    };
+    var api = null, loading = null, want = null, shown = null;
+    function progress(k, p){
+      if(k !== shown) return;
+      CH[k].light.forEach(function(l){ if(p >= l[0]) sec.dataset.light = l[1]; });
+      [].forEach.call(parts.children, function(li, n){ li.classList.toggle('on', p >= CH[k].parts[n][0]); });
+    }
+    function space(x, y, u, on){
+      hole.classList.toggle('on', on);
+      if(!on) return;
+      var w = Math.round(u * stage.clientWidth * 1.75);
+      hole.style.setProperty('--vw', w + 'px');
+      hole.style.transform = 'translate(' + (x * stage.clientWidth).toFixed(1) + 'px,' + (y * stage.clientHeight).toFixed(1) + 'px) translate(-50%,-50%)';
+    }
+    function load(){
+      if(!loading) loading = import('/brand-worlds/fashion/choices/choices.js').then(function(m){
+        api = m.mount(canvas, { reduce: reduce, onProgress: progress, onVoid: space });
+        window.__choices = api; if(want) api.choose(want);
+      }).catch(function(){ stage.classList.add('flat'); if(want) flat(want); });
+      return loading;
+    }
+    function flat(k){
+      canvas.hidden = true; var im = stage.querySelector('.still') || stage.appendChild(new Image());
+      im.className = 'still'; im.alt = CH[k].alt; im.src = '/images/fashion-wing/choice-' + k + '.webp'; progress(k, 1);
+    }
+    function pickWord(b){
+      var k = b.dataset.c, c = CH[k]; want = shown = k;
+      words.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.getElementById('chSay').textContent = c.say; document.getElementById('chKind').textContent = c.kind;
+      parts.innerHTML = ''; c.parts.forEach(function(p){ var li = document.createElement('li'), n = document.createElement('b'), d = document.createElement('span'); n.textContent = p[1]; d.textContent = p[2]; li.appendChild(n); li.appendChild(d); parts.appendChild(li); });
+      canvas.setAttribute('aria-label', c.alt); text.hidden = false; hole.classList.remove('on');
+      if(api) api.choose(k); else if(stage.classList.contains('flat')) flat(k); else load();
+      if(window.gtag) gtag('event','fashion_choice',{choice:k});
+    }
+    words.forEach(function(b){ b.addEventListener('click', function(){ pickWord(b); }); });
+    nameIn.addEventListener('input', function(){ if(api) api.engrave(nameIn.value.trim()); });
+    if('IntersectionObserver' in window){
+      var near = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ near.disconnect(); load(); } }, {rootMargin:'700px 0px'}); near.observe(sec);
+    } else load();
+  })();
 
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){ if(window.gtag) gtag('event','fashion_wing_cta',{place:a.dataset.cta}); });
