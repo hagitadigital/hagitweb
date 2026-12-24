@@ -27,7 +27,7 @@ class Stroke {
   frame(t) {
     const e = .002, P = this.d.path, c = P(t);
     const T = P(Math.min(1, t + e)).sub(P(Math.max(0, t - e))).normalize();
-    const N = V(0, 0, 1).cross(T).normalize(), B = T.clone().cross(N);
+    const N = (this.d.ref ? this.d.ref.clone() : V(0, 0, 1)).cross(T).normalize(), B = T.clone().cross(N);
     return { c, N, B };
   }
   surf(t, th, k = 1, lift = 0) {
@@ -45,7 +45,7 @@ class Stroke {
     const open = 1 - smooth(.9, 1, p);
     for (let i = 0; i <= SEG; i++) {
       const t = i / SEG * p, f = this.frame(t), tw = this.d.twist(t);
-      const tip = mix(1, Math.sqrt(clamp((p - t) / .09)), open);
+      const tip = this.d.even && p >= 1 ? 1 : mix(1, Math.sqrt(clamp((p - t) / .09)), open);
       const w = this.d.w(t) * tip, h = this.d.h(t) * tip, ct = Math.cos(tw), st = Math.sin(tw);
       for (let j = 0; j < RAD; j++) {
         const th = j / RAD * Math.PI * 2, a = Math.cos(th) * w, b = Math.sin(th) * h;
@@ -83,7 +83,7 @@ const gemRoom = () => {
     L.push([Math.cos(a) * r * 11, y * 11, Math.sin(a) * r * 11, 1.3, 1.3, i % 3 ? 3 : 12, i % 5 ? 0xffffff : 0xffe6c8]);
   }
     L.push([0, 2, 12, 4, 4, .12], [-9, 1, 3, 3, 5, .1], [9, -2, 2, 3, 5, .12], [2, -11, 2, 5, 3, .15], [-3, -7, 8, 4, 4, .08], [6, 8, -3, 4, 4, .1], [-7, 8, -2, 4, 4, .1], [1, 6, 9, 3, 3, .06]);
-  return studio(L, 0xb4b1ae);
+  return studio(L, 0xc6c3c0);
 };
 
 /* ---------- the diamond: light is traced through real facet planes ---------- */
@@ -163,7 +163,37 @@ function gemMaterial(cube) {
 
 /* ---------- the jewels ---------- */
 const rad = Math.PI / 180;
+const spline = pts => { const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal'); return t => c.getPointAt(t); };
+/* the bracelet is one closed line: two turns that cross at the front and meet at the back */
+const loop = t => { const a = (-90 + 720 * t) * rad, k = (a - Math.PI / 2) / 2, r = 1.62 + .1 * Math.cos(k); return V(Math.cos(a) * r, .34 * Math.sin(k), Math.sin(a) * r); };
+const front = t => .5 + .5 * Math.sin((-90 + 720 * t) * rad);
 const JEWELS = {
+  release: {
+    y: .02, scale: 1.08, time: 5.4,
+    strokes: [{
+      at: [0, .92], path: spline([[.4, 1.16, -.42], [.38, 1.52, -.34], [.2, 1.8, -.16], [-.06, 1.78, .02], [-.28, 1.46, .12], [-.6, .8, .16], [-.74, .02, .1], [-.42, -.62, .04], [.12, -.72, 0], [.5, -.36, .02], [.74, .06, .1]]),
+      w: t => .026 + .22 * smooth(.3, .56, t) * (1 - smooth(.6, .95, t)), h: t => .026 + .045 * smooth(.3, .5, t) * (1 - smooth(.65, .97, t)),
+      twist: t => .2 + 2.2 * smooth(.62, .92, t)
+    }],
+    gem: { r: .25, from: .9 }, swing: { at: V(.74, .06, .1), len: 1.02 },
+    name: { s: 0, t: [.53, .69], rev: false, flip: true }
+  },
+  love: {
+    y: -.12, scale: 1.12, time: 5.2, rot: [.36, -.34, 0],
+    strokes: [{
+      at: [0, 1],
+      path: spline([[-.27, .76, .12], [-.33, 1.0, .1], [-.54, 1.18, .06], [-.82, 1.14, .02], [-1.09, .78, 0], [-1.14, .26, 0], [-.98, -.32, 0], [-.58, -.8, 0], [0, -1, 0], [.58, -.8, 0], [.98, -.32, 0], [1.14, .26, 0], [1.09, .78, 0], [.82, 1.14, -.02], [.52, 1.17, -.06], [.36, .98, -.16]]),
+      w: t => .03 + .16 * smooth(0, .22, t) * (1 - .55 * smooth(.8, 1, t)), h: t => .022 + .05 * smooth(0, .14, t), twist: t => Math.PI / 2 - .5 * (1 - smooth(0, .25, t)) + .5 * smooth(.75, 1, t)
+    }],
+    gem: { r: .27, pos: V(.17, .82, .06), from: .94, tilt: -.3 },
+    name: { s: 0, t: [.39, .61], rev: false }
+  },
+  trust: {
+    y: -.05, scale: .94, time: 6, rot: [.5, 0, 0],
+    strokes: [{ at: [0, 1], ref: V(0, 1, 0), path: loop, w: t => .085 + .11 * front(t), h: t => .045 + .012 * front(t), twist: () => Math.PI / 2, even: true }],
+    gem: { r: .23, pos: V(0, .06, 1.8), from: .94, tilt: -.3 },
+    name: { s: 0, t: [.27, .322], rev: true, flip: true }
+  },
   become: {
     y: -.35, scale: 1, time: 6.2,
     strokes: [{
@@ -204,7 +234,7 @@ function petal(side, out, z, start, len = 1) {
   return { at: [start, Math.min(1, start + .2)], path: f, w: t => .012 + .1 * Math.pow(Math.sin(Math.PI * Math.pow(t, .85)), 1.1), h: t => .012 + .018 * Math.sin(Math.PI * t), twist: () => side * (z < 0 ? .5 : .95) };
 }
 
-export function mount(canvas, { reduce, onProgress, onVoid }) {
+export function mount(canvas, { reduce, onProgress, onVoid, onMark }) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.02;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 60);
@@ -238,10 +268,15 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
       const cup = new THREE.Mesh(new THREE.LatheGeometry([[.5, -.62], [1.02, -.2], [1.14, .02], [1.13, .13], [1.06, .17], [.98, .12], [.97, -.02]].map(p => new THREE.Vector2(...p)), 72), gold.clone());
       cup.material.side = THREE.DoubleSide; cup.rotation.x = Math.PI / 2; gem.add(cup);
     }
-    gem.position.copy(J.gem.pos); gem.rotation.x = J.gem.tilt || 0; g.add(gem);
+    gem.rotation.x = J.gem.tilt || 0;
+    let pend = null;
+    if (J.swing) { pend = new THREE.Group(); pend.position.copy(J.swing.at); gem.position.y = -J.swing.len; pend.add(gem); g.add(pend); J.gem.pos = J.swing.at.clone().add(V(0, -J.swing.len, 0)); }
+    else { gem.position.copy(J.gem.pos); g.add(gem); }
+    if (J.rot) g.rotation.set(...J.rot);
 
     /* chain */
-    const links = [], up = J.hang.length === 1 ? [[J.hang[0], -1], [J.hang[0], 1]] : [[J.hang[0], -1], [J.hang[1], 1]];
+    const links = [], hang = J.hang || [];
+    const up = !hang.length ? [] : J.hang.length === 1 ? [[J.hang[0], -1], [J.hang[0], 1]] : [[J.hang[0], -1], [J.hang[1], 1]];
     up.forEach(([h, s]) => {
       const end = V(h.x + s * (J.hang.length === 1 ? 1.5 : .75), h.y + 3.4, -.5), n = Math.ceil(h.distanceTo(end) / .058);
       for (let i = 0; i < n; i++) {
@@ -249,7 +284,8 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
         links.push([p, end.clone().sub(h).normalize(), i % 2, k]);
       }
     });
-    const chain = new THREE.InstancedMesh(linkGeo, gold, links.length); chain.frustumCulled = false; g.add(chain);
+    if (J.swing) { const n = Math.floor((J.swing.len - J.gem.r * 1.1) / .058); for (let i = 0; i < n; i++) links.push([V(0, -.03 - i * .058, 0), V(0, -1, 0), i % 2]); }
+    const chain = new THREE.InstancedMesh(linkGeo, gold, Math.max(1, links.length)); chain.frustumCulled = false; (pend || g).add(chain);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion();
     links.forEach(([p, d, odd], i) => {
       q.setFromUnitVectors(V(0, 1, 0), d); q2.setFromAxisAngle(V(0, 1, 0), odd ? 1.2 : -.35); q.multiply(q2);
@@ -278,10 +314,11 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
     /* the engraving follows the surface of the gold */
     const N = J.name, st = strokes[N.s], cv = document.createElement('canvas'); cv.width = 1024; cv.height = 192;
     const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 8;
-    const U = 60, W = 8, vp = [], uv = [], ix = [];
+    const U = 60, W = 8, vp = [], uv = [], ix = [], eye = V(0, 0, 1).applyQuaternion(g.quaternion.clone().invert());
     for (let i = 0; i <= U; i++) {
       const t = mix(N.t[0], N.t[1], i / U), f = st.frame(t), tw = st.d.twist(t);
-      const face = Math.sin(Math.PI / 2 + tw) * f.B.z >= 0 ? 1 : -1, wd = Math.cos(tw) * face;
+      const Y = f.N.clone().multiplyScalar(-Math.sin(tw)).addScaledVector(f.B, Math.cos(tw));
+      const face = Y.dot(eye) >= 0 ? 1 : -1, wd = (N.flip ? -1 : 1) * (J.rot ? 1 : Math.cos(tw)) * face;
       for (let j = 0; j <= W; j++) {
         const x = mix(-.62, .62, j / W), th = face > 0 ? Math.acos(x) : -Math.acos(x), s = st.surf(t, th, 1, .004);
         vp.push(s.x, s.y, s.z); uv.push(N.rev ? 1 - i / U : i / U, wd * face > 0 ? 1 - j / W : j / W);
@@ -293,16 +330,16 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
     eng.visible = false; g.add(eng);
 
     g.position.y = J.y; g.scale.setScalar(J.scale); g.visible = false; pivot.add(g);
-    return built[key] = { J, g, strokes, gem, chain, links: links.length, bail, pave, eng, cv, tex };
+    return built[key] = { J, g, strokes, gem, chain, pend, links: links.length, bail, pave, eng, cv, tex };
   }
 
-  function pose(b, p) {
+  function pose(b, p, bare) {
     b.g.visible = p > 0;
     b.strokes.forEach(s => s.grow((p - s.d.at[0]) / (s.d.at[1] - s.d.at[0])));
     const e = smooth(b.J.gem.from, 1, p); b.gem.visible = e > .01; b.gem.scale.setScalar(b.J.gem.r * Math.max(.01, e));
-    const c = smooth(.82, 1, p); b.chain.count = Math.round(b.links * c); if (b.bail) { b.bail.visible = c > .02; b.bail.scale.set(c, 1.15 * c, 1.5 * c); }
+    const c = bare && !b.pend ? 0 : smooth(.82, 1, p); b.chain.count = Math.round(b.links * c); if (b.bail) { b.bail.visible = c > .02; b.bail.scale.set(c, 1.15 * c, 1.5 * c); }
     if (b.pave) b.pave.count = b.pave.userData.t.filter(t => t < p - .06 * (1 - p) - (p < 1 ? .03 : 0)).length;
-    b.eng.visible = p >= 1 && !!b.named;
+    b.eng.visible = p >= 1 && !!b.named && !bare;
   }
 
   function engrave(text) {
@@ -316,7 +353,44 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
   let cur = null, next = null, prog = 0, name = '', on = false, raf = 0, last = 0, clock = 0, flash = 0, yaw = 0, vyaw = 0, drag = null, pitch = 0;
   const v = V(0, 0, 0);
 
+  /* the ending: five jewels gather, let go of their shape, and one line signs the mark */
+  const ORDER = ['release', 'believe', 'become', 'love', 'trust'];
+  const SPOT = { release: [-1.12, 1.18], believe: [1.12, 1.16], become: [0, .12], love: [-1.12, -1.02], trust: [1.12, -1.02] };
+  let fin = -1, mark = null, dot = null;
+  function home(b) { b.g.position.set(0, b.J.y, 0); b.g.scale.setScalar(b.J.scale); }
+  function endFinale() { fin = -1; ORDER.forEach(k => { if (built[k]) { home(built[k]); pose(built[k], 0); } }); if (mark) { mark.mesh.visible = false; dot.visible = false; } onMark(false); }
+  function finale() {
+    if (fin >= 0) endFinale();
+    if (cur) pose(built[cur], 0);
+    cur = null; next = null; prog = 0; yaw = vyaw = 0; flash = 0;
+    if (!mark) {
+      mark = new Stroke({ path: t => { const a = (-34 - 306 * t) * rad, r = 1.12; return V(Math.cos(a) * r, Math.sin(a) * r + .42, 0); }, w: t => .012 + .1 * Math.pow(Math.sin(Math.PI * Math.pow(t, .82)), 1.2) + .012 * t, h: t => .012 + .03 * Math.sin(Math.PI * t), twist: () => 0 }, gold);
+      pivot.add(mark.mesh);
+      dot = new THREE.Mesh(gemGeo, gemMat); dot.rotation.x = Math.PI / 2; dot.position.set(1.06, .53, .04); pivot.add(dot);
+    }
+    mark.grow(0); dot.visible = false; onMark(false);
+    fin = 0; if (reduce) { fin = 99; mark.grow(1); dot.visible = true; dot.scale.setScalar(.15); onMark(true); }
+    wake();
+  }
+  function playFinale(dt) {
+    if (fin > 12) return;
+    fin += dt;
+    ORDER.forEach((k, i) => {
+      const s = .12 + i * .3, out = 4.3 + i * .22, inn = smooth(s, s + .8, fin), q = 1 - clamp((fin - out) / .75);
+      if (inn <= 0) return;
+      const b = build(k);
+      if (q <= 0) { b.g.visible = false; return; }
+      if (b.shown !== q || !b.g.visible) { pose(b, q, true); b.shown = q; }
+      const go = smooth(out + .1, out + .85, fin), P = SPOT[k];
+      b.g.position.set(P[0] * (1 - go), (P[1] + b.J.y * .36) * (1 - go) + .42 * go, 0); b.g.scale.setScalar(b.J.scale * .37 * (.7 + .3 * inn) * Math.max(.01, inn));
+    });
+    const m = clamp((fin - 6) / 2.4); mark.grow(m * m * (3 - 2 * m));
+    const d = smooth(8.2, 8.9, fin); dot.visible = d > .01; dot.scale.setScalar(.15 * Math.max(.01, d));
+    if (fin > 8.4 && fin - dt <= 8.4) { flash = 1; onMark(true); }
+  }
+
   function choose(key) {
+    if (fin >= 0) endFinale();
     if (key === cur && !next) { if (prog >= 1) { prog = 0; } wake(); return; }
     build(key);
     if (cur && !reduce) next = key; else { if (cur) pose(built[cur], 0); start(key); }
@@ -331,9 +405,11 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
   }
 
   function draw(now) {
-    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; clock += dt;
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; clock += dt; const idle = reduce ? 0 : 1;
+    if (fin >= 0) playFinale(dt);
     if (cur) {
       const b = built[cur];
+      if (b.pend) b.pend.rotation.z = -yaw * .35 + idle * (.07 * Math.sin(clock * 1.7) + .5 * Math.pow(flash, 1.5) * Math.sin(clock * 5));
       if (next) { prog = Math.max(0, prog - dt / .85); pose(b, prog); if (prog <= 0) start(next); }
       else if (prog < 1) {
         const was = prog; prog = Math.min(1, prog + dt / b.J.time * (.55 + .9 * Math.sin(Math.PI * clamp(prog + .12))));
@@ -342,20 +418,21 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
       }
     }
     if (!drag) { yaw += vyaw; vyaw *= .93; yaw *= .985; pitch *= .95; }
-    const idle = reduce ? 0 : 1;
     pivot.rotation.y = yaw + idle * .2 * Math.sin(clock * .55); pivot.rotation.x = pitch + idle * .03 * Math.sin(clock * .8);
     scene.environmentRotation.y = idle * .5 * Math.sin(clock * .23); gemMat.uniforms.spin.value = clock * .12 * idle;
 
     /* the drop of gold: waits, then leads the line */
     const lead = cur ? built[cur] : null;
-    if (!lead || prog < .02) { const k = lead ? 1 - prog / .02 : 1; seed.visible = true; seed.scale.setScalar(k * (1 + idle * .1 * Math.sin(clock * 2.2))); if (lead) seed.position.copy(lead.J.strokes[0].path(0)).multiplyScalar(lead.J.scale).add(V(0, lead.J.y, 0)); else seed.position.set(0, -.1, 0); }
+    if (fin >= 0) { const k = smooth(4.6, 5.8, fin) * (1 - smooth(6, 6.5, fin)); seed.visible = k > .01; seed.scale.setScalar(Math.max(.01, k)); seed.position.set(0, .42, 0); if (fin > 6) seed.position.lerpVectors(V(0, .42, 0), mark.d.path(0), smooth(5.8, 6.1, fin)); }
+    else if (!lead || prog < .02) { const k = lead ? 1 - prog / .02 : 1; seed.visible = true; seed.scale.setScalar(k * (1 + idle * .1 * Math.sin(clock * 2.2))); if (lead) seed.position.copy(lead.J.strokes[0].path(0)).applyQuaternion(lead.g.quaternion).multiplyScalar(lead.J.scale).add(V(0, lead.J.y, 0)); else seed.position.set(0, -.1, 0); }
     else seed.visible = false;
 
     flash = Math.max(0, flash - dt / 1.5);
-    if (lead && prog > .02 && prog < 1 && !next) { glint.position.copy(lead.strokes[0].tip()).multiplyScalar(lead.J.scale).add(V(0, lead.J.y, .1)); }
-    if (lead && prog >= lead.J.gem.from) { glint.position.copy(lead.J.gem.pos).multiplyScalar(lead.J.scale).add(V(0, lead.J.y, .3)); }
+    if (lead && prog > .02 && prog < 1 && !next) { glint.position.copy(lead.strokes[0].tip()).applyQuaternion(lead.g.quaternion).multiplyScalar(lead.J.scale).add(V(0, lead.J.y, .1)); }
+    if (lead && prog >= lead.J.gem.from) { glint.position.copy(lead.J.gem.pos).applyQuaternion(lead.g.quaternion).multiplyScalar(lead.J.scale).add(V(0, lead.J.y, .3)); }
     if (!lead) glint.position.set(0, -.1, .1);
-    const tipGlow = lead ? (prog < lead.J.strokes[0].at[1] * .98 && !next ? .5 : 0) : .45 + .15 * Math.sin(clock * 2.2);
+    if (fin >= 0) glint.position.copy(dot.position).setZ(.3);
+    const tipGlow = fin >= 0 ? 0 : lead ? (prog < lead.J.strokes[0].at[1] * .98 && !next ? .5 : 0) : .45 + .15 * Math.sin(clock * 2.2);
     glint.material.opacity = Math.max(tipGlow, Math.sin(Math.PI * Math.pow(flash, 1.6)) * .95); glint.scale.setScalar(.42 + flash * 2.6);
 
     if (cur === 'become') {
@@ -377,7 +454,8 @@ export function mount(canvas, { reduce, onProgress, onVoid }) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { const r = canvas.getBoundingClientRect(); on = r.bottom > 0 && r.top < innerHeight; last = performance.now(); wake(); } else on = false; });
 
   /* for stills and checks */
-  const still = (key, p, y = 0) => { if (cur && cur !== key) pose(built[cur], 0); build(key); cur = key; next = null; prog = p; yaw = y; engrave(name); pose(built[key], p); onProgress(key, p); wake(); };
-  const snap = (key) => { still(key, 1); clock = 0; draw(performance.now()); return canvas.toDataURL('image/png'); };
-  return { choose, engrave, still, snap };
+  const still = (key, p, y = 0) => { if (fin >= 0) endFinale(); if (cur && cur !== key) pose(built[cur], 0); build(key); cur = key; next = null; prog = p; yaw = y; engrave(name); pose(built[key], p); onProgress(key, p); wake(); };
+  const at = s => { if (fin < 0) finale(); fin = s - .001; if (s > 8.4) onMark(true); wake(); };
+  const snap = (key) => { if (key === 'all') at(12.5); else still(key, 1); clock = 0; draw(performance.now()); return canvas.toDataURL('image/png'); };
+  return { choose, engrave, finale, still, snap, at };
 }
