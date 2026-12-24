@@ -297,6 +297,20 @@ section{padding-block:clamp(60px,9vw,112px)}
 .ch-sign bdi{display:block;font:500 clamp(24px,3vw,40px)/1.1 var(--font-display);letter-spacing:.14em}
 .ch-sign span{display:block;margin-top:10px;font-family:var(--font-he-display);font-size:clamp(17px,1.5vw,21px)}
 .ch-text.is-all .ch-name,.ch-text.is-all .ch-kind,.ch-text.is-all .ch-parts{display:none}
+.ch-stage{--out:max(0px,(100vw - 1280px)/2)}
+.ch-worn{position:absolute;inset:0 0 0 calc(-1*var(--out));margin:0;opacity:0;visibility:hidden;transition:opacity 1.8s ease,visibility 0s 1.8s;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(to left,transparent,#000 24%);mask:linear-gradient(to left,transparent,#000 24%)}
+.ch-worn.on{opacity:1;visibility:visible;transition:opacity 1.8s ease,visibility 0s}
+.ch-worn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 40%);transform:scale(1.07);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.ch-worn.on img{transform:none}
+.ch-worn figcaption{position:absolute;inset-inline:0;bottom:0;padding:120px 24% 92px 28px;background:linear-gradient(transparent,rgba(22,14,10,.72));color:#FFF6EA;text-align:left;font:500 clamp(21px,2vw,28px)/1.35 var(--font-he-display);text-wrap:balance}
+.ch-stage.worn canvas,.ch-stage.worn .still{opacity:0;pointer-events:none}
+.ch-stage canvas,.ch-stage .still{transition:opacity 1.2s ease}
+.ch-stage.worn .ch-void{opacity:0}
+.ch-view{position:absolute;left:calc(28px - var(--out));bottom:28px;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(28,18,14,.62);opacity:0;visibility:hidden;transition:opacity .8s}
+.ch-view.on{opacity:1;visibility:visible}
+.ch-view button{font:500 15px/1 var(--font-body);color:#FFF6EA;background:none;border:0;border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer}
+.ch-view button[aria-pressed="true"]{background:#FFF6EA;color:#3B211D}
+.ch-view button:focus-visible{outline:2px solid #FFF6EA;outline-offset:2px}
 .ch-stage .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 @media (max-width:980px){
   .choices::before{background:radial-gradient(ellipse 100% 34% at 50% 58%,var(--bg2),transparent 72%)}
@@ -305,9 +319,15 @@ section{padding-block:clamp(60px,9vw,112px)}
   .ch-words button{font-size:25px}
   .ch-words button::after{display:none}
   .ch-words button[aria-pressed="true"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
-  .ch-stage{position:relative;align-self:stretch;height:min(112vw,620px);margin-inline:calc(-1*var(--gutter))}
+  .ch-stage{position:relative;align-self:stretch;height:min(126vw,660px);margin-inline:calc(-1*var(--gutter))}
   .ch-stage canvas{-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
   .ch-text{padding-top:4px}
+  .ch-worn{-webkit-mask:linear-gradient(transparent,#000 12%);mask:linear-gradient(transparent,#000 12%)}
+  .ch-worn{background:#160E0A}
+  .ch-worn img{height:calc(100% - 56px);object-position:var(--atm,var(--at,50% 40%))}
+  .ch-worn figcaption{padding:100px 24px 82px;text-align:right;background:linear-gradient(transparent,#160E0A calc(100% - 56px))}
+  .ch-view{left:50%;bottom:22px;transform:translateX(-50%)}
+  .ch-view button{white-space:nowrap}
 }
 
 /* ---------- 05 doors ---------- */
@@ -652,13 +672,18 @@ footer a{text-decoration:none}
       <canvas id="chCanvas" role="img" aria-label="טיפת זהב שמחכה לבחירה"></canvas>
       <p class="ch-void" id="chVoid"><bdi dir="ltr">I leave room for the beautiful unknown.</bdi><span>אני משאירה מקום לדברים היפים שעוד אינני מכירה.</span></p>
       <p class="ch-sign" id="chSign"><bdi dir="ltr">THE ART OF BECOMING</bdi><span>צורה אחת. מזהים אותה גם בלי לוגו.</span></p>
+      <figure class="ch-worn" id="chWorn" aria-hidden="true"><img alt="" decoding="async"><figcaption></figcaption></figure>
+      <div class="ch-view" id="chView" role="group" aria-label="איך לראות את התכשיט">
+        <button type="button" data-v="jewel" aria-pressed="true">התכשיט</button>
+        <button type="button" data-v="worn" aria-pressed="false">עליה</button>
+      </div>
     </div>
     <div class="ch-text" id="chText" hidden>
       <p class="ch-say" id="chSay" aria-live="polite"></p>
       <p class="ch-kind" id="chKind"></p>
       <ul class="ch-parts" id="chParts"></ul>
       <div class="ch-name"><label for="chName">חורטים עליו שם:</label><input id="chName" type="text" maxlength="14" autocomplete="off" placeholder="השם שלך"></div>
-      <p class="ch-note">השם מופיע רק על המסך שלך. אפשר לסובב את התכשיט. תכשיטי קונספט של הסטודיו.</p>
+      <p class="ch-note">השם מופיע רק על המסך שלך. אפשר לסובב את התכשיט. תכשיטי קונספט של הסטודיו, והתמונות נוצרו ב־<bdi dir="ltr">AI</bdi>.</p>
     </div>
   </div>
 </section>
@@ -956,11 +981,41 @@ footer a{text-decoration:none}
       become: { say:'אני מאפשרת לעצמי להפוך למי שאני רוצה להיות.', kind:'שרשרת · זהב 18 קראט ויהלום · אור של יום שלם', alt:'I BECOME: תליון זהב בצורת מעגל פתוח, עם יהלום בקצה אחד', light:[[0,'night'],[.22,'dawn'],[.55,'noon'],[.9,'dusk']],
         parts:[[.3,'הזהב','כל מה שכבר הפכתי להיות.'],[.72,'הפתח','מה שאני בוחרת לשחרר.'],[.95,'היהלום','האור שאני נושאת בתוכי.'],[1,'המרווח','המקום שאני משאירה לכל הטוב שעוד לא הגיע.']] }
     };
+    /* on her: when the jewel is finished, the light becomes a room and she is wearing it */
+    var WORN = {
+      release: ['עוד דקה באוטו. רק שלי.','לילה, באוטו מחוץ לבית. היא עוצמת עיניים ואוספת את השיער, והעגיל נחשף','50% 45%'],
+      love: ['כולם הלכו. הלב עוד פתוח.','שקיעה, אחרי ארוחה ארוכה. היד שלה נחה על השולחן, ועליה הטבעת הפתוחה','50% 18%','50% 30%'],
+      trust: ['לא שאלתי לאן. פתחתי חלון.','צהריים, בחלון פתוח של אוטו. הרוח בשיער, והצמיד על היד שלה','50% 60%','50% 100%'],
+      believe: ['הבית עוד ישן. אני כבר מאמינה.','זריחה, במטבח. האצבעות שלה ליד התליון, והכוס עוד חמה','50% 35%'],
+      become: ['הנה אני.','רגע לפני שיוצאים. היא מסתכלת על עצמה במראה, והשרשרת עליה','50% 45%']
+    };
+    var worn = document.getElementById('chWorn'), wornIm = worn.querySelector('img'), view = document.getElementById('chView'), mode = null, dwell = 0;
+    var views = [].slice.call(view.querySelectorAll('button'));
+    function wear(on){
+      clearTimeout(dwell); dwell = 0;
+      var go = function(){
+        worn.classList.toggle('on', on); worn.setAttribute('aria-hidden', on ? 'false' : 'true'); stage.classList.toggle('worn', on);
+        views.forEach(function(b){ b.setAttribute('aria-pressed', (b.dataset.v === 'worn') === on ? 'true' : 'false'); });
+      };
+      if(!on) return go();
+      var k = shown; if(!WORN[k]) return;
+      wornIm.decode().then(function(){ if(k === shown && mode !== 'jewel') go(); }, function(){});
+    }
+    function dress(k){
+      wear(false); view.classList.remove('on'); if(!WORN[k]) return;
+      wornIm.src = '/images/fashion-wing/worn-' + k + '.webp'; wornIm.alt = WORN[k][1]; wornIm.style.setProperty('--at', WORN[k][2]); wornIm.style.setProperty('--atm', WORN[k][3] || WORN[k][2]); worn.querySelector('figcaption').textContent = WORN[k][0];
+    }
+    views.forEach(function(b){ b.addEventListener('click', function(){ mode = b.dataset.v; wear(mode === 'worn'); if(window.gtag) gtag('event','fashion_choice_view',{view:mode,choice:shown}); }); });
+    canvas.addEventListener('pointerdown', function(){ clearTimeout(dwell); });
     var api = null, loading = null, want = null, shown = null;
     function progress(k, p){
       if(k !== shown) return;
       CH[k].light.forEach(function(l){ if(p >= l[0]) sec.dataset.light = l[1]; });
       [].forEach.call(parts.children, function(li, n){ li.classList.toggle('on', p >= CH[k].parts[n][0]); });
+      if(p >= 1 && !view.classList.contains('on')){
+        view.classList.add('on'); clearTimeout(dwell);
+        if(mode !== 'jewel') dwell = setTimeout(function(){ if(shown === k) wear(true); }, mode === 'worn' ? 900 : k === 'become' ? 5200 : 3000);
+      }
     }
     function space(x, y, u, on){
       hole.classList.toggle('on', on);
@@ -981,7 +1036,7 @@ footer a{text-decoration:none}
       im.className = 'still'; im.alt = k === 'all' ? 'סמל המותג: קו זהב פתוח ויהלום בקצה' : CH[k].alt; im.src = '/images/fashion-wing/choice-' + k + '.webp'; if(k !== 'all') progress(k, 1); else sign.classList.add('on');
     }
     function pickWord(b){
-      var k = b.dataset.c, c = CH[k]; want = shown = k;
+      var k = b.dataset.c, c = CH[k]; want = shown = k; dress(k);
       words.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       all.setAttribute('aria-pressed','false'); text.classList.remove('is-all'); sign.classList.remove('on');
       say.textContent = c.say; document.getElementById('chKind').textContent = c.kind;
@@ -992,13 +1047,14 @@ footer a{text-decoration:none}
     }
     words.forEach(function(b){ b.addEventListener('click', function(){ pickWord(b); }); });
     all.addEventListener('click', function(){
-      want = shown = 'all'; sec.dataset.light = 'night'; words.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      want = shown = 'all'; dress('all'); sec.dataset.light = 'night'; words.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
       all.setAttribute('aria-pressed','true'); text.hidden = false; text.classList.add('is-all'); hole.classList.remove('on');
       say.textContent = 'חמש בחירות. קו אחד. הצורה הזאת היא החתימה של הבית כולו: בשרשרת, בעגיל, בצמיד, בטבעת, ובסמל.';
       canvas.setAttribute('aria-label','חמשת התכשיטים מתאספים לקו אחד, והוא הופך לסמל המותג');
       if(api) api.finale(); else if(stage.classList.contains('flat')) flat('all'); else load();
       if(window.gtag) gtag('event','fashion_choice',{choice:'all'});
     });
+    nameIn.addEventListener('focus', function(){ clearTimeout(dwell); if(stage.classList.contains('worn')) wear(false); });
     nameIn.addEventListener('input', function(){ if(api) api.engrave(nameIn.value.trim()); });
     if('IntersectionObserver' in window){
       var near = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ near.disconnect(); load(); } }, {rootMargin:'700px 0px'}); near.observe(sec);
