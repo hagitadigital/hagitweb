@@ -1,5 +1,8 @@
 # Year trail · render notes
-Look stills for the 2026 year-end reel (brief: private repo).
-- `src/reel.html` holds three scenes: `go(1)` trail, `go(2)` eyewear, `go(3)` cake of reels. `node src/still.js 1,2,3` writes `out/still-N.jpg` (1080x1920).
-- `src/assets/cards/` are frames from the world films (`images/home-worlds/live/films`) and the December reels, cropped past the film tag.
-- `src/assets/her-*.webp` are cut from `images/fashion-wing/light/` with isnet-general-use.
+30s, 30fps, 1080x1920. Every frame is a pure function of its number; all timing is in beats (0.53435s, 56 beats) in `T` at the top of the script in `src/film.html`.
+1. `node src/render.js <frames-dir>` renders 900 frames (add `0,350,895` for stills). It skips frames that already exist.
+2. `python3 src/sound.py <runway.mp3> a.wav` lays the music (Runway Ready, Suno; the file is in `2026-12-xray/src/audio/` on its own branch) from 60.85s and synthesises the effects. Silence before the cherry lands, beat 48 to 49.
+3. ffmpeg joins them; 4:5 with the reel skill's `scripts/frame45.sh`.
+- `src/assets/hagit/10.png` (ski cut-out) is not committed. Copy it from `2026-12-meet-hagit/src/cut/`.
+- `src/prep/` holds the cut-out scripts (isnet-general-use) and the script that empties the first MIEL plate.
+- `src/assets/cards/` are frames from the world films and reels, or built from site images.
