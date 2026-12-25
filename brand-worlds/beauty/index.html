@@ -331,6 +331,67 @@ footer a{text-decoration:none}
   .bottle:nth-child(n+8){display:none}
   .frame__cap b{font-size:20px}
 }
+/* scent:css:start · ONE IDEA FOR PERFUME: the memory comes out instead of the mist */
+.scent{padding-block:0;position:relative;overflow:hidden;--ink:#22303A;--em:#8E1F4A;--wall-a:#E9F1F3;--wall-b:#B9D0D9;--floor:#A9C4CF;color:var(--ink)}
+.scent[data-k=garden]{--ink:#3B1F2A;--em:#A11D50;--wall-a:#FAEDEE;--wall-b:#E3BDC8;--floor:#D6A9B7}
+.scent[data-k=night]{--ink:#F1EDF4;--em:#F3A6C0;--wall-a:#56638A;--wall-b:#222A45;--floor:#1C2339}
+.scent-stage{position:relative;min-height:clamp(680px,94vh,920px);display:flex;align-items:center}
+.scent-wall{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.scent-wall::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 80% at 46% 38%,var(--a),var(--b))}
+.scent-wall::after{content:"";position:absolute;inset:84% 0 0;background:linear-gradient(var(--c),var(--b));-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+.scent-wall.on{opacity:1}
+.scent-scene{position:absolute;inset:0}
+.scent-scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.scent-bottle{position:absolute;z-index:2;left:calc(57% - var(--bw)/2);bottom:9%;--bh:min(56vh,500px);--bw:calc(var(--bh)*.484);height:var(--bh);width:var(--bw);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.scent-bottle img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.scent-bottle img.on{opacity:1}
+.scent-bottle .body{position:absolute;inset:0;clip-path:inset(24.4% 0 0 0);z-index:2}
+.scent-bottle .cap{position:absolute;inset:0;clip-path:inset(0 0 75.7% 0);z-index:3;transform-origin:50% 12%;transition:transform 1s cubic-bezier(.5,0,.15,1)}
+.scent.open .cap{animation:capoff 1.05s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes capoff{0%{transform:none}45%{transform:translate(30%,-14%) rotate(20deg);z-index:3}46%{z-index:0}100%{transform:translate(76%,79%) rotate(76deg);z-index:0}}
+.scent-bottle .pump{position:absolute;left:39.5%;width:21%;top:15.2%;height:11%;z-index:1;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#4d5058,#c9ccd2 16%,#fbfbfc 30%,#9a9ea7 48%,#d9dbe0 66%,#6b6f78 86%,#a6a9b1);box-shadow:inset 0 2px 1px rgba(255,255,255,.75);transition:transform .16s ease-out}
+.scent-bottle .pump::after{content:"";position:absolute;left:7%;top:24%;width:13%;aspect-ratio:1;border-radius:50%;background:#25262b}
+.scent-bottle.press .pump{transform:translateY(24%)}
+.scent-shadow{position:absolute;z-index:1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(20,14,30,.5),transparent);left:-12%;right:-22%;height:8%;bottom:-3.4%}
+.scent-shadow.c{left:82%;right:-52%;height:5%;bottom:-2.4%;opacity:0;transition:opacity .4s ease .75s}
+.scent.open .scent-shadow.c{opacity:1}
+.scent-bottle:focus-visible{outline:2px solid var(--ink);outline-offset:10px;border-radius:14px}
+.scent-col{position:relative;z-index:4;width:min(29vw,540px);margin-inline-start:clamp(20px,4.5vw,84px);transition:color .9s ease}
+.scent-col .eyebrow{color:var(--ink)}
+.scent-col h2{font-size:clamp(36px,4.1vw,66px);line-height:1.06;margin-bottom:18px}
+.scent-col h2 span{display:block}
+.scent-text p:last-child{max-width:430px;font-weight:400}
+.scent-pick{margin-top:26px}
+.scent-pick [role=group]{display:grid;gap:2px}
+.scent-pick button{font:500 19px/1.25 var(--font-body);color:inherit;background:none;border:0;padding:6px 0;min-height:52px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:start}
+.scent-pick i{flex:none;width:24px;height:38px;border-radius:7px 7px 5px 5px;background:var(--l);border:2px solid rgba(255,255,255,.8);position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.scent-pick i::before{content:"";position:absolute;left:4px;right:4px;top:-11px;height:9px;border-radius:50% 60% 40% 40%;background:#8E1F4A}
+.scent-pick small{display:block;font-size:15px;font-weight:400}
+.scent-pick button[aria-pressed=true]{font-weight:700}
+.scent-pick button[aria-pressed=true] i{transform:scale(1.16)}
+.scent-pick button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.scent-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scent-below{position:relative;background:var(--cream);color:var(--deep);padding-bottom:clamp(48px,7vw,84px)}
+.scent-use{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);padding-block:clamp(36px,5vw,60px) 14px}
+.scent-use h3{font-size:23px;margin-bottom:4px}
+.scent-use p{font-size:16.5px}
+.scent-note{font-size:15px;color:var(--choc-text);margin-top:18px}
+@media (max-width:900px){
+  .scent-stage{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-bottom:30px}
+  .scent-col{display:contents}
+  .scent-text,.scent-pick{position:relative;z-index:4;padding-inline:var(--gutter);margin:0}
+  .scent-text{padding-top:52px}
+  .scent-text h2{font-size:clamp(38px,10vw,56px)}
+  .scent-scene{position:relative;inset:auto;order:1;height:min(150vw,660px)}
+  .scent-pick{order:2;padding-top:22px}
+  .scent-bottle{--bh:min(64vw,330px);left:auto;right:29%;bottom:5%}
+  .scent-pick [role=group]{grid-template-columns:repeat(3,1fr);gap:6px}
+  .scent-pick button{flex-direction:column;gap:9px;text-align:center;font-size:17px;justify-content:flex-end;padding-top:14px}
+  .scent-wall::after{inset:74% 0 0}
+}
+@media (max-width:760px){.scent-use{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.scent *{transition:none!important}.scent.open .cap{animation-duration:.01s}}
+/* scent:css:end */
 </style>
 </head>
 <body>
@@ -550,6 +611,49 @@ footer a{text-decoration:none}
   </div>
 </section>
 
+<!-- scent:start · ONE IDEA FOR PERFUME -->
+<section class="scent" id="scent" data-k="dawn" aria-labelledby="scentTitle">
+  <div class="scent-stage">
+    <div class="scent-wall on" data-k="dawn" style="--a:#EDF4F5;--b:#B7CFD8;--c:#9FBDC9"></div>
+    <div class="scent-wall" data-k="garden" style="--a:#FCF1F1;--b:#E2BAC6;--c:#D3A3B2"></div>
+    <div class="scent-wall" data-k="night" style="--a:#55628A;--b:#20273F;--c:#161C30"></div>
+    <div class="scent-col">
+      <div class="scent-text">
+        <p class="eyebrow">רעיון קריאטיבי · בושם</p>
+        <h2 id="scentTitle"><span>ריח לא עובר מסך.</span> <span>זיכרון כן.</span></h2>
+        <p>אף אחת לא קונה ״ברגמוט ותה לבן״. היא קונה את הבוקר שהריח מחזיר אליה. לחצי על הבקבוק: במקום תרסיס, יוצא ממנו הזיכרון.</p>
+      </div>
+      <div class="scent-pick">
+        <div role="group" aria-label="בחירת זיכרון" id="scentPick">
+          <button type="button" data-k="dawn" aria-pressed="true" style="--l:linear-gradient(#D5E8EE,#8FB6C5)"><i></i><span>הבוקר<small>ברגמוט ותה לבן</small></span></button>
+          <button type="button" data-k="garden" aria-pressed="false" style="--l:linear-gradient(#F6DEE6,#D79DB2)"><i></i><span>הגינה<small>ורד ואדמונית</small></span></button>
+          <button type="button" data-k="night" aria-pressed="false" style="--l:linear-gradient(#7F8FB4,#2F3A5C)"><i></i><span>הלילה<small>איריס ואוּד</small></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="scent-scene" id="scentScene">
+      <button type="button" class="scent-bottle" id="scentBottle" aria-label="לחיצה על הבושם: הזיכרון הבא">
+        <span class="scent-shadow"></span><span class="scent-shadow c"></span>
+        <span class="pump"></span>
+        <span class="body"><img class="on" data-k="dawn" src="/velune/assets/bottle-aube.webp" alt="" width="329" height="680" loading="lazy"><img data-k="garden" src="/velune/assets/bottle-floraison.webp" alt="" width="329" height="683" loading="lazy"><img data-k="night" src="/velune/assets/bottle-crepuscule.webp" alt="" width="336" height="686" loading="lazy"></span>
+        <span class="cap"><img class="on" data-k="dawn" src="/velune/assets/bottle-aube.webp" alt="" width="329" height="680" loading="lazy"><img data-k="garden" src="/velune/assets/bottle-floraison.webp" alt="" width="329" height="683" loading="lazy"><img data-k="night" src="/velune/assets/bottle-crepuscule.webp" alt="" width="336" height="686" loading="lazy"></span>
+      </button>
+      <canvas id="scentCanvas" aria-hidden="true"></canvas>
+      <p class="scent-sr" id="scentSay" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="scent-below">
+    <div class="wrap">
+      <div class="scent-use">
+        <div><h3>באתר</h3><p>במקום רשימת תווים, כל בושם נפתח בזיכרון. הלקוחה לוחצת, קוראת ומזהה את שלה.</p></div>
+        <div><h3>בפיד</h3><p>יד אחת לוחצת, והמילים יוצאות כבר בשנייה הראשונה. שלושה בשמים, שלושה סרטונים.</p></div>
+        <div><h3>בחנות</h3><p>המשפט מודפס על כרטיס הדוגמית. מריחים, קוראים, ולוקחים אותו הביתה בתיק.</p></div>
+      </div>
+      <p class="scent-note">זה רעיון קונספט של הסטודיו, מודגם על הבקבוקים של <a href="/velune/"><bdi dir="ltr">VELUNE°</bdi></a>, עולם קונספט שבניתי. התמונות נוצרו ב־<bdi dir="ltr">AI</bdi>.</p>
+    </div>
+  </div>
+</section>
+<!-- scent:end -->
 <!-- ============ 04 DOORS ============ -->
 <section class="alt" id="who">
   <div class="wrap">
@@ -830,6 +934,245 @@ footer a{text-decoration:none}
     a.addEventListener('click', function(){ if(window.gtag) gtag('event','beauty_wing_cta',{place:a.dataset.cta}); });
   });
 })();
+</script>
+<script>
+/* scent:js:start · letters leave the nozzle as mist, drift, and settle into a trail of text */
+(function(){
+  var root = document.getElementById('scent'); if(!root) return;
+  var scene = document.getElementById('scentScene'), cv = document.getElementById('scentCanvas'), g = cv.getContext('2d');
+  var bottle = document.getElementById('scentBottle'), say = document.getElementById('scentSay');
+  var picks = [].slice.call(document.querySelectorAll('#scentPick button'));
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEYS = ['dawn','garden','night'];
+  var MEM = {
+    dawn:{ ink:'#22303A', em:'#8E1F4A', sh:.16, lines:['הבוקר שבו','אף אחד עוד','לא התעורר.'],
+      text:'חלון פתוח. תה שעוד חם מדי. סדין קריר. קליפת ברגמוט על השיש. רחוב שעוד לא התחיל. כף רגל על רצפה קרה. עיתון שאף אחד לא פתח. אור ראשון על הקיר. שקט של לפני כולם. שיער אסוף ברישול. כפית מסתובבת בכוס. ציפור אחת, רחוקה. ' },
+    garden:{ ink:'#3B1F2A', em:'#A11D50', sh:.17, lines:['הגינה של סבתא,','רגע אחרי','הגשם.'],
+      text:'אדמה רטובה. ורדים כבדים ממים. שמלה שנתפסה בשיח. אדמונית אחת בכיס. שביל של אבנים חמות. ידיים שמריחות מעלים. שער שחורק. צנצנת על אדן החלון. טיפות על כיסא הברזל. סבתא קוראת מהמטבח. דבורה שלא ממהרת. עוד פרח אחד ודי. ' },
+    night:{ ink:'#F1EDF4', em:'#FFC1D4', sh:.34, lines:['הצעיף שלו,','שעוד לא','החזרת.'],
+      text:'מעלית ריקה בשתיים בלילה. עשן של עץ. איריס על צווארון. מונית שלא מיהרה. שיר שנגמר לאט. מנורת רחוב אחת. כוס שנשארה על המרפסת. מעיל על הכתפיים. צחוק במדרגות. הודעה שלא נשלחה. עוד סיבוב סביב הבלוק. דלת שנסגרה בשקט. ' }
+  };
+  var W=0,H=0,D=1,small=false,cur='dawn',L=[],dots=[],T=0,opened=false,running=false,visible=false,last=0,acc=0;
+  var curve=[],big=0,box=null,noz={x:0,y:0},cache={};
+  var slow=0,lite=false;
+  var ptr={x:-999,y:-999,vx:0,vy:0,on:0};
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function ease(x){ x=x<0?0:x>1?1:x; return x*x*(3-2*x); }
+
+  /* a letter is drawn once per size and colour, plus a blurred copy for its shadow on the wall */
+  function sprite(ch,size,col,bold){
+    var k=ch+size+col+bold; if(cache[k]) return cache[k];
+    var p=Math.ceil(size*D), c=document.createElement('canvas'); c.width=c.height=p*2;
+    var x=c.getContext('2d'); x.textAlign='center'; x.textBaseline='middle';
+    x.font=(bold?'500 ':'400 ')+size*D+'px "Frank Ruhl Libre",serif'; x.fillStyle=col; x.fillText(ch,p,p);
+    var q=Math.max(6,Math.ceil(p/2.5)), s=document.createElement('canvas'); s.width=s.height=q*2;
+    var y=s.getContext('2d'); y.imageSmoothingEnabled=true;
+    y.globalAlpha=.34; for(var i=0;i<7;i++){ var a=i/7*6.283, r=q*.09; y.drawImage(c,Math.cos(a)*r,Math.sin(a)*r,q*2,q*2); }
+    y.globalCompositeOperation='source-in'; y.globalAlpha=1; y.fillStyle='#140A1E'; y.fillRect(0,0,q*2,q*2);
+    return cache[k]={c:c,s:s};
+  }
+
+  function measure(){
+    var r=scene.getBoundingClientRect(), b=bottle.getBoundingClientRect();
+    if(!r.width) return false;
+    W=r.width; H=r.height; D=Math.min(2,window.devicePixelRatio||1); small=innerWidth<=900;
+    cv.width=Math.round(W*D); cv.height=Math.round(H*D); cache={};
+    noz.x=b.left-r.left+b.width*.415; noz.y=b.top-r.top+b.height*.185;
+    var P = small
+      ? [[noz.x,noz.y],[W*.34,noz.y-H*.01],[W*.5,H*.24],[-W*.12,H*.25]]
+      : [[noz.x,noz.y],[noz.x-W*.13,noz.y-H*.06],[W*.24,H*.44],[-W*.05,H*.47]];
+    curve=[]; var len=0, px, py;
+    for(var i=0;i<=160;i++){
+      var t=i/160,u=1-t,x=0,y=0,c=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];
+      for(var j=0;j<4;j++){ x+=c[j]*P[j][0]; y+=c[j]*P[j][1]; }
+      if(i) len+=Math.hypot(x-px,y-py);
+      curve.push({x:x,y:y,l:len}); px=x; py=y;
+    }
+    curve.len=len;
+    big = small ? Math.min(62,W*.112) : Math.min(76,W*.05);
+    return true;
+  }
+  function at(l){
+    var a=0,b=160; while(b-a>1){ var m=(a+b)>>1; if(curve[m].l<l) a=m; else b=m; }
+    var p=curve[a],q=curve[b],f=(l-p.l)/((q.l-p.l)||1);
+    return {x:p.x+(q.x-p.x)*f, y:p.y+(q.y-p.y)*f, a:Math.atan2(q.y-p.y,q.x-p.x)};
+  }
+
+  /* the trail: rows of small text open like an eye around the sentence */
+  function compose(k){
+    var m=MEM[k], out=[], fs=big, lh=fs*1.12, cx=small?W*.5:W*.245, cy=small?H*.25:H*.46, wmax=0;
+    g.setTransform(1,0,0,1,0,0);
+    g.font='500 '+fs+'px "Frank Ruhl Libre",serif';
+    m.lines.forEach(function(ln,i){
+      var w=g.measureText(ln).width, x=cx+w/2; wmax=Math.max(wmax,w);
+      for(var j=0;j<ln.length;j++){
+        var ch=ln[j], cw=g.measureText(ch).width;
+        if(ch!==' ') out.push({ch:ch,size:Math.round(fs),bold:1,hx:x-cw/2,hy:cy+(i-(m.lines.length-1)/2)*lh,big:1,a:1});
+        x-=cw;
+      }
+    });
+    box={x:cx,y:cy,w:wmax/2+fs*.5,h:lh*m.lines.length/2+fs*.14};
+    var n=0;
+    if(small){
+      /* phone: the trail rises from the bottle and wraps the sentence, every row stays readable */
+      var gapY=W>600?24:19, top=noz.y-26;
+      for(var y0=top;y0>-10;y0-=gapY*(.62+.38*ease((top-y0)/(H*.2)))){
+        var q=(top-y0)/(H*.36), hw=9+W*.56*ease(q), ccx=noz.x-10+(W/2-noz.x+10)*ease(q), sz=q<.2?11:q<.45?13:W>600?17:15;
+        n=Math.floor(Math.random()*m.text.length);
+        for(var x0=ccx+hw;x0>ccx-hw;){
+          var e=(x0-ccx)/hw, c0=m.text[n++%m.text.length], cw0=sz*(c0===' '?.34:c0==='.'?.3:c0==='י'||c0==='ו'||c0==='ן'?.36:.56), yy=y0+e*e*hw*.16;
+          x0-=cw0; if(c0===' ') continue;
+          if(Math.pow(Math.abs(x0-cx)/(box.w+10),4)+Math.pow(Math.abs(yy-cy)/(box.h+14),4)<1) continue;
+          out.push({ch:c0,size:sz,fx:x0+cw0/2,fy:yy,tilt:e*.3,q:Math.min(1,q),a:(.3+.42*ease(q*3))*(1-.35*e*e)*ease((yy+6)/50)});
+        }
+      }
+      return out;
+    }
+    var rows=17, spread=H*.43, sizes=[12,16,19];
+    for(var r=0;r<rows;r++){
+      var v=(r/(rows-1))*2-1, l=curve.len*(.07+Math.abs(v)*.17+Math.random()*.03), end=curve.len*(1-Math.random()*.06);
+      n=(r*61)%m.text.length;
+      while(l<end){
+        var s=l/curve.len, size=sizes[s<.24?0:s<.5?1:2], ch=m.text[n++%m.text.length];
+        l+=size*(ch===' '?.34:ch==='.'||ch===','?.3:ch==='י'||ch==='ו'||ch==='ן'?.36:.56);
+        if(ch===' ') continue;
+        out.push({ch:ch,size:size,l:l,v:v,s:s,sp:spread*(.045+.955*ease((s-.03)/.6)),a:(small?.6:.66)*ease(s/.12)*(1-.5*ease((s-.7)/.3))*(1-.35*Math.abs(v))});
+      }
+    }
+    return out;
+  }
+  function home(p,t){
+    if(p.big){ p.tx=p.hx; p.ty=p.hy+Math.sin(t*.7+p.hx*.008)*2.2; p.tr=0; return; }
+    if(p.fx!==undefined){
+      var a0=p.fx*.017-t*.6+p.fy*.012;
+      p.tx=p.fx+Math.cos(t*.5+p.fy*.03)*4*p.q; p.ty=p.fy+Math.sin(a0)*5*p.q; p.tr=p.tilt+Math.cos(a0)*.07*p.q; return;
+    }
+    var c=at(p.l), off=p.v*p.sp, wv=(Math.sin(p.s*7-t*.55+p.v*2.1)*.6+Math.sin(p.s*13-t*.8+p.v*4)*.25)*(small?11:20)*ease(p.s/.4);
+    var x=c.x-Math.sin(c.a)*0, y=c.y+off+wv;
+    /* keep the sentence clear */
+    var dx=(x-box.x)/(box.w*1.18), gap=box.h*1.24*(1-ease((Math.abs(dx)-.68)/.85));
+    if(gap>0){ var d=y-box.y, sg=p.v<0?-1:1, reach=H*.47, m=Math.min(1,gap/box.h*1.4)*(1-ease((Math.abs(c.y-box.y)-box.h*.5)/(box.h*.9)));
+      y=box.y+d*(1-m)+m*(sg*(gap+Math.abs(p.v)*Math.max(20,reach-gap))+wv*.5); }
+    p.tx=x; p.ty=y; p.tr=(c.a>1.57?c.a-Math.PI:c.a<-1.57?c.a+Math.PI:c.a)*.8+Math.cos(p.s*7-t*.55+p.v*2.1)*.09;
+  }
+
+  function spray(k){
+    if(!W && !measure()) return;
+    aim(); cur=k; var m=MEM[k];
+    L.forEach(function(p){ if(!p.gone){ p.gone=.001; p.vx+=rnd(-70,-10); p.vy+=rnd(-60,20); } });
+    var fresh=compose(k);
+    fresh.forEach(function(p){
+      p.x=noz.x; p.y=noz.y; p.vx=p.vy=0; p.col=p.big?m.em:m.ink; p.sh=m.sh; p.age=0;
+      p.wait=p.big?rnd(.02,.3):Math.pow(Math.random(),.8)*.75;
+      p.rot=rnd(-3,3); p.vr=rnd(-5,5); p.hold=(p.big?.75:.45)+Math.random()*.55; p.z=Math.random();
+      if(reduce){ home(p,0); p.x=p.tx; p.y=p.ty; p.rot=p.tr; p.wait=0; p.age=9; }
+    });
+    if(reduce) L=[];
+    L=L.concat(fresh);
+    if(!reduce) for(var i=0;i<(small?110:190);i++) dots.push({w:Math.random()*.55,x:noz.x,y:noz.y,s:0,t:0,life:rnd(.7,1.9),r:rnd(12,46)*(small?.7:1)});
+    say.textContent=m.lines.join(' ');
+    if(reduce) draw();
+  }
+
+  var AX=-1, AY=-.2; function aim(){ AX=small?-.55:-1; AY=small?-.95:-.2; }
+  function step(dt){
+    T+=dt;
+    var sp=small?.62:1;
+    ptr.vx*=.9; ptr.vy*=.9;
+    for(var i=L.length-1;i>=0;i--){
+      var p=L[i];
+      if(p.wait>0){ p.wait-=dt; if(p.gone){ L.splice(i,1); continue; }
+        if(p.wait<=0){ var q=rnd(350,1650)*sp, a=(Math.random()+Math.random()-1)*.55; p.vx=(AX*Math.cos(a)-AY*Math.sin(a))*q; p.vy=(AX*Math.sin(a)+AY*Math.cos(a))*q; }
+        continue; }
+      p.age+=dt;
+      if(p.gone){ p.gone+=dt*1.25; if(p.gone>=1){ L.splice(i,1); continue; } p.vy-=30*dt; p.vx-=60*dt; }
+      /* air: soft swirls that carry the letters */
+      var free=p.gone?1:1-ease((p.age-p.hold)/1.5), nx=Math.sin(p.y*.011+T*1.3+p.z*3)+Math.sin(p.y*.027-T*.9), ny=Math.cos(p.x*.010-T*1.1+p.z*3)+Math.sin(p.x*.023+T);
+      p.vx+=nx*150*free*dt; p.vy+=ny*150*free*dt;
+      var k=p.gone?0:1-free, drag=2.7+k*4.2;
+      if(k>0){ home(p,T); p.vx+=(p.tx-p.x)*30*k*dt; p.vy+=(p.ty-p.y)*30*k*dt; p.rot+=(p.tr-p.rot)*Math.min(1,5*k*dt); }
+      /* the finger is wind */
+      if(ptr.on){ var dx=p.x-ptr.x, dy=p.y-ptr.y, R=small?80:125, d2=dx*dx+dy*dy;
+        if(d2<R*R){ var d=Math.sqrt(d2)||1, f=1-d/R; f*=p.big?.45:1; p.vx+=(dx/d*1500+ptr.vx*5)*f*dt; p.vy+=(dy/d*1500+ptr.vy*5)*f*dt; p.vr+=dx/d*f*20*dt; } }
+      p.vx-=p.vx*Math.min(1,drag*dt); p.vy-=p.vy*Math.min(1,drag*dt);
+      p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt; p.vr-=p.vr*Math.min(1,2.4*dt);
+    }
+    for(i=dots.length-1;i>=0;i--){
+      var o=dots[i]; if(o.w>0){ o.w-=dt; if(o.w<=0){ var b=(Math.random()+Math.random()-1)*.3, w=rnd(500,1700)*sp; o.vx=(AX*Math.cos(b)-AY*Math.sin(b))*w; o.vy=(AX*Math.sin(b)+AY*Math.cos(b))*w; } continue; }
+      o.t+=dt; if(o.t>o.life){ dots.splice(i,1); continue; }
+      o.vx-=o.vx*2.9*dt; o.vy-=o.vy*2.9*dt; o.x+=o.vx*dt; o.y+=o.vy*dt;
+    }
+  }
+  var puff;
+  function draw(){
+    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height);
+    if(!puff){ puff=document.createElement('canvas'); puff.width=puff.height=64; var x=puff.getContext('2d'), gr=x.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,.9)'); gr.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=gr; x.fillRect(0,0,64,64); }
+    dots.forEach(function(o){ if(o.w>0) return; var f=o.t/o.life, r=o.r*(.25+f*1.5)*D; g.globalAlpha=.2*(1-f)*Math.min(1,o.t*14); g.drawImage(puff,o.x*D-r,o.y*D-r,r*2,r*2); });
+    var pass, i, p;
+    for(pass=0;pass<2;pass++) for(i=0;i<L.length;i++){
+      p=L[i]; if(p.wait>0) continue;
+      var fly=1-ease((p.age-p.hold)/1.4), al=Math.min(1,p.age*9)*(p.big?1:p.a+(.9-p.a)*fly*.6)*(p.gone?Math.max(0,1-p.gone):1);
+      if(al<.02) continue;
+      var sc=(p.big?.42+.58*(1-fly):1+fly*p.z*.75)*(.5+.5*Math.min(1,p.age*3)), sp=sprite(p.ch,p.size,p.col,p.bold), c=Math.cos(p.rot)*sc, s=Math.sin(p.rot)*sc, h=p.size*D;
+      if(pass===0){ if(lite&&!p.big) continue; var o=(p.big?11:9)+fly*20; g.globalAlpha=al*p.sh; g.setTransform(c,s,-s,c,(p.x+o*.8)*D,(p.y+o)*D); g.drawImage(sp.s,-h,-h,h*2,h*2); }
+      else { g.globalAlpha=al; g.setTransform(c,s,-s,c,p.x*D,p.y*D); g.drawImage(sp.c,-h,-h,h*2,h*2); }
+    }
+    g.globalAlpha=1;
+  }
+  function loop(now){
+    if(!visible){ running=false; return; }
+    var el=(now-last)/1000; acc+=Math.min(.1,el); last=now;
+    /* a slow device gives up the shadows of the small letters first */
+    slow=slow*.95+(el>.03?.05:0); if(slow>.6) lite=true;
+    while(acc>=1/60){ step(1/60); acc-=1/60; }
+    draw(); requestAnimationFrame(loop);
+  }
+  function wake(){ if(visible && !running && !reduce){ running=true; last=performance.now(); requestAnimationFrame(loop); } }
+
+  function show(k){
+    root.dataset.k=k;
+    root.querySelectorAll('.scent-wall,.scent-bottle img').forEach(function(e){ e.classList.toggle('on',e.dataset.k===k); });
+    picks.forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false'); });
+    var go=function(){ bottle.classList.add('press'); spray(k); setTimeout(function(){ bottle.classList.remove('press'); },260); };
+    if(opened){ setTimeout(go,reduce?0:160); }
+    else { opened=true; root.classList.add('open'); setTimeout(go,reduce?0:760); }
+  }
+  bottle.addEventListener('click',function(){
+    show(opened?KEYS[(KEYS.indexOf(root.dataset.k)+1)%3]:root.dataset.k);
+    if(window.gtag) gtag('event','beauty_scent_press',{scent:root.dataset.k});
+  });
+  picks.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.k); if(window.gtag) gtag('event','beauty_scent_pick',{scent:b.dataset.k}); }); });
+
+  function move(e){
+    var r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    if(ptr.on){ ptr.vx+=(x-ptr.x)*9; ptr.vy+=(y-ptr.y)*9; }
+    ptr.x=x; ptr.y=y; ptr.on=1;
+  }
+  scene.parentNode.addEventListener('pointermove',move,{passive:true});
+  scene.parentNode.addEventListener('pointerdown',move,{passive:true});
+  ['pointerleave','pointercancel'].forEach(function(n){ scene.parentNode.addEventListener(n,function(){ ptr.on=0; }); });
+  scene.parentNode.addEventListener('pointerup',function(e){ if(e.pointerType!=='mouse') ptr.on=0; });
+
+  var rs, lw=0;
+  addEventListener('resize',function(){ clearTimeout(rs); rs=setTimeout(function(){
+    if(innerWidth===lw && small) return; lw=innerWidth;
+    if(!measure()||!opened) return;
+    L=[]; dots=[]; var f=compose(cur), m=MEM[cur];
+    f.forEach(function(p){ home(p,T); p.x=p.tx; p.y=p.ty; p.vx=p.vy=p.vr=0; p.rot=p.tr; p.wait=0; p.age=9; p.hold=0; p.z=Math.random(); p.col=p.big?m.em:m.ink; p.sh=m.sh; });
+    L=f; draw();
+  },180); });
+
+  root.scent={step:step,draw:draw};
+  function start(){
+    lw=innerWidth; measure();
+    if(!('IntersectionObserver' in window)){ visible=true; wake(); show('dawn'); return; }
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; wake(); },{threshold:0}).observe(scene);
+    var once=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ once.disconnect(); if(!opened){ measure(); show('dawn'); } } },{threshold:.45});
+    once.observe(scene);
+  }
+  if(document.fonts && document.fonts.load) Promise.all([document.fonts.load('500 40px "Frank Ruhl Libre"','א'),document.fonts.load('400 14px "Frank Ruhl Libre"','א')]).then(start,start); else start();
+})();
+/* scent:js:end */
 </script>
 </body>
 </html>
