@@ -253,7 +253,38 @@ section{padding-block:clamp(60px,9vw,112px)}
   .roles{grid-template-columns:1fr;gap:12px}
 }
 
-/* ---------- 04 doors ---------- */
+/* ---------- 04 one idea for jewellery: drawn, made, worn ---------- */
+.idea-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:clamp(24px,4vw,52px);align-items:center}
+.idea-words{display:flex;flex-direction:column;align-items:flex-start}
+.idea-words button{font:600 clamp(27px,2.7vw,36px)/1.1 var(--font-display);letter-spacing:.04em;color:var(--deep);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer}
+.idea-words button[aria-pressed="true"]{color:var(--copper-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.idea-say{font-family:var(--font-he-display);font-size:clamp(22px,2.2vw,28px);line-height:1.35;margin-top:22px;min-height:2.7em;text-wrap:balance}
+.idea-kind{font-size:15px;color:var(--choc-text);margin-top:6px}
+.idea-stage{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 45% 42%,#FFFBF3,#EBDCC4 78%)}
+.idea-stage canvas{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 64px);filter:saturate(.78);touch-action:pan-y;cursor:grab}
+.idea-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1.3s ease,transform 6s cubic-bezier(.2,.6,.2,1);pointer-events:none}
+.idea-stage>img.on{opacity:1;transform:none}
+.idea-view{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(43,32,26,.74)}
+.idea-view button{font:500 15px/1 var(--font-body);color:#FFF6EA;background:none;border:0;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;white-space:nowrap}
+.idea-view button[aria-pressed="true"]{background:#FFF6EA;color:var(--deep)}
+.idea-view button[hidden]{display:none}
+.idea button:focus-visible{outline:2px solid var(--copper-text);outline-offset:3px}
+.more-h{font-size:clamp(25px,3vw,34px);margin:clamp(52px,7vw,84px) 0 24px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,44px) clamp(18px,3vw,32px)}
+.more video,.more img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.more h3{font-size:23px;margin:16px 0 4px}
+.more p{font-size:16.5px}
+.more .fit{font-size:14.5px;color:var(--choc-text);margin-top:4px}
+.idea-note{font-size:15px;color:var(--choc-text);margin-top:32px}
+@media (max-width:760px){
+  .idea-grid,.more{grid-template-columns:1fr}
+  .idea-words{flex-flow:row wrap;gap:0 22px}
+  .idea-words button{font-size:25px}
+  .idea-say{margin-top:12px}
+  .idea-stage{aspect-ratio:4/5;margin-inline:calc(var(--gutter)*-1);border-radius:0}
+}
+
+/* ---------- 05 doors ---------- */
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .door{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
 .door .who{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--copper-text)}
@@ -264,7 +295,7 @@ section{padding-block:clamp(60px,9vw,112px)}
 .door .like a:hover{color:var(--copper-text);border-color:var(--copper)}
 .door .get{font-size:15px;font-weight:500}
 
-/* ---------- 04 document ---------- */
+/* ---------- 06 document ---------- */
 .doc-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:start}
 .map{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;box-shadow:0 24px 50px -36px rgba(79,55,44,.45)}
 .map__head{display:flex;justify-content:space-between;font-size:13px;color:var(--choc-text);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
@@ -297,7 +328,7 @@ section{padding-block:clamp(60px,9vw,112px)}
 .doc-media{border-radius:14px;overflow:hidden;margin:0 0 18px}
 .doc-media figcaption{font-size:13px;color:var(--choc-text);padding-top:8px}
 
-/* ---------- 05 order + prices ---------- */
+/* ---------- 07 order + prices ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:clamp(30px,5vw,48px)}
 .step{border-top:1px solid var(--deep);padding-top:16px}
 .step .n{font-family:var(--font-display);font-size:30px;color:var(--copper);line-height:1}
@@ -575,7 +606,69 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 04 DOORS ============ -->
+<!-- ============ 04 ONE IDEA FOR JEWELLERY ============ -->
+<section class="idea" id="idea">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num"></span>רעיון קריאטיבי · תכשיטים</p>
+      <h2>קודם רעיון. <em>אחר כך תמונה.</em></h2>
+      <p>במקום לשאול ״איזה תכשיט את רוצה״, הקולקציה שואלת ״מה את בוחרת״. כל בחירה היא קו אחד של זהב. הקו הופך לתכשיט, והתכשיט הופך לקמפיין.</p>
+    </div>
+    <div class="idea-grid">
+      <div>
+        <div class="idea-words" id="ideaWords" role="group" aria-label="בחירה">
+          <button type="button" data-k="become" aria-pressed="true"><bdi dir="ltr">I BECOME</bdi></button>
+          <button type="button" data-k="believe" aria-pressed="false"><bdi dir="ltr">I BELIEVE</bdi></button>
+          <button type="button" data-k="release" aria-pressed="false"><bdi dir="ltr">I RELEASE</bdi></button>
+          <button type="button" data-k="trust" aria-pressed="false"><bdi dir="ltr">I TRUST</bdi></button>
+        </div>
+        <p class="idea-say" id="ideaSay" aria-live="polite"></p>
+        <p class="idea-kind" id="ideaKind"></p>
+      </div>
+      <div class="idea-stage" id="ideaStage">
+        <canvas id="ideaCanvas" role="img" aria-label="קו זהב שמצייר תכשיט בתלת־ממד"></canvas>
+        <img data-v="jewel" alt="" width="1600" height="900" decoding="async">
+        <img data-v="worn" alt="" width="1600" height="900" decoding="async">
+        <div class="idea-view" id="ideaView" role="group" aria-label="שלב">
+          <button type="button" data-v="draw" aria-pressed="true">הציור</button>
+          <button type="button" data-v="jewel" aria-pressed="false">התכשיט</button>
+          <button type="button" data-v="worn" aria-pressed="false">עליה</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="more-h">ארבעה רעיונות נוספים לתכשיטים</h3>
+    <div class="more">
+      <article class="rv">
+        <video muted playsinline loop preload="none" width="960" height="540" poster="/images/fashion-wing/idea/compass.webp" data-src="/images/fashion-wing/idea/compass.mp4" aria-label="מצפן זהב שתכשיטים מונחים סביבו"></video>
+        <h3>המצפן</h3>
+        <p>״לאן את הולכת עכשיו?״ המחט מסתובבת ונעצרת על תכשיט. הלקוחה בוחרת כיוון, והתכשיט מגיע אחריו.</p>
+        <p class="fit">מתאים למודעה, לסטורי ולשאלון התאמה באתר</p>
+      </article>
+      <article class="rv">
+        <img src="/images/fashion-wing/idea/drawer.webp" alt="מגירת עץ עם ארבע טבעות, ולכל תא שם: Begin, Grow, Stay, Shine" width="1600" height="900" loading="lazy">
+        <h3>מגירת הרגעים</h3>
+        <p>הקולקציה מסודרת לפי רגעים בחיים: להתחיל, לצמוח, להישאר, לזרוח. כל תא במגירה הוא סיבה לקנות.</p>
+        <p class="fit">מתאים לקטלוג באתר ולתצוגה בחנות</p>
+      </article>
+      <article class="rv">
+        <video muted playsinline loop preload="none" width="960" height="540" poster="/images/fashion-wing/idea/bride.webp" data-src="/images/fashion-wing/idea/bride.mp4" aria-label="כלה עם הינומה וטבעות על הידיים"></video>
+        <h3>מה שנשאר</h3>
+        <p>״השמלה חוזרת לארון. הטבעת נשארת עלייך.״ קמפיין כלות שמדבר על כל הימים שאחרי.</p>
+        <p class="fit">מתאים לטבעות אירוסין ונישואין</p>
+      </article>
+      <article class="rv">
+        <video muted playsinline loop preload="none" width="960" height="540" poster="/images/fashion-wing/idea/box.webp" data-src="/images/fashion-wing/idea/box.mp4" aria-label="קופסת אבן עם ארבע טבעות, ומים סביבה"></video>
+        <h3>הקופסה שלא זורקים</h3>
+        <p>אריזה מאבן עם ארבעה תאים. קונים טבעת אחת, ושלושת התאים הריקים מזמינים את הבאות.</p>
+        <p class="fit">מתאים לאריזה, למתנה וללקוחות חוזרות</p>
+      </article>
+    </div>
+    <p class="idea-note">אלה רעיונות קונספט של הסטודיו, ולא מותג קיים או עבודה ללקוחה. התמונות והסרטונים נוצרו ב־<bdi dir="ltr">AI</bdi>. אצלך מתחילים בשאלה שהלקוחה שלך שואלת, ומשם מגיע הרעיון.</p>
+  </div>
+</section>
+
+<!-- ============ 05 DOORS ============ -->
 <section class="alt" id="who">
   <div class="wrap">
     <div class="sec-head rv">
@@ -603,13 +696,13 @@ footer a{text-decoration:none}
         <h3>מוצר קטן, שמצולם כמו אצל כולן.</h3>
         <p>תכשיט על רקע לבן נראה כמו כל תכשיט. ההחלטה היא מתי ואיך עונדים אותו, וכל העמוד נבנה ממנה.</p>
         <p class="get">מתחילות מ: עמוד נחיתה לקולקציה או למתנה</p>
-        <p class="like">בעולם הזה: <a href="/encore/">ENCORE°</a> · <a href="/regard/">REGARD°</a> · <a href="/sonair/">SONAIR°</a> · <a href="/vela-motion/">VELA MOTION</a></p>
+        <p class="like">בעולם הזה: <a href="/encore/">ENCORE°</a> · <a href="/regard/">REGARD°</a> · <a href="/sonair/">SONAIR°</a> · <a href="/vela-motion/">VELA MOTION</a><br>ובעמוד הזה: <a href="#idea">רעיונות לקמפיין תכשיטים</a></p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ 05 FROM CONCEPT TO A REAL BUSINESS ============ -->
+<!-- ============ 06 FROM CONCEPT TO A REAL BUSINESS ============ -->
 <section id="doc">
   <div class="wrap">
     <div class="sec-head rv">
@@ -661,7 +754,7 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- ============ 06 ORDER + PRICES ============ -->
+<!-- ============ 07 ORDER + PRICES ============ -->
 <section class="alt" id="price">
   <div class="wrap">
     <div class="sec-head rv">
@@ -778,7 +871,7 @@ footer a{text-decoration:none}
           } else { v.pause(); }
         });
       }, {threshold:.35});
-      document.querySelectorAll('.w__media video').forEach(function(v){ vo.observe(v); });
+      document.querySelectorAll('.w__media video, .more video').forEach(function(v){ vo.observe(v); });
     }
   } else {
     document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
@@ -849,6 +942,54 @@ footer a{text-decoration:none}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ fanOn = es[0].isIntersecting; playFan(); }, {threshold:.25}).observe(fan);
   }
+
+  /* ---- one idea: the line draws a jewel, the jewel becomes a photo, then she wears it ---- */
+  (() => {
+    const M = "/images/fashion-wing/idea/";
+    const IDEAS = {
+      become: { say: "אני מאפשרת לעצמי להפוך למי שאני רוצה להיות.", kind: "שרשרת · מעגל שנשאר פתוח", jewel: ["תליון זהב בצורת מעגל פתוח עם יהלום בקצה, על אבן", "40% 50%"], worn: ["אישה עונדת את תליון המעגל הפתוח", "50% 50%"] },
+      believe: { say: "אני מאמינה גם במה שעוד לא קרה.", kind: "תליון · ניצן שעוד לא נפתח", jewel: ["תליון זהב בצורת ניצן עם יהלום, על משי", "52% 50%"], worn: ["אישה עונדת את תליון הניצן", "50% 50%"] },
+      release: { say: "אני משחררת את מה שאינו משרת אותי יותר.", kind: "עגילים · יהלום שתלוי חופשי", jewel: ["זוג עגילי זהב פתוחים עם יהלום תלוי, על משי", "48% 50%"], worn: ["אישה עונדת את העגיל, מבט מהצד", "50% 50%"] },
+      trust: { say: "אני לא חייבת לדעת איך הכול יסתדר.", kind: "צמיד · קו אחד שמקיף את היד פעמיים", worn: ["אישה עונדת את הצמיד על פרק היד", "44% 50%"] }
+    };
+    const stage = document.getElementById("ideaStage"), canvas = document.getElementById("ideaCanvas");
+    const words = [...document.querySelectorAll("#ideaWords button")], views = [...document.querySelectorAll("#ideaView button")];
+    const imgs = { jewel: stage.querySelector('img[data-v="jewel"]'), worn: stage.querySelector('img[data-v="worn"]') };
+    let api = null, flat = false, cur = null, timer = 0;
+    function show(v) {
+      for (const k in imgs) imgs[k].classList.toggle("on", k === v);
+      views.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+    }
+    function after(ms, v, then) { clearTimeout(timer); timer = setTimeout(() => { show(v); if (then) then(); }, ms); }
+    function drawn(k, p) { // the drawing is finished: move on to the photos
+      if (k !== cur || p < 1 || reduce) return;
+      IDEAS[k].jewel ? after(1500, "jewel", () => after(3600, "worn")) : after(1800, "worn");
+    }
+    function pick(k) {
+      clearTimeout(timer); cur = k; const d = IDEAS[k];
+      words.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+      document.getElementById("ideaSay").textContent = d.say; document.getElementById("ideaKind").textContent = d.kind;
+      show("draw");
+      for (const v in imgs) {
+        views.find(b => b.dataset.v === v).hidden = !d[v];
+        if (d[v]) { imgs[v].src = M + k + "-" + v + ".webp"; imgs[v].alt = d[v][0]; imgs[v].style.objectPosition = d[v][1]; }
+      }
+      if (api) api.choose(k); else if (flat) show(d.jewel ? "jewel" : "worn");
+    }
+    words.forEach(b => b.addEventListener("click", () => { pick(b.dataset.k); if (window.gtag) gtag("event", "fashion_idea", { choice: b.dataset.k }); }));
+    views.forEach(b => b.addEventListener("click", () => { clearTimeout(timer); show(b.dataset.v); }));
+    canvas.addEventListener("pointerdown", () => clearTimeout(timer));
+    document.getElementById("ideaSay").textContent = IDEAS.become.say; document.getElementById("ideaKind").textContent = IDEAS.become.kind;
+    const near = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/brand-worlds/fashion/jewel3d.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); })
+        .then(() => { api = IdeaJewel.mount(canvas, { reduce, onProgress: drawn, onVoid() {}, onMark() {} }); })
+        .catch(() => { flat = true; views[0].hidden = true; })
+        .then(() => pick(cur || "become"));
+    }, { threshold: .25 });
+    near.observe(stage);
+  })();
 
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){ if(window.gtag) gtag('event','fashion_wing_cta',{place:a.dataset.cta}); });
