@@ -71,7 +71,7 @@ function scent(b){const l=b-T.scent,by=1560,bh=400,ny=by-bh-26;
   g.font='600 116px "Frank Ruhl Libre"';const lv=l-4.9;
   LET.forEach((q,i)=>{const k=seg(l,.3+q.d,1.7+q.d);if(k<=0)return;const e=back(k,1.1),bx=CX+Math.sin(q.a)*430*Math.sin(k*Math.PI)*.9;let x=lerp(bx,q.x,io(k)),y=lerp(ny,q.y,e),a=Math.min(1,k*5),r=(1-out(k))*q.a*2;if(lv>0){const f=inn(lv/1.1);y-=f*(260+q.h*300);x+=f*q.a*160;a*=1-sm(lv/.9)}
    g.globalAlpha=a;g.save();g.translate(x,y);g.rotate(r);const z=lerp(.3,1,out(k));g.scale(z,z);g.shadowColor='rgba(120,20,60,.28)';g.shadowBlur=10;g.shadowOffsetY=8;g.fillStyle='#A01A50';g.fillText(q.c,0,0);g.restore()});g.restore()})}
-// ---------- 2 jewel: a letter, a gold line, a jewel, worn
+// ---------- 2 jewel: a choice, a gold line around it, a jewel, worn
 function gold(cx,cy,R,p,w,al=1){if(p<=0)return;const a0=.82,a1=a0+TAU*.865,n=180;g.save();g.globalAlpha*=al;g.lineCap='round';shadowed(18,'rgba(90,50,10,.4)',12,()=>{g.beginPath();for(let s of[1,-1])for(let j=0;j<=n;j++){const i=s>0?j:n-j,f=i/n*p,a=a0+(a1-a0)*f,th=w*(.16+.84*Math.pow(Math.sin(Math.PI*Math.pow(f,.72)),1.3))/2,r=R+s*th;g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}g.closePath();const q=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);[[0,'#8E6420'],[.2,'#FBE7A8'],[.38,'#C28F35'],[.55,'#FFF3C4'],[.72,'#A87527'],[1,'#F0CE7A']].forEach(s=>q.addColorStop(...s));g.fillStyle=q;g.fill()});
  const a=a0+(a1-a0)*p,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;const q=g.createRadialGradient(x,y,0,x,y,60);q.addColorStop(0,'rgba(255,248,215,.95)');q.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=q;g.fillRect(x-60,y-60,120,120);g.restore()}
 function jewel(b){const l=b-T.jewel,z=1.2,ph=sm(seg(l,2.5,3.2)),wo=sm(seg(l,4.1,4.6));
@@ -79,7 +79,7 @@ function jewel(b){const l=b-T.jewel,z=1.2,ph=sm(seg(l,2.5,3.2)),wo=sm(seg(l,4.1,
   if(ph>0){g.save();g.globalAlpha*=ph;const s=z*(1+.03*seg(l,2.5,5));g.drawImage(IM.jewel,CX-795*s,CY-525*s,1600*s,900*s);g.restore()}
   if(wo>0){g.save();g.globalAlpha*=wo;const s=lerp(2.1,1.12,out(seg(l,4,6)));g.drawImage(IM.worn,CX-811*s,lerp(CY,CY+185,out(seg(l,4,6)))-680*s,1600*s,900*s);g.restore()}},
  ()=>{const p=io(seg(l,.35,1.9)),c=io(seg(l,1.95,2.7)),R=lerp(455,250,c);
-  const le=sm(seg(l,-.6,-.2))*(1-sm(seg(l,.45,.95)));if(le>0){g.save();g.globalAlpha*=le;g.font='600 330px "Frank Ruhl Libre"';g.textAlign='center';g.fillStyle='#C08D35';shadowed(16,'rgba(90,50,10,.35)',10,()=>g.fillText('ו',CX,CY+110));g.restore()}
+  const le=sm(seg(l,-.7,-.3))*(1-sm(seg(l,1.85,2.25)));if(le>0){const z=1-.25*sm(seg(l,1.85,2.25));g.save();g.globalAlpha*=le;g.translate(CX,CY);g.scale(z,z);g.textAlign='center';const q=g.createLinearGradient(-280,-60,280,40);[[0,'#9A6C22'],[.35,'#CF9F45'],[.6,'#B07E2C'],[1,'#8E6420']].forEach(s=>q.addColorStop(...s));g.fillStyle=q;g.direction='ltr';g.font='600 128px "Cormorant Garamond"';g.fillText('I BECOME',0,18);g.direction='rtl';g.fillStyle='#5A3D14';g.font='500 44px "Frank Ruhl Libre"';g.fillText('להפוך למי שאני רוצה להיות',0,96);g.restore()}
   gold(CX,CY,R,p,lerp(38,50,c),1-ph)})}
 // ---------- 3 light
 const HRS=['rose','honey','sage','dusk'],HB=[0,2.7,3.7,4.7],WALL=['#F2D8D3','#F5DDA5','#D3DFCB','#C6D5E4'];const HW=1840,HX=-322,HY=660,FX=HX+HW*.468,FY=HY+HW*.565*.35;
@@ -173,6 +173,6 @@ function advance(f){const t=f/FPS,b=t/B;back0(b);drawTrail(b,t);
  const e=out(seg(b,T.end+.7,T.end+1.4));$('end').style.opacity=e;$('end').style.transform=`translateY(${(1-e)*50}px)`}
 window.advance=advance;
 (async()=>{await Promise.all(Object.entries(SRC).map(([k,s])=>new Promise(r=>{const i=new Image;i.onload=async()=>{try{await i.decode()}catch(e){}IM[k]=i;r()};i.onerror=()=>{console.log('MISSING',s);r()};i.src=s})));await Promise.all(CARDS.map(n=>new Promise(r=>{const i=new Image;i.onload=r;i.src=`assets/cards/${n}.jpg`})));
- await Promise.all(['600 116px "Frank Ruhl Libre"','500 104px "Frank Ruhl Libre"','400 30px "Frank Ruhl Libre"','600 52px "Cormorant Garamond"','500 124px "Cormorant Garamond"','600 46px Heebo','500 34px Heebo','400 25px Heebo'].map(f=>document.fonts.load(f,'אבג abc 2026')));
+ await Promise.all(['600 116px "Frank Ruhl Libre"','500 104px "Frank Ruhl Libre"','400 30px "Frank Ruhl Libre"','600 52px "Cormorant Garamond"','600 128px "Cormorant Garamond"','500 44px "Frank Ruhl Libre"','500 124px "Cormorant Garamond"','600 46px Heebo','500 34px Heebo','400 25px Heebo'].map(f=>document.fonts.load(f,'אבג abc 2026')));
  letters();SP=LAY.map(l=>layerSprite(IM['c_'+l[0]],l[1]));advance(0);window.ready=true})()
 </script></body></html>
