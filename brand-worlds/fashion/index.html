@@ -284,6 +284,46 @@ section{padding-block:clamp(60px,9vw,112px)}
   .idea-stage{aspect-ratio:4/5;margin-inline:calc(var(--gutter)*-1);border-radius:0}
 }
 
+/* light:start  one idea for eyewear: the lens colours the whole room */
+.light{padding-block:0;background:#E9D8CF;position:relative}
+.light-stage{position:relative;width:100%;height:min(56.25vw,88vh);min-height:560px;overflow:hidden;background:#E3CFC7}
+.light-stage img,.light-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49% 30%}
+.light-stage video{transition:opacity .7s ease;z-index:5}
+.light-stage video.off{opacity:0}
+.light-text{position:absolute;z-index:6;top:clamp(40px,9vh,92px);inset-inline-start:clamp(20px,4.5vw,84px);width:min(25vw,420px);color:#2B201A}
+.light-text .eyebrow{color:#2B201A}
+.light-text h2{font-size:clamp(36px,4.1vw,66px);line-height:1.04;margin-bottom:18px}
+.light-text h2 span{display:block}
+.light-text p{font-size:17px;font-weight:400;color:#2B201A}
+.light-pick{position:absolute;z-index:6;top:clamp(40px,9vh,92px);inset-inline-end:clamp(20px,4.5vw,84px);width:min(21vw,330px);color:#2B201A}
+.light-pick [role=group]{display:grid;gap:2px}
+.light-pick button{font:500 19px/1.2 var(--font-body);color:#2B201A;background:none;border:0;padding:6px 0;min-height:50px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:start}
+.light-pick i{flex:none;width:46px;height:38px;border-radius:46% 46% 50% 50%/42% 42% 58% 58%;background:var(--l);border:2px solid rgba(255,255,255,.75);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.light-pick button[aria-pressed=true] i{transform:scale(1.18);border-color:#2B201A}
+.light-pick button[aria-pressed=true]{font-weight:700}
+.light-pick button:focus-visible{outline:2px solid #2B201A;outline-offset:3px;border-radius:8px}
+.light-say{font-family:var(--font-he-display,var(--font-display));font-size:clamp(21px,1.9vw,28px);line-height:1.35;margin-top:18px;min-height:2.7em;text-wrap:balance}
+.light-pick .light-go{font-size:15px;font-weight:500;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.light-use{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);padding-block:clamp(36px,5vw,60px) 14px}
+.light-use h3{font-size:23px;margin-bottom:4px}
+.light-use p{font-size:16.5px}
+.light-below{background:var(--cream);padding-bottom:clamp(48px,7vw,84px)}
+.light-below .idea-note{margin-top:18px}
+@media (max-width:1000px){
+  .light{background:var(--cream);display:flex;flex-direction:column}
+  .light-text,.light-pick{position:static;width:auto;padding-inline:var(--gutter)}
+  .light-text{padding-top:52px;padding-bottom:26px;order:-1}
+  .light-text h2{font-size:clamp(38px,10vw,56px)}
+  .light-text h2 span{display:inline}
+  .light-stage{height:auto;min-height:0;aspect-ratio:4/5;max-height:86vh}
+  .light-pick{padding-top:18px}
+  .light-pick [role=group]{grid-template-columns:repeat(4,1fr);gap:6px}
+  .light-pick [role=group] button{flex-direction:column;gap:9px;font-size:15px;text-align:center;justify-content:flex-start}
+  .light-pick i{border-color:rgba(43,32,26,.18)}
+  .light-say{min-height:1.4em;margin-top:14px}
+}
+@media (max-width:760px){.light-use{grid-template-columns:1fr}}
+/* light:end */
 /* ---------- 05 doors ---------- */
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .door{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
@@ -668,6 +708,42 @@ footer a{text-decoration:none}
   </div>
 </section>
 
+<!-- light:start · ONE IDEA FOR EYEWEAR -->
+<section class="light" id="eyewear" aria-labelledby="lightTitle">
+  <div class="light-stage" id="lightStage">
+    <img data-k="dusk" alt="" width="2000" height="1129" decoding="async">
+    <img data-k="sage" alt="" width="2000" height="1129" decoding="async">
+    <img data-k="honey" alt="" width="2000" height="1129" decoding="async">
+    <img data-k="rose" src="/images/fashion-wing/light/rose.webp" alt="אישה במשקפי שמש בגוון ורוד רך, מול קיר באותו גוון" width="2000" height="1129" loading="lazy" decoding="async">
+    <video id="lightFilm" muted playsinline preload="none" width="1920" height="1080" poster="/images/fashion-wing/light/bare.webp" aria-label="אישה מרכיבה משקפי שמש בגוון ורוד"></video>
+  </div>
+  <div class="light-text">
+    <p class="eyebrow">רעיון קריאטיבי · משקפיים</p>
+    <h2 id="lightTitle"><span>אותן פנים.</span> <span>אור אחר.</span></h2>
+    <p>במקום לשאול ״איזו מסגרת מתאימה לך״, הקולקציה שואלת ״באיזה אור את רוצה לראות את היום״. בוחרים שעה, והצבע של העדשה ממלא את כל החלל.</p>
+  </div>
+  <div class="light-pick">
+    <div role="group" aria-label="שעה ביום" id="lightPick">
+      <button type="button" data-k="rose" aria-pressed="true" style="--l:linear-gradient(#A5606A,#E3B4B2)"><i></i>בוקר</button>
+      <button type="button" data-k="honey" aria-pressed="false" style="--l:linear-gradient(#C08A2C,#EBCB7C)"><i></i>צהריים</button>
+      <button type="button" data-k="sage" aria-pressed="false" style="--l:linear-gradient(#5F7B57,#B9CDAE)"><i></i>אחר הצהריים</button>
+      <button type="button" data-k="dusk" aria-pressed="false" style="--l:linear-gradient(#4F6E8E,#AFC4D6)"><i></i>ערב</button>
+    </div>
+    <p class="light-say" id="lightSay" aria-live="polite">לאט לאט. היום רק מתחיל.</p>
+    <button type="button" class="light-go" id="lightGo">לראות יום שלם</button>
+  </div>
+  <div class="light-below">
+    <div class="wrap">
+      <div class="light-use">
+        <div><h3>באתר</h3><p>במקום לסנן לפי צורה ומחיר, בוחרים שעה. העמוד כולו מקבל את הצבע של העדשה.</p></div>
+        <div><h3>בפיד</h3><p>ארבעה סרטונים קצרים, אותן פנים ואותה תנוחה. רק האור מתחלף, ולכן עוצרים להשוות.</p></div>
+        <div><h3>בחנות</h3><p>מראה אחת שהתאורה סביבה משתנה עם כל זוג שמרכיבים. את לא רואה רק את המסגרת, את רואה איך תרגישי בה.</p></div>
+      </div>
+      <p class="idea-note">גם זה רעיון קונספט של הסטודיו, ולא מותג קיים. הדמות, התמונות והסרטון נוצרו ב־<bdi dir="ltr">AI</bdi>.</p>
+    </div>
+  </div>
+</section>
+<!-- light:end -->
 <!-- ============ 05 DOORS ============ -->
 <section class="alt" id="who">
   <div class="wrap">
@@ -696,7 +772,7 @@ footer a{text-decoration:none}
         <h3>מוצר קטן, שמצולם כמו אצל כולן.</h3>
         <p>תכשיט על רקע לבן נראה כמו כל תכשיט. ההחלטה היא מתי ואיך עונדים אותו, וכל העמוד נבנה ממנה.</p>
         <p class="get">מתחילות מ: עמוד נחיתה לקולקציה או למתנה</p>
-        <p class="like">בעולם הזה: <a href="/encore/">ENCORE°</a> · <a href="/regard/">REGARD°</a> · <a href="/sonair/">SONAIR°</a> · <a href="/vela-motion/">VELA MOTION</a><br>ובעמוד הזה: <a href="#idea">רעיונות לקמפיין תכשיטים</a></p>
+        <p class="like">בעולם הזה: <a href="/encore/">ENCORE°</a> · <a href="/regard/">REGARD°</a> · <a href="/sonair/">SONAIR°</a> · <a href="/vela-motion/">VELA MOTION</a><br>ובעמוד הזה: <a href="#idea">רעיונות לקמפיין תכשיטים</a> · <a href="#eyewear">רעיון למשקפיים</a></p>
       </article>
     </div>
   </div>
@@ -991,6 +1067,81 @@ footer a{text-decoration:none}
     near.observe(stage);
   })();
 
+/* light:start  the new colour opens out of both lenses and fills the room */
+(() => {
+  const M = "/images/fashion-wing/light/", SAY = {
+    rose: "לאט לאט. היום רק מתחיל.",
+    honey: "באור כזה הכול נראה אפשרי.",
+    sage: "סוף סוף יש לי זמן להסתכל.",
+    dusk: "היום נגמר. המבט נשאר."
+  };
+  const ALT = { rose: "ורוד", honey: "דבש", sage: "ירוק מרווה", dusk: "כחול ערפל" };
+  const LENS = [[.412, .388], [.519, .366]]; // lens centres, as parts of the photo
+  const stage = document.getElementById("lightStage"), film = document.getElementById("lightFilm"), say = document.getElementById("lightSay"), go = document.getElementById("lightGo");
+  const btns = [...document.querySelectorAll("#lightPick button")], img = {};
+  stage.querySelectorAll("img").forEach(i => img[i.dataset.k] = i);
+  const keys = ["rose", "honey", "sage", "dusk"];
+  let cur = "rose", raf = 0, timer = 0, touring = false;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stack = (top, under) => keys.forEach(k => { img[k].style.zIndex = k === top ? 3 : k === under ? 2 : 1; });
+  const mask = (el, v) => { el.style.webkitMaskImage = v; el.style.maskImage = v; };
+  stack("rose");
+  function load(k) { if (!img[k].getAttribute("src")) img[k].src = M + k + ".webp"; return img[k].decode().catch(() => {}); }
+  function points() { // where the lenses sit on screen, after object-fit: cover
+    const w = stage.clientWidth, h = stage.clientHeight, s = Math.max(w / 2000, h / 1129), iw = 2000 * s, ih = 1129 * s;
+    return { iw, reach: Math.hypot(w, h), at: LENS.map(p => [(w - iw) * .49 + p[0] * iw, (h - ih) * .30 + p[1] * ih]) };
+  }
+  async function pick(k) {
+    btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    say.textContent = SAY[k];
+    film.pause(); film.classList.add("off");
+    if (k === cur) return;
+    const from = cur; cur = k;
+    cancelAnimationFrame(raf); keys.forEach(x => mask(img[x], "none"));
+    await load(k);
+    if (cur !== k) return;
+    if (!img[k].naturalWidth) { img[k].removeAttribute("src"); cur = from; return; } // did not load: keep the photo that is showing
+    img[from].alt = ""; img[k].alt = "אותה אישה, באותה תנוחה, במשקפי שמש בגוון " + ALT[k];
+    if (still) { stack(k, from); return; }
+    const g = points(), lens = g.iw * .034, t0 = performance.now(), D = 2300;
+    const draw = now => {
+      const t = Math.min(1, (now - t0) / D);
+      const a = Math.min(1, t / .3), b = Math.max(0, (t - .22) / .78);
+      const r = lens * (1 - Math.pow(1 - a, 3)) + (g.reach - lens) * b * b * (3 - 2 * b);
+      const soft = r * .72;
+      mask(img[k], g.at.map(p => `radial-gradient(circle at ${p[0]}px ${p[1]}px,#000 ${soft}px,transparent ${r + 1}px)`).join(","));
+      if (t < 1) raf = requestAnimationFrame(draw); else mask(img[k], "none");
+    };
+    draw(t0); stack(k, from);
+    raf = requestAnimationFrame(draw);
+  }
+  function stop() { clearTimeout(timer); touring = false; go.textContent = "לראות יום שלם"; }
+  function tour(list) { // one pass through the day, then it rests
+    touring = true; go.textContent = "עצירה";
+    const next = () => { if (!list.length) return stop(); pick(list.shift()); timer = setTimeout(next, 4200); };
+    timer = setTimeout(next, 900);
+  }
+  function wear() { // she puts them on, then the day passes
+    stop(); film.currentTime = 0; film.classList.remove("off");
+    cancelAnimationFrame(raf); keys.forEach(x => mask(img[x], "none")); cur = "rose"; stack("rose");
+    btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.k === "rose")); say.textContent = SAY.rose;
+    touring = true; go.textContent = "עצירה";
+    let tries = 0;
+    const play = () => film.play().catch(() => { // a jump straight here can cancel the first try
+      if (!touring || film.classList.contains("off")) return;
+      if (tries++ < 6) setTimeout(play, 250); else { film.classList.add("off"); stop(); }
+    });
+    play();
+  }
+  film.addEventListener("ended", () => { film.classList.add("off"); if (touring) tour(["honey", "sage", "dusk"]); });
+  film.addEventListener("error", () => film.classList.add("off"));
+  btns.forEach(b => b.addEventListener("click", () => { stop(); pick(b.dataset.k); if (window.gtag) gtag("event", "fashion_light", { choice: b.dataset.k }); }));
+  go.addEventListener("click", () => { if (touring) { stop(); film.pause(); film.classList.add("off"); } else if (still) { film.classList.add("off"); tour(keys.filter(k => k !== cur)); } else wear(); });
+  if (still) film.classList.add("off");
+  new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); if (!still) { film.src = M + "wear.mp4"; film.preload = "auto"; } keys.forEach(load); }, { rootMargin: "700px" }).observe(stage);
+  if (!still) new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); if (cur === "rose" && !film.classList.contains("off")) wear(); }, { threshold: .55 }).observe(stage);
+})();
+/* light:end */
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(){ if(window.gtag) gtag('event','fashion_wing_cta',{place:a.dataset.cta}); });
   });
