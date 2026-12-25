@@ -8,4 +8,4 @@
 - `src/assets/cards/` are frames from the world films and reels, or built from site images.
 
 ## carousel/
-`python3 carousel/src/prep.py <repo root>` enlarges the world photos, `node carousel/src/render.js` writes the slides (needs network for the fonts). Slides 04a and 04b are one photo split in two.
+`python3 carousel/src/prep.py <repo root>` enlarges the world photos, `node carousel/src/render.js` writes the slides (needs network for the fonts). Slides 04 and 05 are one photo split in two. Type: Heebo, times and world names in Cormorant Garamond. `carousel/src/hagit/point.png` is not committed: copy it from `2026-12-everyone-sees/oreva-24-cover/src/a/hagit-point.png`.
