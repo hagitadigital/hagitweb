@@ -1,0 +1,25 @@
+<!doctype html><html lang="he"><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;600&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}body{background:#111}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;color:#FFF9F1;direction:rtl}
+.s>img{position:absolute;top:0;height:1350px}
+.g{position:absolute;inset:0}
+.top{position:absolute;top:58px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:baseline;direction:ltr;text-shadow:0 1px 18px rgba(0,0,0,.45)}
+.h{font:500 62px "Frank Ruhl Libre";letter-spacing:.02em;font-feature-settings:"lnum","tnum"}
+.w{font:600 32px "Cormorant Garamond";letter-spacing:.12em}
+.t{position:absolute;right:64px;left:64px;bottom:132px;font-family:"Frank Ruhl Libre";text-wrap:balance;text-shadow:0 2px 26px rgba(0,0,0,.35)}
+.a{font-weight:500;font-size:62px;line-height:1.15;opacity:.94}.b{font-weight:700;font-size:86px;line-height:1.1;margin-top:8px}
+.hook .a{font-size:84px}.hook .b{font-size:108px}
+.l{position:absolute;left:0;right:0;bottom:78px;height:2px;background:#D98B63;opacity:.9}
+.d{position:absolute;bottom:65px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6C6A6,#C96F47 48%,#7E3B22);box-shadow:0 0 26px rgba(240,160,110,.7)}
+.n{position:absolute;bottom:26px;left:64px;right:64px;font:400 25px Heebo;opacity:.85;display:flex;justify-content:space-between}
+.c{display:inline-block;margin-top:34px;background:#A3112E;border-radius:60px;padding:19px 44px;font:600 38px Heebo;text-shadow:none}
+.m{font:400 31px Heebo;margin-top:18px}
+</style><body><script>
+const G=(c,s)=>`linear-gradient(to bottom,rgba(${c},.5) 0,rgba(${c},0) 17%,rgba(${c},0) ${s}%,rgba(${c},.9) 100%)`;
+const S=[
+{id:'01',img:'velune-door',g:G('16,26,40',46),cls:'hook',a:'כולם ראו השנה מוצרים.',b:'אני ראיתי עיר שלמה.',w:' ',h:'2026',x:0,n:1},
+{id:'04a',img:'chasen-table',g:G('40,22,8',50),a:'',b:'כולם רואים מאצ׳ה.',w:'CHASEN°',h:'10:30',x:.21},
+{id:'04b',img:'chasen-table',off:-1080,g:G('40,22,8',46),a:'',b:'אני רואה שולחן שלא ממהרים לקום ממנו.',w:' ',h:'',x:.25},
+{id:'10',img:'window',g:G('5,8,16',34),a:'העיר הזאת עוד לא קיימת.',b:'החנות הראשונה בה יכולה להיות שלך.',w:'',h:'23:59',x:1,c:1}];
+document.body.innerHTML=S.map(s=>`<div class="s ${s.cls||''}" id="s${s.id}"><img src="img/${s.img}.jpg" style="left:${s.off||0}px"><div class="g" style="background:${s.g}"></div><div class="top"><span class="h">${s.h}</span><span class="w">${s.w||'Brand Worlds Studio'}</span></div><div class="t">${s.a?`<div class="a">${s.a}</div>`:''}<div class="b">${s.b}</div>${s.c?'<div class="c">כתבי ״עולם״ בתגובות</div><div class="m">ואשלח לך את ספר המותג המקוצר</div>':''}</div><div class="l"></div><div class="d" style="left:${64+952*s.x}px"></div>${s.n||s.c?`<div class="n"><span>עולמות קונספט של <span dir="ltr">Brand Worlds Studio</span></span><span dir="ltr">hagitantebi.co.il</span></div>`:''}</div>`).join('');
+</script>

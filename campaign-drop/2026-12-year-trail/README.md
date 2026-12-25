@@ -6,3 +6,6 @@
 - `src/assets/hagit/10.png` (ski cut-out) is not committed. Copy it from `2026-12-meet-hagit/src/cut/`.
 - `src/prep/` holds the cut-out scripts (isnet-general-use) and the script that empties the first MIEL plate.
 - `src/assets/cards/` are frames from the world films and reels, or built from site images.
+
+## carousel/
+`python3 carousel/src/prep.py <repo root>` enlarges the world photos, `node carousel/src/render.js` writes the slides (needs network for the fonts). Slides 04a and 04b are one photo split in two.

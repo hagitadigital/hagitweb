@@ -1,0 +1,4 @@
+// node render.js · every slide in slides.html to ../out/slide-<id>.jpg, 1080x1350
+const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1350}});
+await p.goto('file://'+path.join(__dirname,'slides.html'));await p.evaluate(async()=>{await Promise.all(['400 60px "Frank Ruhl Libre"','500 60px "Frank Ruhl Libre"','700 60px "Frank Ruhl Libre"','600 30px "Cormorant Garamond"','400 30px Heebo','600 30px Heebo'].map(f=>document.fonts.load(f,'אבA')));const n=[...document.fonts].filter(f=>f.status==='loaded').length;if(!n)throw Error('studio fonts did not load');await Promise.all([...document.images].map(i=>i.decode()))});
+for(const e of await p.$$('.s')){const id=(await e.getAttribute('id')).slice(1);await e.screenshot({path:path.join(__dirname,'../out/slide-'+id+'.jpg'),type:'jpeg',quality:93})}await b.close()})()
