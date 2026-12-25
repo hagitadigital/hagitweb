@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Frank+Ruhl+Libre:wght@400;500;600&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF8F3;--deep:#4F372C;--choc-text:#7A6349;--gutter:28px;--font-display:'Cormorant Garamond',serif;--font-he-display:'Frank Ruhl Libre',serif;--font-body:'Heebo',sans-serif}
+*,*::before,*::after{box-sizing:border-box;transition:none!important}
+body{margin:0;width:540px;height:960px;overflow:hidden;position:relative;background:var(--cream);font-family:var(--font-body)}p,h2{margin:0}
+/* cherry:css:start · ONE IDEA FOR DESSERTS: everything is ready, only the cherry is late */
+.cherry{padding-block:0;position:relative;--ink:#4A0D1D;--em:#A3122F;color:var(--ink)}
+.cherry-run{position:relative;height:440vh}
+.cherry-stage{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 36% 42%,#FBEBC0,#F0CF86)}
+.cherry-stage::before{content:"";position:absolute;inset:auto 0 0;height:15%;background:linear-gradient(#E3B968,#EBC87C);-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+.cherry-stage img{display:block;max-width:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.cherry-col{position:absolute;z-index:3;inset-inline-start:max(var(--gutter),calc(50% - 560px));top:50%;transform:translateY(-54%);width:min(42vw,520px)}
+.cherry-col .eyebrow{color:var(--ink)}
+.cherry-col h2{font-size:clamp(42px,5.2vw,78px);line-height:1.08;margin:0 0 18px;color:var(--ink)}
+.cherry-col h2>span{display:block;white-space:nowrap}
+.cherry-col h2 i{font-style:normal;display:inline-block;white-space:pre}
+.cherry-col h2 .b{color:var(--em)}
+.cherry-say{font-size:clamp(21px,1.8vw,26px);font-weight:500;min-height:1.6em;margin:0 0 62px}
+.cherry-go{position:relative;display:inline-grid;transform-origin:50% 50%}
+.cherry-go>*{grid-area:1/1;font:600 18px/1.2 var(--font-body);min-height:56px;padding:0 30px;border-radius:999px;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:opacity .3s,background .25s;touch-action:manipulation}
+.cherry-go button{background:#FFF8E6;color:var(--ink)}
+.cherry-go a{background:var(--em);color:#fff;opacity:0;visibility:hidden}
+.cherry-go a:hover{background:#7E0C23}
+.cherry.done .cherry-go a{opacity:1;visibility:visible}
+.cherry.done .cherry-go button{opacity:0;visibility:hidden}
+.cherry-go>*:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.cherry-l,.cherry-ball{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+.cherry-l img{width:100%;height:100%}
+.cherry-l[data-l=swirl]::before{content:"";position:absolute;left:1%;right:-5%;bottom:-3%;height:27%;border-radius:50%;background:radial-gradient(closest-side,rgba(112,30,48,.5),transparent)}
+.cherry-l[data-l=swirl] img{position:relative}
+.cherry-floor{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(92,48,10,.42),transparent);pointer-events:none}
+.cherry-ball{z-index:6;pointer-events:auto;cursor:grab;touch-action:pan-y}
+.cherry.ready .cherry-ball{touch-action:none}
+.cherry-ball.held{cursor:grabbing}
+.cherry-ball::before{content:"";position:absolute;inset:-22%}
+.cherry-ball .f{position:absolute;inset:0;width:100%;height:100%}
+.cherry-ball .s{position:absolute;left:46.5%;bottom:74%;height:128%;width:auto;transform-origin:23% 98.5%}
+.cherry-below{background:var(--cream);color:var(--deep);padding-bottom:clamp(48px,7vw,84px)}
+.cherry-lead{max-width:680px;font-size:20px;padding-top:clamp(36px,5vw,60px)}
+.cherry-use{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);padding-block:clamp(26px,3vw,40px) 14px}
+.cherry-use h3{font-size:23px;margin-bottom:4px}
+.cherry-use p{font-size:16.5px}
+.cherry-note{font-size:15px;color:var(--choc-text);margin-top:18px}
+.cherry-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:900px){
+  .cherry-stage{background:radial-gradient(ellipse 100% 60% at 50% 56%,#FBEBC0,#F0CF86)}
+  .cherry-col{inset-inline:var(--gutter);width:auto;top:74px;bottom:22px;transform:none;display:flex;flex-direction:column;align-items:flex-start}
+  .cherry-col .eyebrow{margin-bottom:8px}
+  .cherry-col h2{font-size:clamp(36px,10.6vw,60px);margin-bottom:8px}
+  .cherry-say{margin:0;font-size:20px}
+  .cherry-go{margin-top:auto;align-self:center}
+}
+@media (max-width:760px){.cherry-use{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cherry-run{height:auto}.cherry-stage{position:relative}}
+/* cherry:css:end */
+.cherry-run,.cherry-stage{height:960px;position:relative}
+.cherry-stage::before{height:27%}
+.cherry-col{top:138px;bottom:148px}.cherry-col .eyebrow{display:none}
+.cherry-col h2{font:500 65px/1.08 var(--font-he-display);margin-bottom:10px}
+.cherry-say{font-size:33px;font-weight:600;min-height:1.5em;line-height:1.5}
+.cherry-go>*{font-size:22px;min-height:62px;padding:0 34px}
+.over{position:absolute;inset-inline:0;z-index:9;text-align:center;font-family:var(--font-he-display);font-weight:500;color:#4A0D1D;opacity:0}
+.hook{top:128px;font-size:65px;line-height:1.05}.hook b,.end b{font-weight:500;color:#A3122F}
+.end{top:112px;font-size:60px;line-height:1.06}
+.sig{position:absolute;z-index:9;inset-inline:0;top:762px;text-align:center;color:#4A0D1D;opacity:0;font:500 17px/1.5 var(--font-body)}
+.sig .cta{display:inline-block;background:#A3122F;color:#fff;border-radius:99px;font:600 23px/1 var(--font-body);padding:18px 28px;margin-bottom:9px}
+.sig b{display:block;font:600 24px/1.2 var(--font-display);letter-spacing:.05em}
+.line{position:absolute;left:0;right:0;top:744px;height:1.5px;background:#B5603F;transform:scaleX(0);transform-origin:0 50%}
+.bw,.stb{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FBE3D6,#D98C6C 30%,#B5603F 66%,#7A3A22)}
+.bw{top:722px;left:0;opacity:0}
+#win{position:absolute;inset:0;width:540px;height:960px;transform-origin:0 0;overflow:hidden}
+.st{position:absolute;color:var(--deep);text-align:center;inset-inline:0}
+.st1{top:120px;font:600 33px/1 var(--font-display);letter-spacing:.03em}
+.st2{top:155px;font:500 17px/1 var(--font-body);color:#A45839}
+.stl{position:absolute;left:0;right:0;top:823px;height:1.5px;background:#C4765A}
+.stb{left:78px;top:801px}
+.cm{position:absolute;width:17px;height:17px;border:0 solid #C4765A}
+#cur{position:absolute;left:0;top:0;width:46px;z-index:12;opacity:0;filter:drop-shadow(0 4px 5px rgba(60,20,10,.35))}
+</style></head><body>
+<p class="st st1" dir="ltr">Brand Worlds Studio</p><p class="st st2">רעיון קריאטיבי · קינוחים</p>
+<i class="cm" style="left:42px;top:182px;border-width:1.5px 0 0 1.5px"></i><i class="cm" style="right:42px;top:182px;border-width:1.5px 1.5px 0 0"></i><i class="cm" style="left:42px;top:791px;border-width:0 0 1.5px 1.5px"></i><i class="cm" style="right:42px;top:791px;border-width:0 1.5px 1.5px 0"></i>
+<i class="stl"></i><i class="stb"></i>
+<div id="win">
+<!-- cherry:start · ONE IDEA FOR DESSERTS -->
+<section class="cherry" id="cherry" aria-labelledby="cherryTitle">
+  <div class="cherry-run" id="cherryRun">
+    <div class="cherry-stage" id="cherryStage">
+      <i class="line" id="line"></i><i class="bw" id="bw"></i><span class="cherry-floor" data-l="floor"></span>
+      <div class="cherry-l" data-l="stand"><img src="../../../images/desserts-wing/cherry/stand.webp" alt=""></div>
+      <div class="cherry-l" data-l="s1"><img src="../../../images/desserts-wing/cherry/sponge.webp" alt=""></div>
+      <div class="cherry-l" data-l="c1"><img src="../../../images/desserts-wing/cherry/cream.webp" alt=""></div>
+      <div class="cherry-l" data-l="s2"><img src="../../../images/desserts-wing/cherry/sponge.webp" alt=""></div>
+      <div class="cherry-l" data-l="b1"><img src="../../../images/desserts-wing/cherry/berry.webp" alt=""></div>
+      <div class="cherry-l" data-l="s3"><img src="../../../images/desserts-wing/cherry/sponge.webp" alt=""></div>
+      <div class="cherry-l" data-l="shell"><img src="../../../images/desserts-wing/cherry/shell.webp" alt=""></div>
+      <div class="cherry-l" data-l="swirl"><img src="../../../images/desserts-wing/cherry/swirl.webp" alt=""></div>
+      <div class="cherry-ball" id="cherryBall"><img class="f" src="../../../images/desserts-wing/cherry/cherry.webp" alt="" draggable="false"><img class="s" src="../../../images/desserts-wing/cherry/stem.webp" alt="" draggable="false"></div>
+      <div class="cherry-l" data-l="lip" style="z-index:7"><img src="../../../images/desserts-wing/cherry/swirl.webp" alt=""></div>
+      <div class="cherry-col">
+        <p class="eyebrow">רעיון קריאטיבי · קינוחים</p>
+        <h2 id="cherryTitle" aria-label="כל העוגות יפות. לאחת יש אופי."><span class="a" aria-hidden="true">כל העוגות יפות.</span><span class="b" aria-hidden="true">לאחת יש אופי.</span></h2>
+        <p class="cherry-say" id="cherrySay" aria-live="polite">הכול מוכן. כמעט.</p>
+        <div class="cherry-go" id="cherryGo">
+          <button type="button">לקרוא לדובדבן</button>
+          <a href="https://wa.me/972528351676?text=%D7%94%D7%99%D7%99%20%D7%97%D7%92%D7%99%D7%AA%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%90%D7%92%D7%A3%20%D7%94%D7%A7%D7%99%D7%A0%D7%95%D7%97%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%A4%D7%A2%D7%A8%20%D7%94%D7%9E%D7%95%D7%AA%D7%92" target="_blank" rel="noopener" data-cta="cherry">רוצה דובדבן כזה למותג שלי</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="over hook" id="hook">הכול מוכן.<br><b>רק הדובדבן מאחר.</b></p>
+<p class="over end" id="end">מה <b>הדובדבן</b><br>של המותג שלך?</p>
+<div class="sig" id="sig"><span class="cta">אבחון פער המותג · 30 דק׳ · בלי עלות</span><b dir="ltr">Brand Worlds Studio</b><span dir="ltr">hagitantebi.co.il</span></div>
+<svg id="cur" viewBox="0 0 24 30"><path d="M2 2v21l5.4-5 3.5 8.2 4-1.7-3.5-8H19z" fill="#17131C" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>
+</div>
+<script>
+/* cherry:js:start · scroll builds the cake, the cherry has its own plans */
+(function(){
+  var root=document.getElementById('cherry'); if(!root) return;
+  var run=document.getElementById('cherryRun'), stage=document.getElementById('cherryStage'), ball=document.getElementById('cherryBall');
+  var say=document.getElementById('cherrySay'), go=document.getElementById('cherryGo'), call=go.querySelector('button'), link=go.querySelector('a');
+  var stem=ball.querySelector('.s'), h2=document.getElementById('cherryTitle');
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var L={}; stage.querySelectorAll('[data-l]').forEach(function(e){ L[e.dataset.l]={el:e,name:e.dataset.l,x:0,y:0,w:0,h:0,k:0,v:0,sq:0,sv:0,show:0}; });
+  // letters of the first line, so that the cherry can press them
+  var chars=[]; h2.querySelectorAll('span').forEach(function(s,li){
+    var t=s.textContent; s.textContent='';
+    Array.prototype.forEach.call(t,function(c){ var i=document.createElement('i'); i.textContent=c; s.appendChild(i); if(!li) chars.push({el:i,x:0,y:0,v:0}); });
+  });
+  var SAY=['הכול מוכן. כמעט.','לא עכשיו.','הוא בדרך.','עוד רגע.','נו, זרקי אותו.'];
+  var FROM={stand:0,floor:0,s1:0,c1:1,s2:1,b1:1,s3:1,shell:2,swirl:3}, DELAY={s1:.1,c1:0,s2:.16,b1:.32,s3:.48,shell:0,swirl:.05};
+  var W=0,H=0,D=0,G=0,A={}, phone=false;
+  var st=-1, t0=0, now=0, q=[], seg=null, at='peek', landed=false, held=false, once=false;
+  var c={x:0,y:0,r:0,sq:0,sv:0,sa:0,sw:0,px:0,vx:0}, btn={a:0,v:0,y:0,yv:0};
+  function txt(s){ if(say.textContent!==s) say.textContent=s; }
+
+  function layout(){
+    W=stage.clientWidth; H=stage.clientHeight; phone=W<=900;
+    var o=stage.getBoundingClientRect(), keep=go.style.transform; go.style.transform='none';
+    chars.forEach(function(k){ k.el.style.transform='none'; });
+    var g=go.getBoundingClientRect(), sy=say.getBoundingClientRect(), C,cx,y0;
+    if(phone){ var top=sy.bottom-o.top, bot=g.top-o.top; C=Math.min(W*.6,(bot-top)/1.74); cx=W*.5; y0=bot-C*.44; }
+    else { C=Math.min(W*.31,(H-90)/2.02); cx=W*.31; y0=H-C*.62; }
+    D=C*(phone?.27:.25); G=C*9;
+    function put(n,w,ratio,x,bottom){ var l=L[n]; l.w=w; l.h=w*ratio; l.x=x-w/2; l.y=bottom-l.h; l.el.style.width=w+'px'; l.el.style.height=l.h+'px'; }
+    var sw=C*1.34; put('stand',sw,623/1100,cx,0); L.stand.y=y0-L.stand.h*.262;
+    put('floor',sw*.62,.2,cx,L.stand.y+L.stand.h+sw*.055);
+    var b=y0+C*.165; put('s1',C,.517,cx,b); b-=C*.165; put('c1',C*.99,.43,cx,b+C*.025); b-=C*.075; put('s2',C*.985,.517,cx,b); b-=C*.165; put('b1',C*.98,.42,cx,b+C*.03); b-=C*.06; put('s3',C*.975,.517,cx,b);
+    put('shell',C*1.03,769/820,cx,y0+C*.13);
+    var topY=L.shell.y+C*.11; put('swirl',C*.52,L_swr,cx,topY+C*.075); put('lip',C*.52,L_swr,cx,topY+C*.075);
+    ball.style.width=D+'px'; ball.style.height=D*.96+'px';
+    var ch=chars.map(function(k){ var r=k.el.getBoundingClientRect(); k.x=r.left+r.width/2-o.left; return r; }), f=ch[ch.length-1], hy=f.top-o.top+f.height*.24;
+    A={ peek:{x:W*.115,y:L.stand.y+L.stand.h+C*.03}, side:{x:cx-C*.62,y:b-C*.3}, floor:{x:cx-C*(phone?.62:.86),y:L.stand.y+L.stand.h+sw*.02},
+        h0:{x:chars[chars.length-1].x+D*.1,y:hy}, h1:{x:chars[Math.round(chars.length*.72)].x,y:hy}, h2:{x:chars[Math.round(chars.length*.52)].x,y:hy},
+        btn:{x:g.left-o.left+g.width*.2,y:g.top-o.top+2}, top:{x:L.swirl.x+L.swirl.w*.475,y:L.swirl.y+L.swirl.h*.3}, cake:{x:cx,y:L.swirl.y} };
+    go.style.transform=keep;
+    if(!seg&&!held){ c.x=A[at].x; c.y=A[at].y; c.px=c.x; }
+  }
+  var L_swr=645/720;
+
+  // ---- the cherry: a queue of hops, always from where it is now
+  function hop(to,h,d,spin,hit,wait){ return {to:to,h:h,d:d,spin:spin||0,hit:hit,wait:wait||0,t:0}; }
+  function play(list){ q=list; seg=null; next(); }
+  function next(){ seg=q.shift()||null; if(seg){ seg.fx=c.x; seg.fy=c.y; seg.fr=c.r; } }
+  function bump(l,v){ l.sv+=v; }
+  function press(){ var n=0; chars.forEach(function(k){ var d=Math.abs(k.x-c.x); if(d<D*1.1) k.v+=340*(1-d/(D*1.1)); }); }
+  function plan(s,prev){
+    var C=L.shell.w;
+    if(s===0) return play([hop('peek',C*.3,.7,-1)]);
+    if(s===1) return play([hop('side',C*.75,.75,1,function(){ ['s3','b1','s2'].forEach(function(n){ bump(L[n],-1.6); }); },.62),hop('floor',C*.16,.72,-2),hop('floor',C*.12,.34,0)]);
+    if(s===2) return play([hop('h0',C*.5,.8,1,press,.25),hop('h1',D*.8,.36,0,press),hop('h2',D*.75,.36,0,press),hop('h1',D*.7,.36,0,press,.12),hop('h0',D*.6,.36,0,press)]);
+    play([hop('btn',D*1.3,.62,prev===4?0:1,function(){ btn.v-=150; btn.yv+=190; },s===3?.35:0),hop('btn',D*.35,.3,0,function(){ btn.v-=50; btn.yv+=60; })]);
+  }
+  function land(how){
+    if(landed||st<4) return; once=true; q=[]; held=false; ball.classList.remove('held');
+    var up=Math.max(L.shell.w*.34,(c.y-A.top.y)*.12);
+    play([hop('top',up,how==='throw'?.8:.95,1,function(){
+      landed=true; bump(L.swirl,-3.4); bump(L.shell,-.9); c.sw+=16; root.classList.add('done'); txt('שווה לחכות.');
+      if(document.activeElement===call) link.focus({preventScroll:true});
+      if(window.gtag) gtag('event','desserts_cherry_land',{how:how});
+    })]);
+  }
+  function setStage(s){
+    if(s===st) return; var p=st; st=s; t0=now; root.classList.toggle('ready',s===4);
+    if(landed||root.classList.contains('done')){ landed=false; root.classList.remove('done'); }
+    if(held){ held=false; ball.classList.remove('held'); }
+    txt(SAY[s]); if(p===-1&&s===0){ at='peek'; c.x=A.peek.x-D*1.4; c.y=A.peek.y; play([hop('peek',D*.4,.6,0,null,.7)]); return; }
+    if(s===4&&p===3&&(at==='btn'||q.length)) return; plan(s,p);
+  }
+
+  function spring(o,k,v,to,s,d,dt){ o[v]+=((to-o[k])*s-o[v]*d)*dt; o[k]+=o[v]*dt; }
+  function step(dt){
+    now+=dt; var n,l;
+    for(n in FROM){ l=L[n]; var on=st>=FROM[n]&&(now-t0>(DELAY[n]||0)||l.k>.5);
+      if(n==='stand'||n==='floor'){ l.k=1; l.show=1; continue; }
+      // fall under gravity, leave by lifting
+      if(on){ if(l.k<1){ l.v+=7.5*dt; l.k+=l.v*dt; l.show=Math.min(1,l.show+dt*9); if(l.k>=1){ l.k=1; l.sv-=Math.min(3,l.v); l.v=0; if(n==='shell') L.stand.sv-=.5; } } }
+      else { l.v=0; l.k=Math.max(0,l.k-dt*3.2); l.show=Math.min(l.show,l.k*1.6); }
+      spring(l,'sq','sv',0,260,15,dt);
+    }
+    spring(L.stand,'sq','sv',0,260,18,dt);
+    if(seg){
+      if(seg.wait>0){ seg.wait-=dt; c.sq+=((seg.wait<.16?-.13:0)-c.sq)*Math.min(1,dt*16); }
+      else { seg.t+=dt; var p=Math.min(1,seg.t/seg.d), T=A[seg.to], ax=seg.fx+(T.x-seg.fx)*p, top=Math.min(seg.fy,T.y)-seg.h, a=Math.sqrt(Math.max(1,seg.fy-top)), b=Math.sqrt(Math.max(1,T.y-top)), m=a/(a+b), y=(p-m)/(p<m?m:1-m);
+        c.x=ax; c.y=top+y*y*(p<m?seg.fy-top:T.y-top); c.r=seg.fr*(1-p)+seg.spin*360*(p*p*(3-2*p));
+        if(p>=1){ at=seg.to; c.r=0; c.sv-=2.6; c.sw+=(T.x-seg.fx)>0?5:-5; if(seg.hit) seg.hit(); next(); } }
+    } else if(!held){ c.x=A[at].x; c.y=A[at].y+(at==='btn'?btn.y:0); }
+    spring(c,'sq','sv',0,300,14,dt);
+    var vx=(c.x-c.px)/dt; c.px=c.x; c.sw+=Math.max(-14,Math.min(14,-(vx-c.vx)*.012)); c.vx=vx;
+    c.sw+=((-4+Math.sin(now*1.7)*3.2-c.sa*1)*.9-c.sw*.055)*dt*60*.06*6; c.sa+=c.sw*dt*7; if(c.sa>48) c.sa=48; if(c.sa<-48) c.sa=-48;
+    spring(btn,'a','v',at==='btn'&&!seg&&!held?3.2:0,190,10,dt); spring(btn,'y','yv',0,240,13,dt);
+    chars.forEach(function(k){ var w=(!seg&&!held&&/^h/.test(at))?Math.max(0,1-Math.abs(k.x-c.x)/(D*.9))*D*.12:0; spring(k,'y','v',w,240,13,dt); });
+    if(st===4&&!landed&&!seg&&!held&&now-t0>(once?2.2:5)) land('auto');
+  }
+  function draw(){
+    for(var n in L){ l=L[n]; if(n==='lip') continue; var inside=/^(s\d|c1|b1)$/.test(n)&&L.shell.k>=1;
+      l.el.style.opacity=inside?0:l.show; var s=l.sq*.35, off=(1-l.k)*(H*.75);
+      l.el.style.transform='translate('+l.x+'px,'+(l.y-off)+'px) scale('+(1-s*.5)+','+(1+s)+')'; l.el.style.transformOrigin='50% 100%'; }
+    var l=L.swirl; L.lip.el.style.opacity=(landed||(seg&&seg.to==='top'&&seg.t/seg.d>.8))?1:0; L.lip.el.style.transform=l.el.style.transform; L.lip.el.style.transformOrigin='50% 100%';
+    var drop=landed?-l.sq*.35*l.h*.7:0;
+    ball.style.transform='translate('+(c.x-D/2)+'px,'+(c.y-D*.96+drop)+'px) rotate('+c.r+'deg) scale('+(1-c.sq*.4)+','+(1+c.sq*.5)+')'; ball.style.transformOrigin=(seg&&seg.wait<=0)?'50% 50%':'50% 100%';
+    stem.style.transform='rotate('+c.sa+'deg)';
+    go.style.transform='translateY('+btn.y+'px) rotate('+(-btn.a)+'deg)';
+    chars.forEach(function(k){ k.el.style.transform=Math.abs(k.y)>.1?'translateY('+k.y+'px)':''; });
+  }
+
+  // ---- hand
+  var tr=[], ox=0, oy=0;
+  function pos(e){ var r=stage.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top,t:e.timeStamp}; }
+  ball.addEventListener('pointerdown',function(e){
+    if(landed){ c.sw+=12; bump(L.swirl,-1.2); return; }
+    if(st<4){ if(!seg) play([hop(at,D*.7,.42,0)]); return; }
+    if(seg&&seg.to==='top') return;
+    e.preventDefault(); var p=pos(e); held=true; q=[]; seg=null; c.r=0; ox=c.x-p.x; oy=c.y-p.y; tr=[p]; ball.classList.add('held'); try{ ball.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  ball.addEventListener('pointermove',function(e){ if(!held) return; var p=pos(e); c.x=p.x+ox; c.y=p.y+oy; tr.push(p); if(tr.length>6) tr.shift(); });
+  function up(){ if(!held) return; held=false; ball.classList.remove('held');
+    var a=tr[0], b=tr[tr.length-1], dt=Math.max(16,b.t-a.t), vx=(b.x-a.x)/dt, vy=(b.y-a.y)/dt, dx=A.top.x-c.x, dy=A.top.y-c.y, near=Math.hypot(dx,dy);
+    if(near<L.shell.w*.42||tr.length<3||(Math.hypot(vx,vy)>.25&&(vx*dx+vy*dy)/(Math.hypot(vx,vy)*near)>.35)) return land('throw');
+    t0=now; txt('כמעט. עוד פעם.'); play([hop('floor',D*.6,.6,1),hop('btn',L.shell.w*.5,.8,1,function(){ btn.v-=120; btn.yv+=150; },.3)]);
+  }
+  ball.addEventListener('pointerup',up); ball.addEventListener('pointercancel',up);
+  call.addEventListener('click',function(){ if(st<4){ if(!seg) play([hop(at,D*.8,.45,0)]); } else if(!landed&&!(seg&&seg.to==='top')) land('call'); });
+
+  function scroll(){ var r=run.getBoundingClientRect(), len=Math.max(1,run.offsetHeight-stage.offsetHeight), p=-r.top/len;
+    if(r.top<innerHeight*.45) setStage(p<.14?0:p<.36?1:p<.58?2:p<.78?3:4);
+    if(p>.985&&st===4&&!landed&&!held&&!(seg&&seg.to==='top')) land('scroll'); }
+  root.cherry={L:L,c:c,layout:layout,peek:function(){at="peek";seg=null;q=[];c.x=A.peek.x;c.y=A.peek.y;c.px=c.x;st=3;for(var n in FROM){L[n].k=1;L[n].show=1;}},hopAt:function(h,d){play([hop(at,h,d,0)]);},grab:function(x,y){held=true;q=[];seg=null;c.r=0;c.x=x;c.y=y;},step:step,draw:draw,setStage:setStage,land:land,state:function(){ return {st:st,at:at,landed:landed,x:c.x,y:c.y,D:D,A:A,seg:!!seg}; },manual:false};
+  L.lip.el.firstElementChild.style.clipPath='polygon(18% 22%,34% 20.5%,42% 22%,50% 22.5%,56% 20%,62% 15%,80% 20%,80% 100%,18% 100%)';
+})();
+</script>
+<script>
+/* the timeline, in seconds */
+var CUTS=[[1.95,0],[2.5,1],[5,2],[7.9,3],[9.9,4]], GRAB=10.45, THROW=11.0, END=12.75, frame=-1;
+var C=document.getElementById('cherry').cherry, $=function(i){return document.getElementById(i)}, col=document.querySelector('.cherry-col'), go=$('cherryGo');
+function e(t,a,b){t=(t-a)/(b-a);t=t<0?0:t>1?1:t;return t*t*(3-2*t)}
+document.fonts.ready.then(function(){ C.layout(); C.peek(); for(var i=0;i<60;i++) C.step(1/120); window.ready=true; });
+var from=null, last=[0,0];
+function hand(t){ // the cursor comes in, takes the cherry off the button and throws it
+  var s=C.state(), b=s.A.btn, y=b.y-s.D*.45, u=e(t,9.6,GRAB-.1);
+  if(t<GRAB) return last=[640+(b.x-640)*u,900+(y-900)*u];
+  if(t<THROW+.001){ var k=(t-GRAB)/(THROW-GRAB), p=k<.5?-.22*e(k,0,.5):-.22+1.22*Math.pow((k-.5)/.5,1.6); return last=[b.x+p*70-(k<.5?14*e(k,0,.5):14*(1-(k-.5)*2)),y+(k<.5?10*e(k,0,.5):10-150*Math.pow((k-.5)/.5,1.6))]; }
+  var o=e(t,THROW,THROW+.7); return [last[0]+o*150,last[1]+o*70];
+}
+function advance(to,render){
+  while(frame<to){ frame++; var t=frame/30;
+    CUTS.forEach(function(c){ if(frame===Math.round(c[0]*30)) C.setStage(c[1]); });
+    if(frame===24) C.hopAt(34,.4);
+    var h=hand(t), D=C.state().D;
+    if(t>=GRAB&&frame<Math.round(THROW*30)) C.grab(h[0],h[1]+D*.45);
+    if(frame===Math.round(THROW*30)) C.land('throw');
+    if(frame) for(var i=0;i<4;i++) C.step(1/120);
+  }
+  var t=frame/30, h=hand(t); if(render) C.draw();
+  $('hook').style.opacity=1-e(t,1.8,2.02);
+  col.style.opacity=e(t,2.05,2.35)*(1-e(t,END-.1,END+.2));
+  var q=e(t,END+.2,END+.6); $('end').style.opacity=q; $('end').style.transform='translateY('+(1-q)*14+'px)'; $('sig').style.opacity=q; $('sig').style.transform='translateY('+(1-q)*14+'px)';
+  var b=e(t,END,END+1); $('line').style.transform='scaleX('+b+')'; $('bw').style.opacity=b>0?1:0; $('bw').style.transform='translateX('+(-40+b*110)+'px)';
+  var w=1-e(t,1,1.85), W=$('win');
+  W.style.transform=w>0?'translate('+54*w+'px,'+118*w+'px) scale('+(1-.2*w)+')':'none'; W.style.clipPath='inset('+90*w+'px 0 '+130*w+'px 0)';
+  var K=$('cur'), dn=t>=GRAB-.05&&t<THROW; K.style.opacity=e(t,9.6,9.75)*(1-e(t,THROW+.4,THROW+.7)); K.style.transform='translate('+(h[0]-4)+'px,'+(h[1]-4)+'px) scale('+(dn?.86:1)+')';
+}
+</script></body></html>
