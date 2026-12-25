@@ -371,7 +371,7 @@ footer a{text-decoration:none}
 .light[data-k=night]{--ink:#DDE6F8;--em:#A9C2F5;--bg:#0b1020}
 .light-stage{position:relative;min-height:clamp(640px,94vh,940px);display:flex;align-items:center}
 .light-scene{position:absolute;inset:0;overflow:hidden;background:#1b110c url(/images/home-wing/light/still.webp) 34% 50%/cover}
-.light-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.light-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
 .light-lamp{position:absolute;left:0;top:0;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:50% 50% 12px 12px}
 .light-lamp.held{cursor:grabbing}
 .light-col{position:relative;z-index:2;top:-5.5vh;width:min(31vw,440px);margin-inline-start:max(var(--gutter),calc(50vw - 620px))}
@@ -888,7 +888,8 @@ footer a{text-decoration:none}
           close:{i:3,x:-285,y:322,wx:18,lamp:[2.35,.98,.31],amb:[.040,.019,.016],say:'להתקרב'},
           night:{i:4,wx:0,amb:[.013,.021,.044],say:'לנוח'} }, SPOTS=['breathe','host','close'];
   var gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:!!window.LIGHT_KEEP});
-  if(!gl){ cv.style.display=hand.style.display='none'; pick.style.display='none'; return; }
+  var dead=false; function fail(){ dead=true; live=false; cv.style.display=hand.style.display=pick.style.display='none'; root.dataset.k='host'; } // the lit room stays as a photo
+  if(!gl) return fail();
   var FS=`precision highp float;
 uniform sampler2D tRoom,tObj,tNrm,tSh,tLamp; uniform vec2 uO; uniform float uS,uH,uCx,uM,uI,uWx,uRot,uOn,uMoon,uPull,uSwing,uT,uWs; uniform vec2 uL; uniform float uAx; uniform vec3 uLamp,uAmb;
 float sdf(float i,vec2 c){ c.y=clamp(c.y,.012,.988); if(c.x<0.||c.x>1.) return -64.; return (.5-texture2D(tSh,vec2(c.x,(i+c.y)/5.)).r)*128.; }
@@ -962,11 +963,11 @@ void main(){
 }`;
   function sh(t,s){ var o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.error('light',gl.getShaderInfoLog(o)); return o; }
   var P=gl.createProgram(); gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(P);
-  if(!gl.getProgramParameter(P,gl.LINK_STATUS)){ cv.style.display=hand.style.display=pick.style.display='none'; return; }
+  if(!gl.getProgramParameter(P,gl.LINK_STATUS))return fail();
   gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); var a=gl.getAttribLocation(P,'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   var U={}; function u(n){ return U[n]||(U[n]=gl.getUniformLocation(P,n)); }
 
-  var W,H,s,ox,oy,cx,phone,ws,res=1, ready=false;
+  var live,W,H,s,ox,oy,cx,phone,ws,res=1, ready=false;
   function layout(){
     W=scene.clientWidth; H=scene.clientHeight; phone=innerWidth<=900; var dpr=Math.min(devicePixelRatio||1,1.6)*res, m=Math.min(1,1900/(W*dpr)); dpr*=m;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); s=Math.max(W/2000,H/1125); if(phone) s=Math.max(s,Math.min(W/900,H/900));
@@ -1016,13 +1017,13 @@ void main(){
   pick.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; touched=true; choose(b.dataset.k,'button'); if(still) settle(); });
   function settle(){ for(var i=0;i<900;i++) step(1/90); draw(); }
   // ---- textures
-  function tex(unit,name,src,fmt,done){ var im=new Image(); im.onload=function(){ gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D,0,fmt,fmt,gl.UNSIGNED_BYTE,im); [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(v){ gl.texParameteri(gl.TEXTURE_2D,v[0],v[1]); }); gl.uniform1i(u(name),unit); done(); }; im.src=BASE+src; }
-  var live=false, seen=false, last=0, slow=0;
+  function tex(unit,name,src,fmt,done){ var im=new Image(); im.onerror=fail; im.onload=function(){ if(dead) return; try{ gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D,0,fmt,fmt,gl.UNSIGNED_BYTE,im); [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(v){ gl.texParameteri(gl.TEXTURE_2D,v[0],v[1]); }); gl.uniform1i(u(name),unit); }catch(_){ return fail(); } done(); }; im.src=BASE+src; }
+  live=false; var seen=false, last=0, slow=0;
   function frame(t){ if(!live) return; if(!api.manual){ var raw=(t-last)/1000, dt=Math.min(.05,raw||.016); last=t; step(dt); draw();
       if(!touched&&!still){ tour+=dt; if(tour>6.4){ tour=0; choose({host:'close',close:'night',night:'breathe',breathe:'host'}[k]); } }
       if(raw>.034&&raw<.2) slow++; else slow=Math.max(0,slow-1); if(slow>24&&res>.5){ res*=.75; slow=0; layout(); } }
     requestAnimationFrame(frame); }
-  function start(){ ready=true; layout();
+  function start(){ ready=true; layout(); cv.style.opacity=1; cv.addEventListener('webglcontextlost',fail);
     if(still){ choose('host'); settle(); addEventListener('resize',function(){ layout(); draw(); }); return; }
     draw(); addEventListener('resize',function(){ layout(); draw(); });
     new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!live){ live=true; last=performance.now(); requestAnimationFrame(frame); if(!seen){ seen=true; setTimeout(function(){ if(!touched) choose('host'); },700); } } else if(!v) live=false; },{threshold:.15}).observe(scene); }
