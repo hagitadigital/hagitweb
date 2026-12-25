@@ -1,6 +1,6 @@
 // node render.js <workdir> [frames,comma]   · seeded simulation, so three browsers can each render a third
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
-const out=process.argv[2],only=process.argv[3]&&process.argv[3].split(',').map(Number),N=375,W=only?1:3;
+const out=process.argv[2],only=process.argv[3]&&process.argv[3].split(',').map(Number),N=450,W=only?1:3;
 fs.mkdirSync(out,{recursive:true});
 (async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});
 await Promise.all([...Array(W).keys()].map(async w=>{
