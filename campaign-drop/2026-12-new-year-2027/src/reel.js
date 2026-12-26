@@ -4,7 +4,7 @@ const eo=p=>1-Math.pow(1-p,3),eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,back=p=
 const off=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d')},O1=off(),O2=off();
 const svgp=document.createElementNS('http://www.w3.org/2000/svg','path');
 const mk=d=>{svgp.setAttribute('d',d);return{d,p:new Path2D(d),L:svgp.getTotalLength(),at:s=>{svgp.setAttribute('d',d);return svgp.getPointAtLength(s)}}};
-const COL={velune:{ink:'#fff',ac:'#A81E4B'},oreva:{ink:'#4A2E22',ac:'#B4683F'},rosee:{ink:'#7A3B4A',ac:'#B8734E'},unerased:{ink:'#3A2C30',ac:'#E08FA1',slv:'#FBF3E9'}};
+const COL={velune:{ink:'#fff',ac:'#A81E4B'},oreva:{ink:'#4A2E22',ac:'#B4683F'},rosee:{ink:'#3B2E33',ac:'#C9878E'},unerased:{ink:'#3A2C30',ac:'#E08FA1',slv:'#FBF3E9'}};
 const LOGO={},CLIP={},MISS=new Set(),SM=(()=>{const c=document.createElement('canvas');c.width=135;c.height=240;return c.getContext('2d')})();
 /* fr(clip, seconds) -> frame image (24fps source); missing frames are collected and awaited by frame() */
 function fr(n,s){const k=Math.max(1,Math.min(121,1+Math.round(s*24))),u=`clips/${n}/${String(k).padStart(3,'0')}.jpg`;if(CLIP[u]&&CLIP[u].ok)return CLIP[u];MISS.add(u);return null}
@@ -112,14 +112,15 @@ function SR(t){ // ROSEE: her flight lands on the clock, the line runs its rim, 
   if(s6<2.35)return;const kk=KF(RIM,s6),K={x:kk[1],y:kk[2],r:kk[3]},sw=eio(P(T,11.5,12.35))*6.283;
   // clock ring -> O
   const m=eio(P(t,12.75,13.3)),lb=g.L[1].bb,oq=linePos('rosee',1,F(1600,1415),900),oc={x:oq.x+(lb.x+lb.width/2)*oq.s,y:oq.y-(lb.y+lb.height/2)*oq.s,r:lb.width/2*oq.s*.92};
-  const x=mix(K.x,oc.x,m),y=mix(K.y,oc.y,m),r=mix(K.r,oc.r,m),a=1-P(t,13.2,13.4),off=1-P(t,13.95,14.4);
+  const x=mix(K.x,oc.x,m),y=mix(K.y,oc.y,m),r=mix(K.r,oc.r,m),a=1-P(t,13.3,13.6),off=1-P(t,13.95,14.4);
   if(a>0){X.save();X.globalAlpha=a;copper(X,()=>{X.beginPath();X.arc(x,y,r,Math.PI,Math.PI+sw+.001);X.stroke()},mix(12,9,m),0);const an=Math.PI+sw+eio(P(t,11.85,13))*6.283;ball(X,x+Math.cos(an)*r,y+Math.sin(an)*r,mix(46,8,m));X.restore()}
-  X.save();X.globalAlpha=P(t,13.2,13.35)*off;letter(X,'rosee',1,oq);X.restore();
+  // the ring fills up into the dew drop: horizon first, light last
+  if(t>13.15){const up=eio(P(t,13.15,13.6)),R1=oc.r*1.25;X.save();X.globalAlpha=off;X.beginPath();X.rect(oc.x-R1,oc.y+R1-2*R1*up,2*R1,2*R1*up);X.clip();X.shadowColor='rgba(255,240,240,.9)';X.shadowBlur=18;letter(X,'rosee',1,oq);X.restore()}
   // letters tick in on the five products
   const HR=[[540,455],null,[925,745],[762,F(1262,1210)],[318,F(1262,1210)]],hh=[0,0,1,2,3];
   for(let i=0;i<5;i++){if(i===1)continue;const l=g.L[i],s=250/g.cap,t0=11.5+hh[i]*.16,q0={x:HR[i][0]-(l.bb.x+l.bb.width/2)*s,y:HR[i][1]+125,s},f=eio(P(t,12.65+hh[i]*.06,13.25+hh[i]*.06)),p2=back(P(t,t0,t0+.28));if(t<t0)continue;
     const q=lerp(q0,linePos('rosee',i,F(1600,1415),900),f);X.save();X.globalAlpha=P(t,t0,t0+.1)*off;X.translate(HR[i][0],HR[i][1]);const k=mix(p2,1,f);X.scale(k,k);X.translate(-HR[i][0],-HR[i][1]);X.shadowColor='rgba(255,235,235,.9)';X.shadowBlur=22;letter(X,'rosee',i,q);X.restore()}
-  degree(X,'rosee',F(1600,1415),900,P(t,13.3,13.5)*off,COL.rosee.ink)}
+  degree(X,'rosee',F(1600,1415),900,P(t,13.45,13.65)*off,COL.rosee.ac)}
 const s13=T=>T<20.4?Math.max(0,.2+(T-19.1)*2.6):Math.min(5,3.58+(T-20.4)*.35);
 function S3(t){ // OREVA, the O is a portal
   const pt=eo(P(t,12.1,12.4))*(1-eio(P(t,13.75,14.4)));

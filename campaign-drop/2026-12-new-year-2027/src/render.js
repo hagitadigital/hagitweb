@@ -6,5 +6,6 @@ const srv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(q
  const shot=(p,t)=>p.evaluate(async t=>{await frame(t);return out45()||document.getElementById('c').toDataURL('image/jpeg',.94)},t).then(s=>Buffer.from(s.split(',')[1],'base64'));
  fs.mkdirSync(out,{recursive:true});
  if(mode==='stills'){const p=await mkp();for(const t of process.argv[3].split(','))fs.writeFileSync(`${out}/s_${(+t).toFixed(2).padStart(5,'0')}.jpg`,await shot(p,+t))}
+ else if(mode==='range'){const[a,z]=process.argv[3].split('-').map(Number),ps=await Promise.all([1,2].map(mkp));await Promise.all(ps.map(async(p,q)=>{for(let i=a+q;i<=z;i+=2)fs.writeFileSync(`${out}/f_${String(i).padStart(5,'0')}.jpg`,await shot(p,i/FPS))}))}
  else{const N=Math.round(DUR*FPS),ps=await Promise.all([1,2,3,4].map(mkp));const per=Math.ceil(N/4);await Promise.all(ps.map(async(p,q)=>{for(let i=q*per;i<Math.min(N,(q+1)*per);i++){fs.writeFileSync(`${out}/f_${String(i).padStart(5,'0')}.jpg`,await shot(p,i/FPS))}}))}
  await b.close();srv.close()});
