@@ -69,9 +69,13 @@ const M={
  zig:mk('M-80 420 C300 330 800 330 1160 430 C1190 640 700 620 -60 700 C-120 900 600 860 1140 960 C1180 1180 500 1140 -60 1230 C-100 1430 600 1400 1140 1490 C1180 1700 500 1690 -80 1740')
 };
 const SUB=[[2.15,3.85,'הקו הפך לרעיון'],[4.15,6.7,'והרעיון גדל לעולם מותג שלם'],[7.1,10.6,'עם לוגו, סיפור, שפה וצבעים משלו'],[11.65,12.9,'ואז נפתח עוד עולם'],[15.6,16.8,'מתוך טיפה אחת'],[18.5,19.35,'ועוד אחד'],[20.25,21.45,'מתוך מחק קטן'],[24.2,26.2,'לכל עולם נכנסתי פנימה'],[26.75,28.4,'עד שמצאתי את הקול שלו'],[28.85,31.35,'ואת הקול הזה נתתי לסוכן חכם'],[31.5,33.1,'שמדבר בשם המותג'],[34.75,36.1,'עכשיו 2027 בפתח'],[36.45,37.15,'עכשיו 2027 בפתח'],[37.8,40.05,'ועל השולחן שלי מחכה קו חדש']];
-function sub(t){for(const[a,b,s]of SUB)if(s&&t>=a-.05&&t<b+.15){const al=Math.min(P(t,a-.05,a+.15),1-P(t,b,b+.15));X.save();X.globalAlpha=al;X.font='500 50px Frank';X.direction='rtl';const w=X.measureText(s.replace('2027','0000')).width+64,onPaper=t>27.3&&!(t>33.75&&t<36.35);
-  if(!onPaper){X.fillStyle='rgba(30,18,14,.42)';X.beginPath();X.roundRect(W/2-w/2,1588,w,84,42);X.fill()}
-  X.restore();X.save();X.globalAlpha=al;X.direction='rtl';X.textAlign='center';X.font='500 50px Frank, Heebo';X.fillStyle=onPaper?'#4A2E22':'#fff';X.fillText(s,W/2,onPaper?1800:1647);X.restore()}}
+const F45=location.search.includes('45'),F=(a,b)=>F45?b:a,HO=F45?1350:1920;
+/* 4:5 camera: top edge of the 1350 window, [time, y] */
+const CAM=[[0,350],[2,350],[4.3,290],[5.4,240],[6.3,70],[6.9,70],[7.3,215],[8.9,215],[9.7,70],[11.2,70],[12,100],[14.2,100],[15.1,230],[15.7,200],[19.6,190],[20,330],[21.6,330],[23,250],[24.6,250],[25.1,110],[25.4,110],[26,200],[33.4,200],[34,300],[36.2,300],[37,367],[42.6,367],[43.6,245],[99,245]];
+const camY=T=>{let i=0;while(T>=CAM[i+1][0])i++;return mix(CAM[i][1],CAM[i+1][1],eio(P(T,CAM[i][0],CAM[i+1][0])))};
+function sub(t){const yc=F45?(t>36.6?1590:camY(t)+1285):1630;for(const[a,b,s]of SUB)if(s&&t>=a-.05&&t<b+.15){const al=Math.min(P(t,a-.05,a+.15),1-P(t,b,b+.15));X.save();X.globalAlpha=al;X.font='500 50px Frank';X.direction='rtl';const w=X.measureText(s.replace('2027','0000')).width+64,onPaper=t>27.3&&!(t>33.75&&t<36.35);
+  if(!onPaper){X.fillStyle='rgba(30,18,14,.42)';X.beginPath();X.roundRect(W/2-w/2,yc-42,w,84,42);X.fill()}
+  X.restore();X.save();X.globalAlpha=al;X.direction='rtl';X.textAlign='center';X.font='500 50px Frank, Heebo';X.fillStyle=onPaper?'#4A2E22':'#fff';X.fillText(s,W/2,onPaper&&!F45?1800:yc+17);X.restore()}}
 
 function S1(t){ // the line
   if(t<2.4)vid(X,'01-desk',t*1.9,{z:1+.02*t,fx:.9,fy:.3});if(t>1.95)vid(X,'02-sucked',Math.max(0,t-2.2)*.95,{z:1.045+.02*P(t,2,4.3),fx:.9,fy:.35,a:P(t,1.95,2.35)});
@@ -89,10 +93,10 @@ function Dive(T){
 function S2(t){ // VELUNE
   const T=t+.45,s6=.1+(T-10.75)*2.8;
   const big=eo(P(t,6.5,6.9))*(1-eio(P(t,8.6,9.3)));if(t<9)vid(X,'04-land',(t-5.95)*1.1,{blur:big});if(t>8.6&&T<10.9)vid(X,'05-seated',1.3+(t-8.6)*2.1,{a:P(t,8.6,9),blur:big});if(T>10.75)vid(X,'06-track',s6,{a:P(T,10.75,10.9)});veil(X,big*.28,'#123a66');if(T>10.75&&s6>2.6)return;X.save();if(T>10.75)X.translate(-1100*Math.pow(P(s6,1.7,2.55),1.5),0);
-  const col=eio(P(t,8.6,9.35)),wL=900,yL=1500;
+  const col=eio(P(t,8.6,9.35)),wL=F(900,740),yL=F(1500,1305);
   const rows=[2,2,2];
   if(t>6.3&&t<9)line(X,M.wave,eio(P(t,6.3,7.2)),{w:8,from:eio(P(t,7.3,8.3))});
-  for(let i=0;i<6;i++){const a=gridPos('velune',i,rows,620,470,350,440),b=linePos('velune',i,yL,wL),q=lerp(a,b,eio(P(t,8.55+i*.04,9.25+i*.04)));
+  for(let i=0;i<6;i++){const a=gridPos('velune',i,rows,F(620,600),F(470,410),350,440),b=linePos('velune',i,yL,wL),q=lerp(a,b,eio(P(t,8.55+i*.04,9.25+i*.04)));
     const p=eo(P(t,6.75+[0,.1,.2,0,.3,.4][i],7.45+[0,.1,.2,0,.3,.4][i]));if(p<=0)continue;
     X.save();X.shadowColor='rgba(10,40,80,.4)';X.shadowBlur=20;
     if(i===3){letter(X,'velune',i,q,{t,draw:t<7.6?p:null,lw:6,fillA:P(t,7.2,7.6),fill:eio(P(t,7.4,8.35)),cap:1-(t<7.9?0:back(P(t,7.9,8.3)))})}
@@ -107,21 +111,21 @@ function SR(t){ // ROSEE: her flight lands on the clock, the line runs its rim, 
   if(T<12.2)S2(T-.45);if(T>12.05&&t<12.3)vid(X,'07-clock',(T-12.05)*.9,{a:P(T,12.05,12.2)});if(t>12.05)vid(X,'08-notice',.9+(t-12.05)*2.25,{a:P(t,12.05,12.3)});if(T>14.15)vid(X,'09-follow3879',s9,{a:P(T,14.15,14.35)});
   if(s6<2.35)return;const kk=KF(RIM,s6),K={x:kk[1],y:kk[2],r:kk[3]},sw=eio(P(T,11.5,12.35))*6.283;
   // clock ring -> O
-  const m=eio(P(t,12.75,13.3)),lb=g.L[1].bb,oq=linePos('rosee',1,1600,900),oc={x:oq.x+(lb.x+lb.width/2)*oq.s,y:oq.y-(lb.y+lb.height/2)*oq.s,r:lb.width/2*oq.s*.92};
+  const m=eio(P(t,12.75,13.3)),lb=g.L[1].bb,oq=linePos('rosee',1,F(1600,1415),900),oc={x:oq.x+(lb.x+lb.width/2)*oq.s,y:oq.y-(lb.y+lb.height/2)*oq.s,r:lb.width/2*oq.s*.92};
   const x=mix(K.x,oc.x,m),y=mix(K.y,oc.y,m),r=mix(K.r,oc.r,m),a=1-P(t,13.2,13.4),off=1-P(t,13.95,14.4);
   if(a>0){X.save();X.globalAlpha=a;copper(X,()=>{X.beginPath();X.arc(x,y,r,Math.PI,Math.PI+sw+.001);X.stroke()},mix(12,9,m),0);const an=Math.PI+sw+eio(P(t,11.85,13))*6.283;ball(X,x+Math.cos(an)*r,y+Math.sin(an)*r,mix(46,8,m));X.restore()}
   X.save();X.globalAlpha=P(t,13.2,13.35)*off;letter(X,'rosee',1,oq);X.restore();
   // letters tick in on the five products
-  const HR=[[540,455],null,[925,745],[762,1262],[318,1262]],hh=[0,0,1,2,3];
+  const HR=[[540,455],null,[925,745],[762,F(1262,1210)],[318,F(1262,1210)]],hh=[0,0,1,2,3];
   for(let i=0;i<5;i++){if(i===1)continue;const l=g.L[i],s=250/g.cap,t0=11.5+hh[i]*.16,q0={x:HR[i][0]-(l.bb.x+l.bb.width/2)*s,y:HR[i][1]+125,s},f=eio(P(t,12.65+hh[i]*.06,13.25+hh[i]*.06)),p2=back(P(t,t0,t0+.28));if(t<t0)continue;
-    const q=lerp(q0,linePos('rosee',i,1600,900),f);X.save();X.globalAlpha=P(t,t0,t0+.1)*off;X.translate(HR[i][0],HR[i][1]);const k=mix(p2,1,f);X.scale(k,k);X.translate(-HR[i][0],-HR[i][1]);X.shadowColor='rgba(255,235,235,.9)';X.shadowBlur=22;letter(X,'rosee',i,q);X.restore()}
-  degree(X,'rosee',1600,900,P(t,13.3,13.5)*off,COL.rosee.ink)}
+    const q=lerp(q0,linePos('rosee',i,F(1600,1415),900),f);X.save();X.globalAlpha=P(t,t0,t0+.1)*off;X.translate(HR[i][0],HR[i][1]);const k=mix(p2,1,f);X.scale(k,k);X.translate(-HR[i][0],-HR[i][1]);X.shadowColor='rgba(255,235,235,.9)';X.shadowBlur=22;letter(X,'rosee',i,q);X.restore()}
+  degree(X,'rosee',F(1600,1415),900,P(t,13.3,13.5)*off,COL.rosee.ink)}
 const s13=T=>T<20.4?Math.max(0,.2+(T-19.1)*2.6):Math.min(5,3.58+(T-20.4)*.35);
 function S3(t){ // OREVA, the O is a portal
   const pt=eo(P(t,12.1,12.4))*(1-eio(P(t,13.75,14.4)));
   const T=t+3.5,ore=()=>{if(t<14.8)vid(X,'11-cleardrop',(t-11.75)*1.72);if(t>14.5&&t<15.8)vid(X,'12-serum',.4+(t-14.5)*3.3,{a:P(t,14.5,14.8)});if(t>15.6)vid(X,'13-follow3950',s13(T),{a:P(t,15.6,15.75)})};
   if(t<12.3)vid(X,'09-follow3879',.3+(T-14.2)*2.6);if(t>12){X.save();X.globalAlpha=P(t,12,12.3);ore();X.restore()}
-  const c={x:540,y:830},g=LOGO.oreva,b=g.L[0].bb,sB=880/b.width,big={x:c.x-(b.x+b.width/2)*sB,y:c.y+(b.y+b.height/2)*sB,s:sB},wL=900,yL=1500;
+  const c={x:540,y:830},g=LOGO.oreva,b=g.L[0].bb,sB=880/b.width,big={x:c.x-(b.x+b.width/2)*sB,y:c.y+(b.y+b.height/2)*sB,s:sB},wL=900,yL=F(1500,1370);
   const mv=eio(P(t,13.75,14.45)),q=lerp(big,linePos('oreva',0,yL,wL),mv),R=b.width/2*q.s*.86,cx=q.x+(b.x+b.width/2)*q.s,cy=q.y-(b.y+b.height/2)*q.s;
   if(pt>0){O1.clearRect(0,0,W,H);O1.fillStyle='#F6E6DA';O1.fillRect(0,0,W,H);vid(O1,'11-cleardrop',(t-11.75)*1.72,{blur:1});veil(O1,.55,'#F6E6DA');O1.save();O1.globalCompositeOperation='destination-out';O1.beginPath();const k=eo(P(t,12.9,13.5));O1.globalAlpha=1;O1.arc(cx,cy+30*q.s,R*k,0,7);O1.fill();O1.restore();X.save();X.globalAlpha=pt;X.drawImage(O1.canvas,0,0);X.restore()}
   X.save();X.globalAlpha=1-P(t,15.7,16.05);const s=eio(P(t,12.2,13.4));if(s>0){const a0=-.95,ang=a0-s*6.4;X.save();if(s<1){X.beginPath();X.moveTo(cx,cy);X.arc(cx,cy,1400,a0+.02,ang,true);X.closePath();X.clip()}
@@ -146,7 +150,7 @@ function S4(t){ // UNERASED, rub the paper away, world appears
   // crumbs
   if(e>0)for(let i=0;i<70;i++){const k=i/70;if(e<k)continue;const a=erAt(k),tk=17.35+1.6*(k<.5?Math.cbrt(k/4):1-Math.cbrt((1-k)*2)/2),dt=t-tk;if(dt<0||dt>1.4)continue;X.save();X.globalAlpha=1-dt/1.4;X.translate(a.x+((i*73)%160-80)*(1+dt),a.y+((i*37)%100-50)+500*dt*dt+30*dt);X.rotate(i+dt*4);X.fillStyle=i%3?'#E08FA1':'#c9737f';X.beginPath();X.roundRect(-9,-3.5,18+(i%4)*3,7,4);X.fill();X.restore()}
   // the D: draws itself, erases, then takes its place
-  const yL=1590,wL=930,home=g8(7),b=LOGO[n].L[7].bb,cen=q=>({x:q.x+(b.x+b.width/2)*q.s,y:q.y-(b.y+b.height/2)*q.s}),fin=linePos(n,7,yL,wL),hc=cen(home),fc=cen(fin);
+  const yL=F(1590,1480),wL=930,home=g8(7),b=LOGO[n].L[7].bb,cen=q=>({x:q.x+(b.x+b.width/2)*q.s,y:q.y-(b.y+b.height/2)*q.s}),fin=linePos(n,7,yL,wL),hc=cen(home),fc=cen(fin);
   const ap=back(P(t,16.85,17.15));if(t>16.85){let x,y,r=0,s;
     const go=eio(P(t,17.12,17.4));if(t<19){const k=erAt(e);x=mix(hc.x,k.x,go);y=mix(hc.y,k.y,go);r=go*(Math.sin(t*26)*.1-.3);s=home.s*(1-.1*go)}
     const f=eio(P(t,18.9,19.45));if(f>0||t>=19){const k=erAt(1);x=mix(k.x,fc.x,f);y=mix(k.y,fc.y,f);r=mix(-.3,0,f)-Math.sin(f*Math.PI)*1.2;s=mix(home.s*.9,fin.s,f)}
@@ -162,7 +166,7 @@ function S5(t){ // ring inside ring: through every world, no hard cuts
   if(k>0){const pr=C[k-1],r=Math.pow(eio(P(t,t0+k*st,t0+k*st+.44)),1.1)*1750;iris(W*pr[2],H*pr[3],r,()=>at(k),{w:20,b:54,ang:t*4})}
 }
 function S6(t){ // 2027
-  X.fillStyle='#F5EBDF';X.fillRect(0,0,W,H);const g=X.createRadialGradient(540,800,80,540,900,1200);g.addColorStop(0,'rgba(255,252,246,.95)');g.addColorStop(1,'rgba(236,214,196,.75)');X.fillStyle=g;X.fillRect(0,0,W,H);
+  X.fillStyle='#F5EBDF';X.fillRect(0,0,W,H);const g=X.createRadialGradient(540,800,80,540,900,1200);g.addColorStop(0,'rgba(255,252,246,.95)');g.addColorStop(1,'rgba(236,214,196,.75)');X.fillStyle=g;X.fillRect(0,0,W,H);if(F45&&t>=24.08){const z=mix(1,.92,eio(P(t,24.1,24.9)))/1;X.translate(540,1042);X.scale(z,z);X.translate(-540,-1042)}
   const w=1;if(w<1){X.save();X.fillStyle='#DE93A4';X.beginPath();X.rect(0,0,W,H);X.moveTo(540+1200*w,900);X.arc(540,900,1200*w,0,Math.PI*2,true);X.fill('evenodd');X.restore()}
   const end=eio(P(t,30.35,31.1));X.save();X.translate(540,880);X.scale(mix(1,.42,end),mix(1,.42,end));X.translate(-540,-880-0);X.translate(0,mix(0,-900,end));
   // 2 = glass filled with VELUNE
@@ -212,11 +216,13 @@ const ZP=T=>{const e=Math.pow(P(T,35.75,36.6),2.2);return{z:1+8*e,x:mix(950,540,
 function S8(T){const o=eio(P(T,33.5,34.15)),d=()=>{const q=ZP(T);X.save();X.translate(q.x,q.y);X.scale(q.z,q.z);X.translate(-950,-650);vid(X,'15-push',Math.min(5,1.5+(T-33.5)*1.6));X.restore()};
   if(o<1){S7(T-3.85);iris(540,890,o*1750,d,{w:18,b:50,ang:T*4})}else d();
   if(T>36.2){X.save();X.globalAlpha=P(T,36.2,36.58);S6(T-12.5);X.restore()}}
-function render(T){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.filter='none';X.clearRect(0,0,W,H);const u=T-3.85;
-  if(T<4.3)S1(T);else if(T<6.45)Dive(T);else if(T<11.4)S2(T-.45);else if(T<15.55)SR(T-.5);else if(T<19.9)S3(T-3.5);else if(u<20.35)S4(u);else if(u<23.05)S5(u);else if(T<33.5)S7(u);else if(T<36.58)S8(T);else{S6(T-12.5);finale(T-12.5)}
+let LASTT=0;function render(T){LASTT=camY(T);X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.filter='none';X.clearRect(0,0,W,H);const u=T-3.85;
+  if(T<4.3)S1(T);else if(T<6.45)Dive(T);else if(T<11.4)S2(T-.45);else if(T<15.55)SR(T-.5);else if(T<19.9)S3(T-3.5);else if(u<20.35)S4(u);else if(u<23.05)S5(u);else if(T<33.5)S7(u);else if(T<36.58)S8(T);else{X.save();S6(T-12.5);finale(T-12.5)}
   if(T>35.4)twoBall(T-12.5);
-  if(u>20.35&&u<20.9){const k=1-P(u,20.35,20.8);X.save();X.globalAlpha=k;for(let i=0;i<8;i++)letter(X,'unerased',i,linePos('unerased',i,1590,930));X.restore()}
-  sub(T)}
+  if(u>20.35&&u<20.9){const k=1-P(u,20.35,20.8);X.save();X.globalAlpha=k;for(let i=0;i<8;i++)letter(X,'unerased',i,linePos('unerased',i,F(1590,1480),930));X.restore()}
+  if(T>=36.58)X.restore();sub(T)}
 /* render, load whatever frames were missing, render again */
 async function frame(t){for(let k=0;k<4;k++){MISS.clear();render(t);if(!MISS.size)return;await Promise.all([...MISS].map(async u=>{const i=new Image();i.src=u;await i.decode();i.ok=1;CLIP[u]=i}));const ks=Object.keys(CLIP);if(ks.length>90)for(const u of ks.slice(0,ks.length-60))if(!MISS.has(u))delete CLIP[u]}}
 window.ready=load().then(async()=>{ENV=await(await fetch('env.json')).json();window.render=render;window.frame=frame;await frame(0)});
+/* 4:5 export: the 1350 window at the camera height */
+let C45=null;window.out45=()=>{if(!F45)return null;if(!C45){C45=document.createElement('canvas');C45.width=1080;C45.height=1350}C45.getContext('2d').drawImage(X.canvas,0,-Math.round(LASTT));return C45.toDataURL('image/jpeg',.94)};
