@@ -1,4 +1,4 @@
-const W=1080,H=1920,DUR=41.5,cv=document.getElementById('c'),X=cv.getContext('2d');
+const W=1080,H=1920,DUR=46.2,cv=document.getElementById('c'),X=cv.getContext('2d');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),P=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p;
 const eo=p=>1-Math.pow(1-p,3),eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,back=p=>{const c=1.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
 const off=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d')},O1=off(),O2=off();
@@ -68,8 +68,8 @@ const M={
  tail:mk('M720 1430 C712 1490 800 1500 900 1490 C1055 1480 1055 1690 900 1690 C640 1700 420 1680 230 1690'),
  zig:mk('M-80 420 C300 330 800 330 1160 430 C1190 640 700 620 -60 700 C-120 900 600 860 1140 960 C1180 1180 500 1140 -60 1230 C-100 1430 600 1400 1140 1490 C1180 1700 500 1690 -80 1740')
 };
-const SH=2.25,SUB=[[2.15,3.85,'הקו הפך לרעיון'],[4.2,6.65,'והרעיון גדל לעולם מותג שלם'],[6.8,10.4,'עם לוגו, סיפור, שפה וצבעים משלו'],[11.7,13.1,'ואז נפתח עוד עולם'],[12.65+SH,13.95+SH,'מתוך טיפה אחת'],[15.75+SH,16.55+SH,'ועוד אחד'],[16.65+SH,17.95+SH,'מתוך מחק קטן'],[20.8+SH,22.65+SH,'לכל עולם נכנסתי פנימה'],[22.95+SH,24.6+SH,'עד שמצאתי את הקול שלו'],[25.05+SH,27.55+SH,'ואת הקול הזה נתתי לסוכן חכם'],[27.7+SH,29.4+SH,'שמדבר בשם המותג'],[30.15+SH,34.85+SH,'עכשיו 2027 בפתח, ועל השולחן שלי מחכה קו חדש']];
-function sub(t){for(const[a,b,s]of SUB)if(s&&t>=a-.05&&t<b+.15){const al=Math.min(P(t,a-.05,a+.15),1-P(t,b,b+.15));X.save();X.globalAlpha=al;X.font='500 50px Frank';X.direction='rtl';const w=X.measureText(s.replace('2027','0000')).width+64,onPaper=t>23.45+SH;
+const SUB=[[2.15,3.85,'הקו הפך לרעיון'],[4.15,6.7,'והרעיון גדל לעולם מותג שלם'],[7.1,10.6,'עם לוגו, סיפור, שפה וצבעים משלו'],[11.65,12.9,'ואז נפתח עוד עולם'],[15.6,16.8,'מתוך טיפה אחת'],[18.5,19.35,'ועוד אחד'],[20.25,21.45,'מתוך מחק קטן'],[24.2,26.2,'לכל עולם נכנסתי פנימה'],[26.75,28.4,'עד שמצאתי את הקול שלו'],[28.85,31.35,'ואת הקול הזה נתתי לסוכן חכם'],[31.5,33.1,'שמדבר בשם המותג'],[34.75,36.1,'עכשיו 2027 בפתח'],[36.45,37.15,'עכשיו 2027 בפתח'],[37.8,40.05,'ועל השולחן שלי מחכה קו חדש']];
+function sub(t){for(const[a,b,s]of SUB)if(s&&t>=a-.05&&t<b+.15){const al=Math.min(P(t,a-.05,a+.15),1-P(t,b,b+.15));X.save();X.globalAlpha=al;X.font='500 50px Frank';X.direction='rtl';const w=X.measureText(s.replace('2027','0000')).width+64,onPaper=t>27.3&&!(t>33.75&&t<36.35);
   if(!onPaper){X.fillStyle='rgba(30,18,14,.42)';X.beginPath();X.roundRect(W/2-w/2,1588,w,84,42);X.fill()}
   X.restore();X.save();X.globalAlpha=al;X.direction='rtl';X.textAlign='center';X.font='500 50px Frank, Heebo';X.fillStyle=onPaper?'#4A2E22':'#fff';X.fillText(s,W/2,onPaper?1800:1647);X.restore()}}
 
@@ -78,11 +78,17 @@ function S1(t){ // the line
   X.save();const g=X.createLinearGradient(0,1200,0,1920);g.addColorStop(0,'rgba(30,16,10,0)');g.addColorStop(1,'rgba(30,16,10,.62)');X.fillStyle=g;X.fillRect(0,1200,W,720);X.restore();
   if(t<2.1){const a=1-P(t,1.85,2.1);X.save();X.globalAlpha=a;txt(X,'הכול התחיל',W/2,1400,170,{sh:24});txt(X,'מקו אחד.',W/2,1555,170,{sh:24});X.restore();line(X,M.l1,.26+.74*eio(P(t,0,1.7)))}
   else{X.save();X.globalAlpha=1-P(t,4.05,4.3);line(X,M.l2,eio(P(t,2.15,3.6)),{tip:t<=3.6});X.restore();if(t>3.6){const q=M.l2.at(M.l2.L),k=eio(P(t,3.8,4.3));ball(X,mix(q.x,960,k),mix(q.y,677,k),44)}}}
+const KF=(k,s)=>{let i=0;while(i<k.length-2&&s>k[i+1][0])i++;const a=k[i],b=k[i+1],u=cl((s-a[0])/(b[0]-a[0]));return a.map((v,j)=>mix(v,b[j],u))};
+const POOL=[[.29,918,675,135,190],[.79,907,662,150,205],[1.125,829,648,170,230],[1.375,818,675,205,270],[1.625,753,688,257,340],[1.79,715,770,330,437],[1.96,635,742,405,513],[2.125,594,880,620,790],[2.4,554,918,1350,1650]];
+function Dive(T){
+  const s=.05+4.65*Math.pow(P(T,5,6.45),1.05);
+  if(T<5.2)vid(X,'02-sucked',2+(T-4.3)*3.6,{z:mix(1.065,1,eio(P(T,4.3,5))),fx:.9,fy:.35});if(T>5)vid(X,'03-legs',s,{a:P(T,5,5.13)});
+  const k=KF(POOL,s),a0=-2.2,sw=eio(P(T,4.75,5.75))*6.283,at=a=>[k[1]+Math.cos(a)*k[3],k[2]+Math.sin(a)*k[4]],b=at(a0+sw+T*1.5-7);
+  if(k[3]<1300){if(sw>0)copper(X,()=>{X.beginPath();X.ellipse(k[1],k[2],k[3],k[4],0,a0+T*1.5-7,a0+T*1.5-7+sw);X.stroke()},mix(8,20,P(s,1,2.2)),0);const j=eio(P(T,4.3,4.8));ball(X,mix(960,b[0],j),mix(677,b[1],j),mix(44,64,P(s,1.2,2.2)))}
+}
 function S2(t){ // VELUNE
-  if(t<5.7){const p=P(t,4.3,5.7),z=1.065+Math.pow(p,3)*9;X.save();X.translate(975,660);X.rotate(p*p*p*.25);X.scale(z,z);X.translate(-975,-660);vid(X,'02-sucked',2+(t-4.3)*1.5);X.restore();
-    X.save();X.translate(975-p*435,660+p*300);const sp=new Path2D(),am=24*p;let bx=0,by=0;for(let a=0;a<am;a+=.1){const r=a*a*1.5*(.25+p);bx=Math.cos(a+t*5)*r;by=Math.sin(a+t*5)*r;if(r<760)sp.lineTo(bx,by)}copper(X,()=>X.stroke(sp),9);const br=Math.min(300,am*am*1.5*(.25+p));ball(X,Math.cos(Math.min(am,14)+t*5)*br,Math.sin(Math.min(am,14)+t*5)*br,40);X.restore();
-    veil(X,Math.pow(P(t,5.3,5.7),2),'#dff1ff');return}
-  const big=eo(P(t,6.5,6.9))*(1-eio(P(t,8.6,9.3)));if(t<9)vid(X,'04-land',(t-5.75)*.95,{z:mix(1.35,1,eo(P(t,5.6,6.6))),fy:.3,blur:big});if(t>8.6)vid(X,'05-seated',1.3+(t-8.6)*1.42,{a:P(t,8.6,9),blur:big});veil(X,big*.28,'#123a66');veil(X,1-P(t,5.7,6.1),'#dff1ff');
+  const T=t+.45,s6=.1+(T-10.75)*2.8;
+  const big=eo(P(t,6.5,6.9))*(1-eio(P(t,8.6,9.3)));if(t<9)vid(X,'04-land',(t-5.95)*1.1,{blur:big});if(t>8.6&&T<10.9)vid(X,'05-seated',1.3+(t-8.6)*2.1,{a:P(t,8.6,9),blur:big});if(T>10.75)vid(X,'06-track',s6,{a:P(T,10.75,10.9)});veil(X,big*.28,'#123a66');if(T>10.75&&s6>2.6)return;X.save();if(T>10.75)X.translate(-1100*Math.pow(P(s6,1.7,2.55),1.5),0);
   const col=eio(P(t,8.6,9.35)),wL=900,yL=1500;
   const rows=[2,2,2];
   if(t>6.3&&t<9)line(X,M.wave,eio(P(t,6.3,7.2)),{w:8,from:eio(P(t,7.3,8.3))});
@@ -94,43 +100,41 @@ function S2(t){ // VELUNE
     X.restore();
     if(col<.05&&p>0){O1.clearRect(0,0,W,H);O1.save();O1.translate(0,a.y+8);O1.scale(1,-.3);O1.translate(0,-a.y);letter(O1,'velune',i,a,{t,fill:eio(P(t,7.4,8.35)),cap:1-(t<7.9?0:back(P(t,7.9,8.3)))});O1.restore();
       X.save();X.globalAlpha=.24*p;for(let y=0;y<120;y+=6){const yy=a.y+8+y;X.globalAlpha=.26*p*(1-y/120);X.drawImage(O1.canvas,0,yy,W,6,Math.sin(y*.12+t*5)*(3+y*.09),yy,W,6)}X.restore()}}
-  degree(X,'velune',yL,wL,P(t,9.4,9.7),'#fff')}
-function SR(t){ // ROSEE: the ring lands on the clock, five letters on five hours, then the ring becomes the O
-  const g=LOGO.rosee,K={x:540,y:922,r:516},clip=()=>{if(t<12.35)vid(X,'07-clock',(t-10.7)*.9);if(t>12.1)vid(X,'08-notice',.9+(t-12.1)*1.75,{a:P(t,12.1,12.35)})};
-  const p=eio(P(t,10.7,11.35));
-  if(p<1){S2(t);const cx=mix(900,K.x,p),cy=mix(230,K.y,p),r=mix(10,K.r,p);iris(cx,cy,r,clip,{w:12,b:46*back(P(t,10.7,10.95)),ang:-1.57+p*5})
-    ;return}
-  const o=eo(P(t,11.35,11.8)); if(o<1){S2(t);X.save();X.beginPath();X.arc(K.x,K.y,K.r+o*900,0,7);X.clip();clip();X.restore()}else clip();
+  degree(X,'velune',yL,wL,P(t,9.4,9.7),'#fff');X.restore()}
+const RIM=[[2.3,1500,930,563],[2.46,1342,915,563],[2.96,890,909,563],[3.3,690,920,540],[3.7,569,925,517],[3.85,540,922,516]];
+function SR(t){ // ROSEE: her flight lands on the clock, the line runs its rim, five letters on five hours, then the ring becomes the O
+  const T=t+.5,g=LOGO.rosee,s6=.1+(T-10.75)*2.8,s9=.3+(T-14.2)*2.6;
+  if(T<12.2)S2(T-.45);if(T>12.05&&t<12.3)vid(X,'07-clock',(T-12.05)*.9,{a:P(T,12.05,12.2)});if(t>12.05)vid(X,'08-notice',.9+(t-12.05)*2.25,{a:P(t,12.05,12.3)});if(T>14.15)vid(X,'09-follow3879',s9,{a:P(T,14.15,14.35)});
+  if(s6<2.35)return;const kk=KF(RIM,s6),K={x:kk[1],y:kk[2],r:kk[3]},sw=eio(P(T,11.5,12.35))*6.283;
   // clock ring -> O
   const m=eio(P(t,12.75,13.3)),lb=g.L[1].bb,oq=linePos('rosee',1,1600,900),oc={x:oq.x+(lb.x+lb.width/2)*oq.s,y:oq.y-(lb.y+lb.height/2)*oq.s,r:lb.width/2*oq.s*.92};
-  const x=mix(K.x,oc.x,m),y=mix(K.y,oc.y,m),r=mix(K.r,oc.r,m),a=1-P(t,13.2,13.4);
-  if(a>0){X.save();X.globalAlpha=a;copper(X,()=>{X.beginPath();X.arc(x,y,r,0,7);X.stroke()},mix(12,9,m),0);const an=-1.57+5+eio(P(t,11.35,12.8))*7.85;ball(X,x+Math.cos(an)*r,y+Math.sin(an)*r,mix(46,8,m));X.restore()}
-  X.save();X.globalAlpha=P(t,13.2,13.35);letter(X,'rosee',1,oq);X.restore();
+  const x=mix(K.x,oc.x,m),y=mix(K.y,oc.y,m),r=mix(K.r,oc.r,m),a=1-P(t,13.2,13.4),off=1-P(t,13.95,14.4);
+  if(a>0){X.save();X.globalAlpha=a;copper(X,()=>{X.beginPath();X.arc(x,y,r,Math.PI,Math.PI+sw+.001);X.stroke()},mix(12,9,m),0);const an=Math.PI+sw+eio(P(t,11.85,13))*6.283;ball(X,x+Math.cos(an)*r,y+Math.sin(an)*r,mix(46,8,m));X.restore()}
+  X.save();X.globalAlpha=P(t,13.2,13.35)*off;letter(X,'rosee',1,oq);X.restore();
   // letters tick in on the five products
   const HR=[[540,455],null,[925,745],[762,1262],[318,1262]],hh=[0,0,1,2,3];
   for(let i=0;i<5;i++){if(i===1)continue;const l=g.L[i],s=250/g.cap,t0=11.5+hh[i]*.16,q0={x:HR[i][0]-(l.bb.x+l.bb.width/2)*s,y:HR[i][1]+125,s},f=eio(P(t,12.65+hh[i]*.06,13.25+hh[i]*.06)),p2=back(P(t,t0,t0+.28));if(t<t0)continue;
-    const q=lerp(q0,linePos('rosee',i,1600,900),f);X.save();X.globalAlpha=P(t,t0,t0+.1);X.translate(HR[i][0],HR[i][1]);const k=mix(p2,1,f);X.scale(k,k);X.translate(-HR[i][0],-HR[i][1]);X.shadowColor='rgba(255,235,235,.9)';X.shadowBlur=22;letter(X,'rosee',i,q);X.restore()}
-  degree(X,'rosee',1600,900,P(t,13.3,13.5),COL.rosee.ink);
-  // out: the flower opens from where she flies
-  const e=eio(P(t,13.7,14.3));if(e>0)iris(850,240,e*1900,()=>vid(X,'10-lands',(t-13.7)*1.2,{z:1.02}),{w:16,ang:2.2+e*2})}
+    const q=lerp(q0,linePos('rosee',i,1600,900),f);X.save();X.globalAlpha=P(t,t0,t0+.1)*off;X.translate(HR[i][0],HR[i][1]);const k=mix(p2,1,f);X.scale(k,k);X.translate(-HR[i][0],-HR[i][1]);X.shadowColor='rgba(255,235,235,.9)';X.shadowBlur=22;letter(X,'rosee',i,q);X.restore()}
+  degree(X,'rosee',1600,900,P(t,13.3,13.5)*off,COL.rosee.ink)}
+const s13=T=>T<20.4?Math.max(0,.2+(T-19.1)*2.6):Math.min(5,3.58+(T-20.4)*.35);
 function S3(t){ // OREVA, the O is a portal
   const pt=eo(P(t,12.1,12.4))*(1-eio(P(t,13.75,14.4)));
-  const ore=()=>{if(t<14.95)vid(X,'11-cleardrop',(t-11.75)*1.72,{z:1.02});if(t>14.7)vid(X,'13-follow3950',(t-14.7)*.95,{a:P(t,14.7,14.95),z:1.02})};
-  if(t<12.2)vid(X,'10-lands',(t-11.45)*1.2,{z:1.02});if(t>11.8){X.save();X.globalAlpha=P(t,11.8,12.15);ore();X.restore()}
+  const T=t+3.5,ore=()=>{if(t<14.8)vid(X,'11-cleardrop',(t-11.75)*1.72);if(t>14.5&&t<15.8)vid(X,'12-serum',.4+(t-14.5)*3.3,{a:P(t,14.5,14.8)});if(t>15.6)vid(X,'13-follow3950',s13(T),{a:P(t,15.6,15.75)})};
+  if(t<12.3)vid(X,'09-follow3879',.3+(T-14.2)*2.6);if(t>12){X.save();X.globalAlpha=P(t,12,12.3);ore();X.restore()}
   const c={x:540,y:830},g=LOGO.oreva,b=g.L[0].bb,sB=880/b.width,big={x:c.x-(b.x+b.width/2)*sB,y:c.y+(b.y+b.height/2)*sB,s:sB},wL=900,yL=1500;
   const mv=eio(P(t,13.75,14.45)),q=lerp(big,linePos('oreva',0,yL,wL),mv),R=b.width/2*q.s*.86,cx=q.x+(b.x+b.width/2)*q.s,cy=q.y-(b.y+b.height/2)*q.s;
   if(pt>0){O1.clearRect(0,0,W,H);O1.fillStyle='#F6E6DA';O1.fillRect(0,0,W,H);vid(O1,'11-cleardrop',(t-11.75)*1.72,{blur:1});veil(O1,.55,'#F6E6DA');O1.save();O1.globalCompositeOperation='destination-out';O1.beginPath();const k=eo(P(t,12.9,13.5));O1.globalAlpha=1;O1.arc(cx,cy+30*q.s,R*k,0,7);O1.fill();O1.restore();X.save();X.globalAlpha=pt;X.drawImage(O1.canvas,0,0);X.restore()}
-  const s=eio(P(t,12.2,13.4));if(s>0){const a0=-.95,ang=a0-s*6.4;X.save();if(s<1){X.beginPath();X.moveTo(cx,cy);X.arc(cx,cy,1400,a0+.02,ang,true);X.closePath();X.clip()}
+  X.save();X.globalAlpha=1-P(t,15.7,16.05);const s=eio(P(t,12.2,13.4));if(s>0){const a0=-.95,ang=a0-s*6.4;X.save();if(s<1){X.beginPath();X.moveTo(cx,cy);X.arc(cx,cy,1400,a0+.02,ang,true);X.closePath();X.clip()}
     letter(X,'oreva',0,q);X.restore();
     // liquid highlight on the brush ring
     X.save();X.globalAlpha=.55*(1-mv);X.strokeStyle='#FFE3CC';X.lineWidth=5;X.lineCap='round';X.shadowColor='#fff';X.shadowBlur=14;X.beginPath();X.arc(cx-6,cy+34*q.s,R*1.09,ang+.15,Math.min(ang+1.2,a0),false);if(s>.1)X.stroke();X.restore();
     if(s<1){const r=R*1.08,dx=cx+Math.cos(ang)*r,dy=cy+Math.sin(ang)*r+25*q.s;ball(X,dx,dy,44*eo(P(t,12.2,12.4)))}}
   for(let i=1;i<5;i++){const p=eo(P(t,14.2+i*.11,14.75+i*.11));if(p<=0)continue;const l=linePos('oreva',i,yL,wL);X.save();X.filter=p<1?`blur(${(1-p)*14}px)`:'none';letter(X,'oreva',i,{...l,x:l.x-(1-p)*130},{a:p});X.restore()}
-  degree(X,'oreva',yL,wL,P(t,15,15.25),COL.oreva.ink);
+  degree(X,'oreva',yL,wL,P(t,15,15.25),COL.oreva.ink);X.restore();
 }
 function erAt(q){const l=M.zig.L*cl(q,.0001,.999),a=M.zig.at(l),b=M.zig.at(Math.min(M.zig.L,l+14));return{x:a.x,y:a.y,r:Math.atan2(b.y-a.y,b.x-a.x)}}
 function S4(t){ // UNERASED, rub the paper away, world appears
-  if(t<19)vid(X,'13-follow3950',t<16.35?1+(t-15.75)*1.5:1.9+(t-16.35)*1.25,{z:1.02});if(t>18.8)vid(X,'14-shadow',(t-18.8)*.8,{z:1.02,a:P(t,18.8,19)});
+  if(t<19.1)vid(X,'13-follow3950',s13(t+3.85));if(t>18.8)vid(X,'14-shadow',(t-18.8)*.8,{z:1+.02*P(t,18.8,20.35),a:P(t,18.8,19.1)});
   const n='unerased',rows=[3,3,2],e=eio(P(t,17.35,18.95)),g8=i=>gridPos(n,i,rows,690,430,300,330),paper=P(t,16.05,16.3);
   if(paper>0&&e<1){O1.clearRect(0,0,W,H);O1.fillStyle='#F3E9DB';O1.fillRect(0,0,W,H);O1.strokeStyle='rgba(120,90,70,.05)';O1.lineWidth=2;for(let i=0;i<90;i++){O1.beginPath();O1.moveTo((i*197)%W,(i*331)%H);O1.lineTo((i*197)%W+60,(i*331)%H+((i%5)-2)*4);O1.stroke()}
     O1.strokeStyle='rgba(90,60,60,.18)';for(let r=0;r<3;r++){O1.beginPath();O1.moveTo(60,690+430*r+4);O1.lineTo(60+960*eo(P(t,16.1+r*.1,16.7+r*.1)),690+430*r+4);O1.stroke()}
@@ -152,7 +156,7 @@ function S4(t){ // UNERASED, rub the paper away, world appears
   degree(X,n,yL,wL,P(t,20.1,20.3),COL.unerased.ink);
 }
 function S5(t){ // ring inside ring: through every world, no hard cuts
-  const C=[['14-shadow',1.6,.35,.62],['05-seated',2.5,.55,.2],['08-notice',2.5,.75,.2],['11-cleardrop',1.7,.6,.35],['14-shadow',3.3,.66,.52]],st=.46,t0=20.35;
+  const C=[['14-shadow',1.24,.35,.62],['05-seated',2.5,.55,.2],['08-notice',2.5,.75,.2],['11-cleardrop',1.7,.6,.35],['14-shadow',3.3,.66,.52]],st=.46,t0=20.35;
   const at=k=>{const l=t-(t0+k*st),[n,s,fx,fy]=C[k],z=1.02+Math.pow(cl(l/.95),2)*.9;vid(X,n,s+Math.max(0,l)*(k===0?.8:1.5),{z,fx,fy})};
   let k=Math.max(0,Math.min(4,Math.floor((t-t0)/st)));at(Math.max(0,k-1));
   if(k>0){const pr=C[k-1],r=Math.pow(eio(P(t,t0+k*st,t0+k*st+.44)),1.1)*1750;iris(W*pr[2],H*pr[3],r,()=>at(k),{w:20,b:54,ang:t*4})}
@@ -185,7 +189,7 @@ function S7(t){ // the voice, then the agent that speaks it
   const paper=()=>{X.fillStyle='#F5EBDF';X.fillRect(0,0,W,H);const g=X.createRadialGradient(540,850,80,540,900,1200);g.addColorStop(0,'rgba(255,252,246,.95)');g.addColorStop(1,'rgba(236,214,196,.75)');X.fillStyle=g;X.fillRect(0,0,W,H)};
   if(w<1){iris(720,980,w*1700,paper,{w:20,b:0});if(t<23.3)return}else paper();
   const m=eio(P(t,25.0,25.9)),out=eio(P(t,29.25,29.8)),dr=eo(P(t,23.3,23.8)),N=240,pts=[];
-  for(let i=0;i<=N;i++){const u=i/N,x=mix(-30,960,u),d=Math.abs(u-.5)*2,e=env(t+SH-d*.32)*(1-d*.72)*Math.min(1,(1-u)*9),y=890+Math.sin(u*46-t*9)*e*430*(1-P(t,24.75,25.2))*(.75+.25*Math.sin(u*17+t*3));
+  for(let i=0;i<=N;i++){const u=i/N,x=mix(-30,960,u),d=Math.abs(u-.5)*2,e=env(t+3.85-d*.32)*(1-d*.72)*Math.min(1,(1-u)*9),y=890+Math.sin(u*46-t*9)*e*430*(1-P(t,24.75,25.2))*(.75+.25*Math.sin(u*17+t*3));
     let bx=mix(x,BUB[i][0],m),by=mix(y,BUB[i][1],m);const k=1-out;bx=mix(540,bx,k);by=mix(890,by,k);pts.push([bx,by])}
   const n=Math.max(1,Math.round(N*dr)),go=()=>{X.beginPath();for(let i=0;i<=n;i++)X.lineTo(...pts[i]);X.stroke()};
   if(m>0&&out<1){X.save();X.globalAlpha=m*(1-out);X.fillStyle='#FFFDF9';X.shadowColor='rgba(120,70,40,.18)';X.shadowBlur=40;X.beginPath();pts.forEach(p=>X.lineTo(...p));X.fill();X.restore()}
@@ -201,12 +205,17 @@ function finale(t){if(t<30.35)return;const p=eio(P(t,30.35,31.25)),q=M.tail.at(M
   if(o>0){X.save();X.globalAlpha=o;X.drawImage(studio,540-118,1345-118,236,236);X.restore()}
   X.save();X.translate(x,y);X.rotate((1-p)*-Math.PI*2);ball(X,0,0,r,1-o);X.restore()}
 /* one ball all the way: out of the bubble, around the 0, down into the 2 */
-function twoBall(t){if(t>=25.65)return;const r=228,cx=755,cy=622,a=-.94,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r,e=M.two.at(0),p=eio(P(t,23.6,24.4)),s=eio(P(t,24.4,25.25)),q=eio(P(t,25.25,25.65));
-  let x,y;if(p<1){x=mix(540,sx,p);y=mix(890,sy,p)-Math.sin(p*Math.PI)*120}else if(s<1){x=cx+Math.cos(a-s*6.283)*r;y=cy+Math.sin(a-s*6.283)*r}else{x=mix(sx,e.x,q);y=mix(sy,e.y,q)-Math.sin(q*Math.PI)*60}
-  ball(X,x,y,mix(40,36,q))}
-function render(T){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.filter='none';X.clearRect(0,0,W,H);const t=T-SH;
-  if(T<4.3)S1(T);else if(T<10.7)S2(T);else if(T<14.3)SR(T);else if(t<15.75)S3(t);else if(t<20.35)S4(t);else if(t<23.05)S5(t);else if(t<29.8)S7(t);else{S6(t-6.2);finale(t-6.2);twoBall(t-6.2)}
-  if(t>20.35&&t<20.9){const k=1-P(t,20.35,20.8);X.save();X.globalAlpha=k;for(let i=0;i<8;i++)letter(X,'unerased',i,linePos('unerased',i,1590,930));X.restore()}
+function twoBall(t){if(t>=25.65)return;const r=228,cx=755,cy=622,a=-.94,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r,e=M.two.at(0),p=eio(P(t,24.0,24.4)),s=eio(P(t,24.4,25.25)),q=eio(P(t,25.25,25.65));
+  const T=t+12.5,z=ZP(T),dx=z.x+29*z.z,dy=z.y-33*z.z;let x,y;if(p<1){x=mix(dx,sx,p);y=mix(dy,sy,p)}else if(s<1){x=cx+Math.cos(a-s*6.283)*r;y=cy+Math.sin(a-s*6.283)*r}else{x=mix(sx,e.x,q);y=mix(sy,e.y,q)-Math.sin(q*Math.PI)*60}
+  ball(X,x,y,(T<36.6?Math.min(40,11*z.z):mix(40,36,q))*back(P(T,35.4,35.7)))}
+const ZP=T=>{const e=Math.pow(P(T,35.75,36.6),2.2);return{z:1+8*e,x:mix(950,540,Math.min(1,e*2.2)),y:mix(650,890,Math.min(1,e*2.2))}};
+function S8(T){const o=eio(P(T,33.5,34.15)),d=()=>{const q=ZP(T);X.save();X.translate(q.x,q.y);X.scale(q.z,q.z);X.translate(-950,-650);vid(X,'15-push',Math.min(5,1.5+(T-33.5)*1.6));X.restore()};
+  if(o<1){S7(T-3.85);iris(540,890,o*1750,d,{w:18,b:50,ang:T*4})}else d();
+  if(T>36.2){X.save();X.globalAlpha=P(T,36.2,36.58);S6(T-12.5);X.restore()}}
+function render(T){X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.filter='none';X.clearRect(0,0,W,H);const u=T-3.85;
+  if(T<4.3)S1(T);else if(T<6.45)Dive(T);else if(T<11.4)S2(T-.45);else if(T<15.55)SR(T-.5);else if(T<19.9)S3(T-3.5);else if(u<20.35)S4(u);else if(u<23.05)S5(u);else if(T<33.5)S7(u);else if(T<36.58)S8(T);else{S6(T-12.5);finale(T-12.5)}
+  if(T>35.4)twoBall(T-12.5);
+  if(u>20.35&&u<20.9){const k=1-P(u,20.35,20.8);X.save();X.globalAlpha=k;for(let i=0;i<8;i++)letter(X,'unerased',i,linePos('unerased',i,1590,930));X.restore()}
   sub(T)}
 /* render, load whatever frames were missing, render again */
 async function frame(t){for(let k=0;k<4;k++){MISS.clear();render(t);if(!MISS.size)return;await Promise.all([...MISS].map(async u=>{const i=new Image();i.src=u;await i.decode();i.ok=1;CLIP[u]=i}));const ks=Object.keys(CLIP);if(ks.length>90)for(const u of ks.slice(0,ks.length-60))if(!MISS.has(u))delete CLIP[u]}}
