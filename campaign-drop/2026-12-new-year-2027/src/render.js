@@ -1,6 +1,6 @@
 // node render.js stills t1,t2..  |  node render.js video   (serves this folder, renders canvas frames, muxes the voice)
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn,execSync}=require('child_process');
-const FPS=30,DUR=33.5,mode=process.argv[2],out=process.argv[4]||'/tmp/ny';
+const FPS=30,DUR=39,mode=process.argv[2],out=process.argv[4]||'/tmp/ny';
 const srv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':f.endsWith('.svg')?'image/svg+xml':'application/octet-stream'});r.end(d)})}).listen(0,async()=>{
  const b=await chromium.launch(),mkp=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://localhost:${srv.address().port}/reel.html`);await p.evaluate(()=>window.ready);return p};
  const shot=(p,t)=>p.evaluate(t=>{render(t);return document.getElementById('c').toDataURL('image/jpeg',.94)},t).then(s=>Buffer.from(s.split(',')[1],'base64'));
